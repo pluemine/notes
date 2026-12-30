@@ -1,0 +1,14 @@
+.home {
+  display: grid;
+  align-content: center;
+  gap: var(--space-16);
+  padding-block: var(--space-16);
+  container-type: inline-size;
+}
+
+.collection {
+  margin-bottom: var(--space-8);
+  font: var(--type-section);
+  letter-spacing: var(--tracking-section);
+  text-align: center;
+}

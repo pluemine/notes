@@ -1,0 +1,15 @@
+.opening {
+  text-align: center;
+}
+
+.opening h1 {
+  font: var(--type-notice);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.opening p {
+  margin-top: var(--space-5);
+  color: var(--color-ink-secondary);
+  text-wrap: balance;
+}

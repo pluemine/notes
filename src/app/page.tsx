@@ -1,7 +1,11 @@
-export default function Home() {
+import { getContent } from '@/content/read';
+import { SitePage } from '@/site/frame/site-page';
+import { Home } from '@/site/home/home';
+
+export default function HomePage() {
   return (
-    <main>
-      <h1>Notes</h1>
-    </main>
+    <SitePage>
+      <Home content={getContent()} />
+    </SitePage>
   );
 }

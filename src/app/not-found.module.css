@@ -1,0 +1,6 @@
+.notice {
+  display: grid;
+  gap: var(--space-8);
+  place-content: center;
+  justify-items: center;
+}

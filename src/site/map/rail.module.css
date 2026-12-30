@@ -1,0 +1,33 @@
+/* A line that fades at both ends. A light passes along it from time to time. */
+.rail {
+  position: relative;
+  height: 1.5px;
+  mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+}
+
+.rail::before,
+.rail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--field);
+  opacity: 0.4;
+}
+
+.rail::after {
+  background: linear-gradient(90deg, transparent calc(100% - 260px), var(--field));
+  opacity: 0;
+  animation: pass 12s linear calc(var(--row, 0) * 2.4s) infinite;
+}
+
+@keyframes pass {
+  from {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}

@@ -16,16 +16,31 @@ pnpm dev
 
 The site is then at `http://127.0.0.1:3000/notes`.
 
-| Command       | What it does                                             |
-| ------------- | -------------------------------------------------------- |
-| `pnpm dev`    | Starts the site and updates it while files change        |
-| `pnpm build`  | Writes the finished site to `out/`                       |
-| `pnpm format` | Formats every file                                       |
-| `pnpm check`  | Checks formatting, types and lint rules, and then builds |
+| Command       | What it does                                                    |
+| ------------- | --------------------------------------------------------------- |
+| `pnpm dev`    | Starts the site and updates it while files change               |
+| `pnpm build`  | Writes the finished site to `out/`                              |
+| `pnpm format` | Formats every file                                              |
+| `pnpm test`   | Runs the tests                                                  |
+| `pnpm check`  | Checks formatting, types, lint rules and tests, and then builds |
+
+## Changing the content
+
+Everything a visitor reads is in `content/`.
+
+| File               | Holds                                                                     |
+| ------------------ | ------------------------------------------------------------------------- |
+| `site.json`        | The addresses, the name, and the words on the first page                  |
+| `collections.json` | What belongs together, such as University, and its groups, such as Year 1 |
+| `fields.json`      | The fields of subjects, each with its color                               |
+
+Groups and fields are shown in the order of their files, and only when they have subjects.
+
+Every field is defined in [`src/content/schema.ts`](src/content/schema.ts). A mistake is reported with its file and field.
 
 ## The interface
 
-`src/ui` holds the colours, the type and the basic parts. Its files are the same as in [pluemine.github.io](https://github.com/pluemine/pluemine.github.io/tree/main/src/ui), where their use is explained, so that both sites look and behave alike. A change belongs in both.
+`src/ui` holds the colours, the type and the basic parts. Each file is the same as in [pluemine.github.io](https://github.com/pluemine/pluemine.github.io/tree/main/src/ui), where their use is explained, so that both sites look and behave alike. A change belongs in both.
 
 What only this site needs is in `src/site`.
 
@@ -37,4 +52,4 @@ What only this site needs is in `src/site`.
 
 ## License
 
-The code is under the [MIT License](LICENSE). The writing is © Suchut Sapsathien, all rights reserved.
+The code is under the [MIT License](LICENSE). The writing and the pictures in [`content/`](content) are © Suchut Sapsathien, all rights reserved.

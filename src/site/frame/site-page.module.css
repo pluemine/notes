@@ -1,0 +1,33 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--bar-height));
+  overflow: clip;
+}
+
+.main {
+  display: grid;
+  flex: 1;
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  top: -80px;
+  left: var(--space-5);
+  z-index: 9;
+}
+
+.skip:focus {
+  top: var(--space-5);
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}

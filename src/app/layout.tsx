@@ -1,16 +1,43 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { arrangeMaps } from '@/content/arrange';
+import { getContent } from '@/content/read';
+import { hrefOfSubject } from '@/site/addresses';
+import { Menu } from '@/site/menu/menu';
+import { socialPicture } from '@/site/social-picture';
 import { fontVariables } from '@/ui/fonts';
 import { HeadScript } from '@/ui/head-script';
 import { PointerEffects } from '@/ui/pointer/pointer-effects';
 import { Reveals } from '@/ui/reveal/reveals';
 import '@/ui/styles/index.css';
+import '@/site/site.css';
 
-export const metadata: Metadata = {
-  title: 'Notes',
-};
+export function generateMetadata(): Metadata {
+  const { site } = getContent();
+  const name = `${site.logo}${site.name}`;
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: `${name} · ${site.title}`, template: `%s · ${name}` },
+    description: site.summary,
+    openGraph: { type: 'website', siteName: name, images: socialPicture },
+    twitter: { card: 'summary_large_image', images: socialPicture },
+  };
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const content = getContent();
+  const { logo, name, mainSite } = content.site;
+  const groups = arrangeMaps(content).flatMap((map) =>
+    map.groups.map(({ id, name: title, stops }) => ({
+      id,
+      name: title,
+      links: stops.map(({ subject, field }) => ({
+        href: hrefOfSubject(subject.id),
+        name: subject.name,
+        color: field.color,
+      })),
+    })),
+  );
   return (
     // The script changes attributes of this element before React starts.
     <html
@@ -23,6 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <HeadScript />
       </head>
       <body>
+        <Menu site={{ logo, name, mainSite }} groups={groups} />
         {children}
         <Reveals />
         <PointerEffects />

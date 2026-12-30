@@ -1,0 +1,30 @@
+/* The values that only this site needs. */
+:root {
+  /* A colour for each field of subjects. */
+  --color-red: light-dark(#d4504e, #ff8a89);
+  --color-pink: light-dark(#c93f97, #ff88d5);
+  --color-violet: light-dark(#9440cf, #d287ff);
+  --color-blue: light-dark(#4a55d6, #8a94ff);
+  --color-gray: light-dark(#77777a, #c9c9c6);
+
+  /* The menu is a strip at the left. On a phone it is a bar at the bottom. */
+  --strip-width: 72px;
+  --bar-height: 0px;
+  --header-height: 0px;
+}
+
+@media (width < 768px) {
+  :root {
+    --strip-width: 0px;
+    --bar-height: 72px;
+  }
+}
+
+body {
+  padding: 0 0 var(--bar-height) var(--strip-width);
+}
+
+/* The light of a page that does not scroll reaches the edge of the window. */
+html {
+  scrollbar-gutter: auto;
+}

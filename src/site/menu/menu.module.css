@@ -1,0 +1,208 @@
+/*
+ * The strip and the panel share their places, so that opening the menu moves no icon. An icon is
+ * 20 pixels wide and stands in the middle of a control, which stands in the middle of the strip.
+ */
+.strip,
+.panel {
+  --edge: calc((72px - var(--control-size)) / 2);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--edge);
+}
+
+.strip {
+  position: fixed;
+  z-index: 5;
+  inset: 0 auto 0 0;
+  width: var(--strip-width);
+  border-right: 1px solid var(--color-line);
+}
+
+.control {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  color: var(--color-ink-secondary);
+  border-radius: var(--radius-medium);
+}
+
+.control[aria-current] {
+  color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-ink) 9%, transparent);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size);
+  font: var(--type-lead);
+  letter-spacing: var(--tracking-lead);
+}
+
+.logo span {
+  color: var(--color-ink-muted);
+}
+
+/* Rows stand close together, so the mark of the focus stays inside each. */
+:is(.control, .row, .logo):focus-visible {
+  outline-offset: -1px;
+}
+
+.strip .logo {
+  display: none;
+}
+
+.end {
+  margin-top: auto;
+}
+
+/* As high as the themes in the panel. */
+.theme {
+  display: grid;
+  min-height: var(--control-size-large);
+}
+
+/* The dialog covers the page with a veil, and the panel slides out over it. */
+.dialog {
+  background: color-mix(in oklab, var(--color-canvas) 72%, transparent);
+}
+
+.panel {
+  width: 288px;
+  height: 100%;
+  background: var(--color-canvas);
+  border-right: 1px solid var(--color-line);
+  clip-path: inset(0 calc(100% - 72px) 0 0);
+  transition: clip-path var(--duration-move) var(--ease);
+}
+
+.dialog[open] .panel {
+  clip-path: inset(0);
+}
+
+@starting-style {
+  .dialog[open] .panel {
+    clip-path: inset(0 calc(100% - 72px) 0 0);
+  }
+}
+
+.top {
+  display: flex;
+}
+
+.row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-size);
+  padding-inline: var(--space-3);
+  font: var(--type-ui);
+  color: var(--color-ink-secondary);
+  border-radius: var(--radius-medium);
+}
+
+.row[aria-current] {
+  color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-ink) 9%, transparent);
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  margin-block: var(--space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--control-size);
+  padding-inline: var(--space-3);
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+  list-style: none;
+  cursor: pointer;
+}
+
+.list summary::-webkit-details-marker {
+  display: none;
+}
+
+.list summary svg {
+  transition: rotate var(--duration-move) var(--ease);
+}
+
+.list details[open] summary svg {
+  rotate: 180deg;
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-inline: 5.5px;
+  background: var(--field);
+  border-radius: var(--radius-full);
+}
+
+@media (width < 768px) {
+  .strip {
+    flex-direction: row;
+    gap: 0;
+    align-items: center;
+    inset: auto 0 0;
+    width: auto;
+    height: var(--bar-height);
+    padding-block: 0;
+    background: color-mix(in oklab, var(--color-canvas) 92%, transparent);
+    border-top: 1px solid var(--color-line);
+    border-right: 0;
+    backdrop-filter: blur(20px);
+  }
+
+  .strip .logo {
+    display: inline-flex;
+  }
+
+  /* The bar goes on in the panel, so its button and its line stay where they are. */
+  .top {
+    order: 1;
+    align-items: center;
+    height: var(--bar-height);
+    margin: calc(var(--edge) - var(--space-1)) calc(var(--edge) * -1) 0;
+    padding-inline: var(--edge);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .strip :is(.control:not(:first-child), .theme) {
+    display: none;
+  }
+
+  .panel {
+    max-width: 86vw;
+    padding-bottom: 0;
+    clip-path: none;
+    translate: -100% 0;
+    transition: translate var(--duration-move) var(--ease);
+  }
+
+  .dialog[open] .panel {
+    clip-path: none;
+    translate: none;
+  }
+
+  @starting-style {
+    .dialog[open] .panel {
+      clip-path: none;
+      translate: -100% 0;
+    }
+  }
+}
