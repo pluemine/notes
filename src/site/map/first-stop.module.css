@@ -1,0 +1,60 @@
+.start {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+  color: var(--color-ink-secondary);
+}
+
+.rail {
+  width: 100%;
+  margin-top: 9.25px;
+}
+
+/* An open stop in the middle of the line. It answers when the light comes by. */
+.stop {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.stop::before,
+.stop::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--color-ink-muted);
+  border-radius: var(--radius-full);
+}
+
+.stop::before {
+  background: var(--color-canvas);
+}
+
+.stop::after {
+  opacity: 0;
+  animation: answer 12s linear infinite;
+}
+
+/* The light is in the middle after a quarter of its way. */
+@keyframes answer {
+  24% {
+    opacity: 0;
+    scale: 1;
+  }
+
+  25% {
+    opacity: 0.8;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  40% {
+    opacity: 0;
+    scale: 3.4;
+  }
+}
