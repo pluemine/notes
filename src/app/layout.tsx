@@ -1,16 +1,39 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { arrangeMaps } from '@/content/arrange';
+import { getContent } from '@/content/read';
+import { hrefOfSubject } from '@/site/addresses';
+import { Menu } from '@/site/menu/menu';
 import { fontVariables } from '@/ui/fonts';
 import { HeadScript } from '@/ui/head-script';
 import { PointerEffects } from '@/ui/pointer/pointer-effects';
 import { Reveals } from '@/ui/reveal/reveals';
 import '@/ui/styles/index.css';
+import '@/site/site.css';
 
-export const metadata: Metadata = {
-  title: 'Notes',
-};
+export function generateMetadata(): Metadata {
+  const { site } = getContent();
+  return {
+    metadataBase: new URL(site.url),
+    title: `${site.logo}${site.name} · ${site.title}`,
+    description: site.summary,
+  };
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const content = getContent();
+  const { logo, name, mainSite } = content.site;
+  const groups = arrangeMaps(content).flatMap((map) =>
+    map.groups.map(({ id, name: title, stops }) => ({
+      id,
+      name: title,
+      links: stops.map(({ subject, field }) => ({
+        href: hrefOfSubject(subject.id),
+        name: subject.name,
+        color: field.color,
+      })),
+    })),
+  );
   return (
     // The script changes attributes of this element before React starts.
     <html
@@ -23,6 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <HeadScript />
       </head>
       <body>
+        <Menu site={{ logo, name, mainSite }} groups={groups} />
         {children}
         <Reveals />
         <PointerEffects />
