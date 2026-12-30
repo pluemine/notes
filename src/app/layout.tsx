@@ -4,6 +4,7 @@ import { arrangeMaps } from '@/content/arrange';
 import { getContent } from '@/content/read';
 import { hrefOfSubject } from '@/site/addresses';
 import { Menu } from '@/site/menu/menu';
+import { socialPicture } from '@/site/social-picture';
 import { fontVariables } from '@/ui/fonts';
 import { HeadScript } from '@/ui/head-script';
 import { PointerEffects } from '@/ui/pointer/pointer-effects';
@@ -18,6 +19,8 @@ export function generateMetadata(): Metadata {
     metadataBase: new URL(site.url),
     title: { default: `${name} · ${site.title}`, template: `%s · ${name}` },
     description: site.summary,
+    openGraph: { type: 'website', siteName: name, images: socialPicture },
+    twitter: { card: 'summary_large_image', images: socialPicture },
   };
 }
 
