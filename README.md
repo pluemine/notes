@@ -23,6 +23,12 @@ The site is then at `http://127.0.0.1:3000/notes`.
 | `pnpm format` | Formats every file                                       |
 | `pnpm check`  | Checks formatting, types and lint rules, and then builds |
 
+## The interface
+
+`src/ui` holds the colours, the type and the basic parts. Its files are the same as in [pluemine.github.io](https://github.com/pluemine/pluemine.github.io/tree/main/src/ui), where their use is explained, so that both sites look and behave alike. A change belongs in both.
+
+What only this site needs is in `src/site`.
+
 ## Making a change
 
 - `main` changes through pull requests, and every pull request has to pass `pnpm check`.
