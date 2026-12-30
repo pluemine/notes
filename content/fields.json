@@ -1,0 +1,7 @@
+[
+  { "id": "math", "name": "Math and data", "color": "red" },
+  { "id": "software", "name": "Software", "color": "pink" },
+  { "id": "systems", "name": "Systems", "color": "blue" },
+  { "id": "hardware", "name": "Hardware", "color": "violet" },
+  { "id": "science", "name": "Science and beyond", "color": "gray" }
+]
