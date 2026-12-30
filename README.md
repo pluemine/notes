@@ -50,6 +50,10 @@ What only this site needs is in `src/site`.
 - Branches are named `type/short-name`, such as `feat/home-page`.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org), one per logical step. Pull requests are merged with a merge commit, so each step stays in the history.
 
+## Publishing
+
+A change on `main` is checked, built and published to GitHub Pages by [`deploy.yml`](.github/workflows/deploy.yml). It can also be started by hand from the Actions tab.
+
 ## License
 
 The code is under the [MIT License](LICENSE). The writing and the pictures in [`content/`](content) are © Suchut Sapsathien, all rights reserved.
