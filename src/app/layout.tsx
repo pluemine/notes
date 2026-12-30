@@ -13,9 +13,10 @@ import '@/site/site.css';
 
 export function generateMetadata(): Metadata {
   const { site } = getContent();
+  const name = `${site.logo}${site.name}`;
   return {
     metadataBase: new URL(site.url),
-    title: `${site.logo}${site.name} · ${site.title}`,
+    title: { default: `${name} · ${site.title}`, template: `%s · ${name}` },
     description: site.summary,
   };
 }
