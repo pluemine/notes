@@ -1,0 +1,1382 @@
+{
+  "name": "Ways to integrate",
+  "question": "You know the slope. How do you find the way back?",
+  "parts": [
+    {
+      "id": "the-area-so-far",
+      "title": "The area so far",
+      "terms": ["Integral", "Antiderivative", "Fundamental theorem of calculus"],
+      "text": "An integral adds up thin strips: a height times a tiny width. The total so far is a curve of its own, and its slope is the height you are at. So to integrate is to go back from a slope.",
+      "facts": [
+        {
+          "name": "Go back",
+          "means": "$\\int f(x)\\,dx = F(x) + C$, where $F' = f$"
+        },
+        {
+          "name": "Two ends",
+          "means": "$\\int_a^b f(x)\\,dx = F(b) - F(a)$"
+        },
+        {
+          "name": "By heart",
+          "means": "$\\frac{1}{x}$ gives $\\ln|x|$, and $\\frac{1}{1+x^2}$ gives $\\arctan x$"
+        }
+      ],
+      "try": "Choose a curve, then collect its area",
+      "drawing": {
+        "kind": "area",
+        "curves": [
+          {
+            "name": "Line",
+            "curve": {
+              "formula": "x",
+              "math": "\\displaystyle\\int_0^x t\\,dt = \\dfrac{x^2}{2}",
+              "from": 0,
+              "to": 3,
+              "bottom": -0.4,
+              "top": 4.8
+            },
+            "area": "x^2 / 2",
+            "start": 0
+          },
+          {
+            "name": "Wave",
+            "curve": {
+              "formula": "cos(x)",
+              "math": "\\displaystyle\\int_0^x \\cos t\\,dt = \\sin x",
+              "from": 0,
+              "to": 6.2832,
+              "bottom": -1.4,
+              "top": 1.4
+            },
+            "area": "sin(x)",
+            "start": 0
+          },
+          {
+            "name": "One over x",
+            "curve": {
+              "formula": "1 / x",
+              "math": "\\displaystyle\\int_1^x \\dfrac{1}{t}\\,dt = \\ln x",
+              "from": 0,
+              "to": 6,
+              "bottom": -0.2,
+              "top": 2
+            },
+            "area": "ln(x)",
+            "start": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-the-variable",
+      "title": "Swap the variable",
+      "terms": ["Substitution", "u-substitution"],
+      "text": "Look for an inside with its own derivative beside it, and call the inside $u$. Every strip gets a new width and a new height, but its area stays. This is called substitution.",
+      "facts": [
+        {
+          "name": "Swap",
+          "means": "$u = g(x)$ and $du = g'(x)\\,dx$"
+        },
+        {
+          "name": "Number",
+          "means": "if only a number is missing, put it in and divide by it outside"
+        },
+        {
+          "name": "Ends",
+          "means": "$a$ and $b$ turn into $g(a)$ and $g(b)$"
+        }
+      ],
+      "try": "Choose an integral, then go from x to u",
+      "drawing": {
+        "kind": "swap",
+        "curves": [
+          {
+            "name": "Fraction",
+            "math": "\\displaystyle\\int_0^2 \\dfrac{2x}{x^2+1}\\,dx = \\int_1^5 \\dfrac{1}{u}\\,du",
+            "before": "2*x / (x^2 + 1)",
+            "inside": "x^2 + 1",
+            "after": "1 / x",
+            "start": 0,
+            "end": 2,
+            "from": -0.2,
+            "to": 5.3,
+            "bottom": -0.1,
+            "top": 1.15,
+            "says": {
+              "way": "The strips get wider and lower. No area is lost.",
+              "end": "Under u it is just 1/u, so the area is ln 5."
+            }
+          },
+          {
+            "name": "Power of e",
+            "math": "\\displaystyle\\int_0^{1.5} 2x\\,e^{-x^2}\\,dx = \\int_0^{2.25} e^{-u}\\,du",
+            "before": "2*x * exp(-x^2)",
+            "inside": "x^2",
+            "after": "exp(-x)",
+            "start": 0,
+            "end": 1.5,
+            "from": -0.1,
+            "to": 2.4,
+            "bottom": -0.1,
+            "top": 1.15,
+            "says": {
+              "way": "The strips at the left get narrow, the others wide.",
+              "end": "The factor 2x is gone. It went into the widths."
+            }
+          },
+          {
+            "name": "Wave",
+            "math": "\\displaystyle\\int_0^{\\pi/2} \\sin^2 x \\cos x\\,dx = \\int_0^1 u^2\\,du",
+            "before": "sin(x)^2 * cos(x)",
+            "inside": "sin(x)",
+            "after": "x^2",
+            "start": 0,
+            "end": 1.5707963268,
+            "from": -0.1,
+            "to": 1.7,
+            "bottom": -0.1,
+            "top": 1.15,
+            "says": {
+              "way": "The strips get narrower and higher. No area is lost.",
+              "end": "The waves are gone. Only a power is left: 1/3."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-parts",
+      "title": "By parts",
+      "terms": ["Integration by parts"],
+      "text": "Two kinds are multiplied, such as $x \\cos x$. Call one $u$ and the other $dv$. The area you want is one part of a rectangle, so find the easy part and take it away.",
+      "facts": [
+        {
+          "name": "Rule",
+          "means": "$\\int u\\,dv = uv - \\int v\\,du$"
+        },
+        {
+          "name": "Pick u",
+          "means": "$\\ln x$ or $\\arctan x$ first, then $x^n$, then waves and $e^x$"
+        },
+        {
+          "name": "Again",
+          "means": "$x^2$ needs two rounds. $e^x \\sin x$ comes back after two: move it to the left"
+        }
+      ],
+      "try": "Choose an integral and watch the rectangle",
+      "drawing": {
+        "kind": "trade",
+        "curves": [
+          {
+            "name": "$x \\cos x$",
+            "math": "\\displaystyle\\int_0^{\\pi/2} x \\cos x\\,dx = \\dfrac{\\pi}{2} - \\int_0^{\\pi/2} \\sin x\\,dx",
+            "first": "x",
+            "second": "sin(x)",
+            "start": 0,
+            "end": 1.5707963268,
+            "from": 0,
+            "to": 1.15,
+            "bottom": -0.28,
+            "top": 1.85,
+            "says": {
+              "way": "Take u = x and v = sin x. Both areas grow.",
+              "end": "In the end 1.57 less 1.00 leaves 0.57."
+            }
+          },
+          {
+            "name": "$\\ln x$",
+            "math": "\\displaystyle\\int_1^e \\ln x\\,dx = e - \\int_1^e 1\\,dx",
+            "first": "ln(x)",
+            "second": "x",
+            "start": 1,
+            "end": 2.7182818285,
+            "from": 0,
+            "to": 3.1,
+            "bottom": -0.18,
+            "top": 1.2,
+            "says": {
+              "way": "A log on its own: take u = ln x and v = x.",
+              "end": "In the end 2.72 less 1.72 leaves 1.00."
+            }
+          },
+          {
+            "name": "$\\arctan x$",
+            "math": "\\displaystyle\\int_0^1 \\arctan x\\,dx = \\dfrac{\\pi}{4} - \\int_0^1 \\dfrac{x}{1+x^2}\\,dx",
+            "first": "atan(x)",
+            "second": "x",
+            "start": 0,
+            "end": 1,
+            "from": 0,
+            "to": 1.15,
+            "bottom": -0.14,
+            "top": 0.95,
+            "says": {
+              "way": "Take u = arctan x and v = x. Both areas grow.",
+              "end": "In the end 0.79 less 0.35 leaves 0.44."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-the-fraction",
+      "title": "Split the fraction",
+      "terms": ["Partial fractions"],
+      "text": "A polynomial over a polynomial is a sum of small fractions that share one bottom. Take them apart again, and each one is easy. If the top is not of a lower degree, divide first.",
+      "facts": [
+        {
+          "math": "x - a",
+          "means": "$\\frac{A}{x-a}$ gives $A\\ln|x-a|$"
+        },
+        {
+          "math": "(x - a)^2",
+          "means": "$\\frac{A}{x-a} + \\frac{B}{(x-a)^2}$, one per power"
+        },
+        {
+          "math": "x^2 + 1",
+          "means": "$\\frac{Ax+B}{x^2+1}$ gives $\\ln$ and $\\arctan$"
+        }
+      ],
+      "try": "Choose a bottom, then add up its pieces",
+      "drawing": {
+        "kind": "split",
+        "curves": [
+          {
+            "name": "$x - a$",
+            "math": "\\dfrac{5x+1}{(x-1)(x+2)} = \\dfrac{2}{x-1} + \\dfrac{3}{x+2}",
+            "whole": "(5*x + 1) / ((x - 1)*(x + 2))",
+            "pieces": [
+              {
+                "name": "$\\dfrac{2}{x-1}$",
+                "formula": "2 / (x - 1)"
+              },
+              {
+                "name": "$\\dfrac{3}{x+2}$",
+                "formula": "3 / (x + 2)"
+              }
+            ],
+            "over": [2, 6],
+            "from": 1.4,
+            "to": 6.6,
+            "bottom": -0.3,
+            "top": 3.4,
+            "says": {
+              "way": "Each factor of the bottom gives one simple curve.",
+              "end": "Added up, they are the curve you began with."
+            }
+          },
+          {
+            "name": "$(x-a)^2$",
+            "math": "\\dfrac{2x+1}{(x+1)^2} = \\dfrac{2}{x+1} - \\dfrac{1}{(x+1)^2}",
+            "whole": "(2*x + 1) / (x + 1)^2",
+            "pieces": [
+              {
+                "name": "$\\dfrac{2}{x+1}$",
+                "formula": "2 / (x + 1)"
+              },
+              {
+                "name": "$\\dfrac{-1}{(x+1)^2}$",
+                "formula": "-1 / (x + 1)^2"
+              }
+            ],
+            "over": [0, 4],
+            "from": -0.3,
+            "to": 4.4,
+            "bottom": -1.2,
+            "top": 2.3,
+            "says": {
+              "way": "A factor that is there twice gives two curves.",
+              "end": "The second one is below zero, so it takes area away."
+            }
+          },
+          {
+            "name": "$x^2+1$",
+            "math": "\\dfrac{3x^2+3x+2}{(x+1)(x^2+1)} = \\dfrac{1}{x+1} + \\dfrac{2x+1}{x^2+1}",
+            "whole": "(3*x^2 + 3*x + 2) / ((x + 1)*(x^2 + 1))",
+            "pieces": [
+              {
+                "name": "$\\dfrac{1}{x+1}$",
+                "formula": "1 / (x + 1)"
+              },
+              {
+                "name": "$\\dfrac{2x}{x^2+1}$",
+                "formula": "2*x / (x^2 + 1)"
+              },
+              {
+                "name": "$\\dfrac{1}{x^2+1}$",
+                "formula": "1 / (x^2 + 1)"
+              }
+            ],
+            "over": [0, 4],
+            "from": -0.3,
+            "to": 4.4,
+            "bottom": -0.3,
+            "top": 2.6,
+            "says": {
+              "way": "The square gives two curves: 2x on top, and 1 on top.",
+              "end": "They give two logs and an arctan."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "save-one-for-du",
+      "title": "Save one for du",
+      "terms": ["Trigonometric integrals", "Odd powers"],
+      "text": "A power of waves with an odd one in it: put one piece aside. It turns into $du$. What is left is even, so a square rule writes it in $u$.",
+      "facts": [
+        {
+          "name": "Odd cos",
+          "means": "save $\\cos x$, take $u = \\sin x$, $\\cos^2 x = 1 - u^2$"
+        },
+        {
+          "name": "Odd sin",
+          "means": "save $\\sin x$, take $u = \\cos x$, $\\sin^2 x = 1 - u^2$"
+        },
+        {
+          "name": "Even sec",
+          "means": "save $\\sec^2 x$, take $u = \\tan x$, $\\sec^2 x = 1 + u^2$"
+        },
+        {
+          "name": "Odd tan",
+          "means": "save $\\sec x \\tan x$, take $u = \\sec x$, $\\tan^2 x = u^2 - 1$"
+        }
+      ],
+      "try": "Choose a power, then go from x to u",
+      "drawing": {
+        "kind": "swap",
+        "curves": [
+          {
+            "name": "Odd cos",
+            "math": "\\displaystyle\\int_0^{\\pi/2} \\cos^3 x\\,dx = \\int_0^1 (1-u^2)\\,du",
+            "before": "cos(x)^3",
+            "inside": "sin(x)",
+            "after": "1 - x^2",
+            "start": 0,
+            "end": 1.5707963268,
+            "from": -0.1,
+            "to": 1.7,
+            "bottom": -0.1,
+            "top": 1.15,
+            "says": {
+              "way": "One cos x goes into the widths.",
+              "end": "What is left is a plain polynomial: 2/3."
+            }
+          },
+          {
+            "name": "Even sec",
+            "math": "\\displaystyle\\int_0^{\\pi/4} \\sec^4 x\\,dx = \\int_0^1 (1+u^2)\\,du",
+            "before": "1 / cos(x)^4",
+            "inside": "sin(x) / cos(x)",
+            "after": "1 + x^2",
+            "start": 0,
+            "end": 0.7853981634,
+            "from": -0.06,
+            "to": 1.1,
+            "bottom": -0.3,
+            "top": 4.3,
+            "says": {
+              "way": "Two of the four go into the widths.",
+              "end": "What is left is a plain polynomial: 4/3."
+            }
+          },
+          {
+            "name": "Odd tan",
+            "math": "\\displaystyle\\int_0^{\\pi/4} \\tan^3 x \\sec x\\,dx = \\int_1^{\\sqrt{2}} (u^2-1)\\,du",
+            "before": "sin(x)^3 / cos(x)^4",
+            "inside": "1 / cos(x)",
+            "after": "x^2 - 1",
+            "start": 0,
+            "end": 0.7853981634,
+            "from": -0.08,
+            "to": 1.55,
+            "bottom": -0.12,
+            "top": 1.55,
+            "says": {
+              "way": "sec x tan x goes into the widths.",
+              "end": "The area starts at u = 1, because sec 0 is 1."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "even-powers",
+      "title": "Even powers",
+      "terms": ["Half-angle formulas", "Reduction formula"],
+      "text": "No odd one is left to save? Double the angle, and the power drops to half. Over whole turns a wave adds nothing, so only the level part counts.",
+      "facts": [
+        {
+          "math": "\\sin^2 x",
+          "means": "$(1 - \\cos 2x)/2$"
+        },
+        {
+          "math": "\\cos^2 x",
+          "means": "$(1 + \\cos 2x)/2$"
+        },
+        {
+          "math": "\\tan^2 x",
+          "means": "$\\sec^2 x - 1$, and $\\sec^2 x$ gives $\\tan x$"
+        },
+        {
+          "math": "\\sec^3 x",
+          "means": "by parts, it gives $\\frac{1}{2}\\sec x\\tan x + \\frac{1}{2}\\ln|\\sec x + \\tan x|$"
+        }
+      ],
+      "try": "Choose a power, then add its waves",
+      "drawing": {
+        "kind": "split",
+        "curves": [
+          {
+            "name": "$\\sin^2 x$",
+            "math": "\\sin^2 x = \\dfrac{1}{2} - \\dfrac{\\cos 2x}{2}",
+            "whole": "sin(x)^2",
+            "pieces": [
+              {
+                "name": "$\\dfrac{1}{2}$",
+                "formula": "1 / 2"
+              },
+              {
+                "name": "$-\\dfrac{\\cos 2x}{2}$",
+                "formula": "-cos(2*x) / 2"
+              }
+            ],
+            "over": [0, 6.2831853072],
+            "from": -0.2,
+            "to": 6.5,
+            "bottom": -0.65,
+            "top": 1.15,
+            "says": {
+              "way": "What the wave adds in one place it takes away in another.",
+              "end": "The shape is new, but the area is still the level part."
+            }
+          },
+          {
+            "name": "$\\sin^2 x \\cos^2 x$",
+            "math": "\\sin^2 x \\cos^2 x = \\dfrac{1}{8} - \\dfrac{\\cos 4x}{8}",
+            "whole": "sin(x)^2 * cos(x)^2",
+            "pieces": [
+              {
+                "name": "$\\dfrac{1}{8}$",
+                "formula": "1 / 8"
+              },
+              {
+                "name": "$-\\dfrac{\\cos 4x}{8}$",
+                "formula": "-cos(4*x) / 8"
+              }
+            ],
+            "over": [0, 6.2831853072],
+            "from": -0.2,
+            "to": 6.5,
+            "bottom": -0.17,
+            "top": 0.3,
+            "says": {
+              "way": "Half of sin 2x, squared. So the angle doubles twice.",
+              "end": "The shape is new, but the area is still the level part."
+            }
+          },
+          {
+            "name": "$\\sin^4 x$",
+            "math": "\\sin^4 x = \\dfrac{3}{8} - \\dfrac{\\cos 2x}{2} + \\dfrac{\\cos 4x}{8}",
+            "whole": "sin(x)^4",
+            "pieces": [
+              {
+                "name": "$\\dfrac{3}{8}$",
+                "formula": "3 / 8"
+              },
+              {
+                "name": "$-\\dfrac{\\cos 2x}{2}$",
+                "formula": "-cos(2*x) / 2"
+              },
+              {
+                "name": "$\\dfrac{\\cos 4x}{8}$",
+                "formula": "cos(4*x) / 8"
+              }
+            ],
+            "over": [0, 6.2831853072],
+            "from": -0.2,
+            "to": 6.5,
+            "bottom": -0.65,
+            "top": 1.15,
+            "says": {
+              "way": "The rule is used twice, so there are two waves.",
+              "end": "The shape is new, but the area is still the level part."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "draw-a-triangle",
+      "title": "Draw a triangle",
+      "terms": ["Trigonometric substitution"],
+      "text": "A root with a square and a number in it is one side of a right triangle. Name the angle instead of $x$, and the root turns into one wave. Then change $dx$ too.",
+      "facts": [
+        {
+          "math": "\\sqrt{a^2 - x^2}",
+          "means": "$x = a\\sin\\theta$, root $a\\cos\\theta$"
+        },
+        {
+          "math": "\\sqrt{a^2 + x^2}",
+          "means": "$x = a\\tan\\theta$, root $a\\sec\\theta$"
+        },
+        {
+          "math": "\\sqrt{x^2 - a^2}",
+          "means": "$x = a\\sec\\theta$, root $a\\tan\\theta$"
+        },
+        {
+          "name": "Mixed",
+          "means": "complete the square: $8 - 2x - x^2 = 9 - (x+1)^2$"
+        }
+      ],
+      "try": "Choose a root, then move x",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "$9 - x^2$",
+            "math": "x = 3\\sin\\theta \\quad \\sqrt{9-x^2} = 3\\cos\\theta",
+            "moves": "x",
+            "from": 0.5,
+            "to": 2.7,
+            "figure": {
+              "from": -0.9,
+              "to": 4.2,
+              "bottom": -0.6,
+              "top": 3.8,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 3,
+                  "from": 0,
+                  "to": 90,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["sqrt(9 - x^2)", 0],
+                    ["sqrt(9 - x^2)", "x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["sqrt(9 - x^2)", 0],
+                    ["sqrt(9 - x^2)", "x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.7,
+                  "from": 0,
+                  "to": "57.29578 * atan(x / sqrt(9 - x^2))"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["sqrt(9 - x^2) / 2 - 0.12", "x / 2 + 0.12"],
+                  "side": "left",
+                  "text": "3"
+                },
+                {
+                  "at": ["sqrt(9 - x^2)", "x / 2"],
+                  "side": "right",
+                  "text": "x"
+                },
+                {
+                  "at": ["sqrt(9 - x^2) / 2", 0],
+                  "side": "below",
+                  "text": "√(9 − x²)"
+                },
+                {
+                  "at": [0.95, 0.25],
+                  "side": "middle",
+                  "text": "θ"
+                }
+              ]
+            },
+            "sizes": [
+              {
+                "name": "x",
+                "value": "x",
+                "decimals": 2
+              },
+              {
+                "name": "Root",
+                "value": "sqrt(9 - x^2)",
+                "decimals": 2
+              },
+              {
+                "name": "θ",
+                "value": "57.29578 * atan(x / sqrt(9 - x^2))",
+                "unit": "°",
+                "decimals": 0
+              }
+            ],
+            "says": "The 3 is the long side, so x and the root are the short ones."
+          },
+          {
+            "name": "$9 + x^2$",
+            "math": "x = 3\\tan\\theta \\quad \\sqrt{9+x^2} = 3\\sec\\theta",
+            "moves": "x",
+            "from": 1,
+            "to": 3.4,
+            "figure": {
+              "from": -0.9,
+              "to": 4.2,
+              "bottom": -0.6,
+              "top": 3.8,
+              "pieces": [
+                {
+                  "points": [
+                    [3, 0],
+                    [3, 3.5]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [3, 0],
+                    [3, "x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [3, 0],
+                    [3, "x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.7,
+                  "from": 0,
+                  "to": "57.29578 * atan(x / 3)"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [1.38, "x / 2 + 0.12"],
+                  "side": "left",
+                  "text": "√(9 + x²)"
+                },
+                {
+                  "at": [3, "x / 2"],
+                  "side": "right",
+                  "text": "x"
+                },
+                {
+                  "at": [1.5, 0],
+                  "side": "below",
+                  "text": "3"
+                },
+                {
+                  "at": [0.95, 0.25],
+                  "side": "middle",
+                  "text": "θ"
+                }
+              ]
+            },
+            "sizes": [
+              {
+                "name": "x",
+                "value": "x",
+                "decimals": 2
+              },
+              {
+                "name": "Root",
+                "value": "sqrt(9 + x^2)",
+                "decimals": 2
+              },
+              {
+                "name": "θ",
+                "value": "57.29578 * atan(x / 3)",
+                "unit": "°",
+                "decimals": 0
+              }
+            ],
+            "says": "A plus: the root is the long side."
+          },
+          {
+            "name": "$x^2 - 9$",
+            "math": "x = 3\\sec\\theta \\quad \\sqrt{x^2-9} = 3\\tan\\theta",
+            "moves": "x",
+            "from": 3.1,
+            "to": 4.5,
+            "figure": {
+              "from": -0.9,
+              "to": 4.2,
+              "bottom": -0.6,
+              "top": 3.8,
+              "pieces": [
+                {
+                  "points": [
+                    [3, 0],
+                    [3, 3.5]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [3, 0],
+                    [3, "sqrt(x^2 - 9)"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [3, 0],
+                    [3, "sqrt(x^2 - 9)"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.7,
+                  "from": 0,
+                  "to": "57.29578 * atan(sqrt(x^2 - 9) / 3)"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [1.38, "sqrt(x^2 - 9) / 2 + 0.12"],
+                  "side": "left",
+                  "text": "x"
+                },
+                {
+                  "at": [3, "sqrt(x^2 - 9) / 2"],
+                  "side": "right",
+                  "text": "√(x² − 9)"
+                },
+                {
+                  "at": [1.5, 0],
+                  "side": "below",
+                  "text": "3"
+                },
+                {
+                  "at": [0.95, 0.25],
+                  "side": "middle",
+                  "text": "θ"
+                }
+              ]
+            },
+            "sizes": [
+              {
+                "name": "x",
+                "value": "x",
+                "decimals": 2
+              },
+              {
+                "name": "Root",
+                "value": "sqrt(x^2 - 9)",
+                "decimals": 2
+              },
+              {
+                "name": "θ",
+                "value": "57.29578 * atan(sqrt(x^2 - 9) / 3)",
+                "unit": "°",
+                "decimals": 0
+              }
+            ],
+            "says": "Here x is the long side, so the root is a short one."
+          }
+        ]
+      }
+    },
+    {
+      "id": "half-the-angle",
+      "title": "Half the angle",
+      "terms": ["Weierstrass substitution", "Tangent half-angle"],
+      "text": "One swap turns every fraction of $\\sin x$ and $\\cos x$ into a plain fraction. Draw a line from the left end of the circle. The height where it crosses the middle is $z$.",
+      "facts": [
+        {
+          "math": "z",
+          "means": "$\\tan\\dfrac{x}{2}$, and $dx = \\dfrac{2}{1+z^2}\\,dz$"
+        },
+        {
+          "math": "\\sin x",
+          "means": "$\\dfrac{2z}{1+z^2}$"
+        },
+        {
+          "math": "\\cos x",
+          "means": "$\\dfrac{1-z^2}{1+z^2}$"
+        },
+        {
+          "name": "Example",
+          "means": "$\\dfrac{dx}{1+\\cos x}$ is just $dz$"
+        }
+      ],
+      "try": "Turn the angle and follow z",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Circle",
+            "math": "z = \\tan\\dfrac{x}{2}",
+            "moves": "Angle x",
+            "from": 0.35,
+            "to": 1.5,
+            "figure": {
+              "from": -1.3,
+              "to": 1.5,
+              "bottom": -0.25,
+              "top": 1.25,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 1,
+                  "from": 0,
+                  "to": 180,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-1.15, 0],
+                    [1.15, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, 1]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["cos(x)", "sin(x)"],
+                    ["cos(x)", 0]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [-1, 0],
+                    [0, 0],
+                    [0, "sin(x) / (1 + cos(x))"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-1, 0],
+                    ["cos(x)", "sin(x)"],
+                    [0, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, "sin(x) / (1 + cos(x))"]
+                  ]
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.2,
+                  "from": 0,
+                  "to": "57.29578 * x"
+                },
+                {
+                  "center": [-1, 0],
+                  "radius": 0.34,
+                  "from": 0,
+                  "to": "57.29578 * x / 2"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, "sin(x) / (1 + cos(x)) / 2"],
+                  "side": "left",
+                  "text": "z"
+                },
+                {
+                  "at": ["0.3 * cos(x / 2)", "0.3 * sin(x / 2)"],
+                  "side": "middle",
+                  "text": "x"
+                },
+                {
+                  "at": ["-1 + 0.48 * cos(x / 4)", "0.48 * sin(x / 4)"],
+                  "side": "middle",
+                  "text": "x/2"
+                },
+                {
+                  "at": [-0.5, -0.05],
+                  "side": "below",
+                  "text": "1"
+                }
+              ]
+            },
+            "sizes": [
+              {
+                "name": "z",
+                "value": "sin(x) / (1 + cos(x))",
+                "decimals": 2
+              },
+              {
+                "name": "Height, sin x",
+                "value": "sin(x)",
+                "decimals": 2
+              },
+              {
+                "name": "Across, cos x",
+                "value": "cos(x)",
+                "decimals": 2
+              }
+            ],
+            "says": "The angle at the far end is half of x, and z is its tangent."
+          }
+        ]
+      }
+    },
+    {
+      "id": "which-way-first",
+      "title": "Which way first",
+      "terms": ["Integration techniques"],
+      "text": "Many integrals look alike but want a different way. Ask the questions from the top and stop at the first yes.",
+      "facts": [
+        {
+          "name": "Before",
+          "means": "make it simpler: multiply out, split a sum, use a square rule"
+        },
+        {
+          "name": "After",
+          "means": "take the derivative of your answer. You must get back to the start"
+        }
+      ],
+      "try": "Choose an integral and see where it stops",
+      "drawing": {
+        "kind": "decide",
+        "ways": [
+          {
+            "ask": "Is there an inside with its derivative beside it?",
+            "way": "Swap the variable"
+          },
+          {
+            "ask": "Is it a polynomial over a polynomial?",
+            "way": "Split the fraction"
+          },
+          {
+            "ask": "Is there a root of a square and a number?",
+            "way": "Draw a triangle"
+          },
+          {
+            "ask": "Is it only powers of waves?",
+            "way": "Save one, or halve"
+          },
+          {
+            "ask": "Are sin x and cos x in a fraction?",
+            "way": "Half the angle"
+          },
+          {
+            "ask": "Are two kinds multiplied, or is a log alone?",
+            "way": "By parts"
+          }
+        ],
+        "examples": [
+          {
+            "name": "$x\\sqrt{9-x^2}$",
+            "takes": "Swap the variable",
+            "says": "Take $u = 9 - x^2$. Its derivative $-2x$ is there, up to a number."
+          },
+          {
+            "name": "$\\sqrt{9-x^2}$",
+            "takes": "Draw a triangle",
+            "says": "No $x$ stands beside the root. Take $x = 3\\sin\\theta$."
+          },
+          {
+            "name": "$x/(x^2-4)$",
+            "takes": "Swap the variable",
+            "says": "Take $u = x^2 - 4$. Splitting works too, but it is longer."
+          },
+          {
+            "name": "$1/(x^2-4)$",
+            "takes": "Split the fraction",
+            "says": "The bottom is $(x-2)(x+2)$, so there are two pieces."
+          },
+          {
+            "name": "$\\cos^4 x$",
+            "takes": "Save one, or halve",
+            "says": "The power is even, so use $\\cos^2 x = \\frac{1+\\cos 2x}{2}$ twice."
+          },
+          {
+            "name": "$1/(2+\\cos x)$",
+            "takes": "Half the angle",
+            "says": "Take $z = \\tan\\frac{x}{2}$. A plain fraction $\\frac{2}{3+z^2}$ is left."
+          },
+          {
+            "name": "$x^2\\ln x$",
+            "takes": "By parts",
+            "says": "Take $u = \\ln x$ and $dv = x^2\\,dx$, so the log goes away."
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "First decide which way to take. Then choose an answer, and open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "Find $\\displaystyle\\int_0^1 x(x^2+1)^3\\,dx$.",
+        "options": [
+          {
+            "text": "$\\dfrac{1}{8}$",
+            "says": "The ends are still those of $x$. In $u$ they go from 1 to 2."
+          },
+          {
+            "text": "$\\dfrac{15}{8}$",
+            "isRight": true,
+            "says": "Right. New name, new ends."
+          },
+          {
+            "text": "$\\dfrac{15}{4}$",
+            "says": "$du$ is $2x\\,dx$, so a half is missing."
+          }
+        ],
+        "steps": [
+          "The inside is $u = x^2 + 1$, and $du = 2x\\,dx$, so $x\\,dx = \\dfrac{du}{2}$.",
+          "Move the ends: $x = 0$ gives $u = 1$, and $x = 1$ gives $u = 2$.",
+          "$\\dfrac{1}{2}\\int_1^2 u^3\\,du = \\dfrac{1}{2}\\left[\\dfrac{u^4}{4}\\right]_1^2$",
+          "$\\dfrac{16 - 1}{8} = \\dfrac{15}{8}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x * (x^2 + 1)^3",
+            "math": "f(x) = x(x^2+1)^3",
+            "from": -0.1,
+            "to": 1.1,
+            "bottom": -0.8,
+            "top": 9
+          },
+          "marks": [],
+          "area": [0, 1]
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "Find $\\displaystyle\\int_0^1 x e^{2x}\\,dx$.",
+        "options": [
+          {
+            "text": "$\\dfrac{e^2 + 1}{4}$",
+            "isRight": true,
+            "says": "Right. The lower end adds the $\\frac{1}{4}$."
+          },
+          {
+            "text": "$\\dfrac{e^2 - 1}{4}$",
+            "says": "Look at the lower end again: minus a minus is plus."
+          },
+          {
+            "text": "$\\dfrac{e^2}{2}$",
+            "says": "That is only $uv$. Take $\\int v\\,du$ away."
+          }
+        ],
+        "steps": [
+          "Take $u = x$ and $dv = e^{2x}\\,dx$. Then $du = dx$ and $v = \\dfrac{e^{2x}}{2}$.",
+          "$\\left[\\dfrac{x e^{2x}}{2}\\right]_0^1 - \\int_0^1 \\dfrac{e^{2x}}{2}\\,dx = \\dfrac{e^2}{2} - \\left[\\dfrac{e^{2x}}{4}\\right]_0^1$",
+          "$\\dfrac{e^2}{2} - \\dfrac{e^2}{4} + \\dfrac{1}{4} = \\dfrac{e^2 + 1}{4}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x * exp(2*x)",
+            "math": "f(x) = x e^{2x}",
+            "from": -0.1,
+            "to": 1.1,
+            "bottom": -0.6,
+            "top": 8
+          },
+          "marks": [],
+          "area": [0, 1]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_1^e x^2 \\ln x\\,dx$.",
+        "options": [
+          {
+            "text": "$\\dfrac{e^3}{3}$",
+            "says": "That is only $uv$. Take $\\int v\\,du$ away."
+          },
+          {
+            "text": "$\\dfrac{2e^3 - 1}{9}$",
+            "says": "Check the lower end: $-\\left(-\\frac{1}{9}\\right)$ is plus."
+          },
+          {
+            "text": "$\\dfrac{2e^3 + 1}{9}$",
+            "isRight": true,
+            "says": "Right. The log is $u$, because its derivative is a power."
+          }
+        ],
+        "steps": [
+          "Take $u = \\ln x$ and $dv = x^2\\,dx$. Then $du = \\dfrac{dx}{x}$ and $v = \\dfrac{x^3}{3}$.",
+          "$\\left[\\dfrac{x^3}{3}\\ln x\\right]_1^e - \\int_1^e \\dfrac{x^2}{3}\\,dx$",
+          "$\\dfrac{e^3}{3} - \\left[\\dfrac{x^3}{9}\\right]_1^e = \\dfrac{e^3}{3} - \\dfrac{e^3 - 1}{9}$",
+          "$\\dfrac{2e^3 + 1}{9} \\approx 4.57$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x^2 * ln(x)",
+            "math": "f(x) = x^2 \\ln x",
+            "from": 0,
+            "to": 3,
+            "bottom": -1,
+            "top": 8
+          },
+          "marks": [],
+          "area": [1, 2.7182818285]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int e^x \\sin 2x\\,dx$.",
+        "options": [
+          {
+            "text": "$\\dfrac{e^x(\\sin 2x - 2\\cos 2x)}{5} + C$",
+            "isRight": true,
+            "says": "Right. Two rounds bring the same integral back."
+          },
+          {
+            "text": "$\\dfrac{e^x(\\sin 2x + 2\\cos 2x)}{5} + C$",
+            "says": "Take its derivative: the $\\cos 2x$ does not cancel. Check the signs."
+          },
+          {
+            "text": "By parts never ends here",
+            "says": "The same integral comes back after two rounds, and that is the trick."
+          }
+        ],
+        "steps": [
+          "Call it $I$. First round, $u = \\sin 2x$ and $dv = e^x\\,dx$: $I = e^x \\sin 2x - 2\\int e^x \\cos 2x\\,dx$.",
+          "Second round, $u = \\cos 2x$: $\\int e^x \\cos 2x\\,dx = e^x \\cos 2x + 2I$.",
+          "Put it in: $I = e^x \\sin 2x - 2e^x \\cos 2x - 4I$.",
+          "Move $4I$ to the left: $5I = e^x(\\sin 2x - 2\\cos 2x)$.",
+          "Divide by $5$ and add $C$."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int \\dfrac{x^2 + 1}{x^2 - x}\\,dx$.",
+        "options": [
+          {
+            "text": "$-\\ln|x| + 2\\ln|x-1| + C$",
+            "says": "Top and bottom have the same degree. Divide first."
+          },
+          {
+            "text": "$x - \\ln|x| + 2\\ln|x-1| + C$",
+            "isRight": true,
+            "says": "Right. Divide first, then split what is left."
+          },
+          {
+            "text": "$x + \\ln|x| - 2\\ln|x-1| + C$",
+            "says": "The signs changed places. Put $x = 0$ and $x = 1$ in again."
+          }
+        ],
+        "steps": [
+          "The degrees are the same, so divide: $\\dfrac{x^2 + 1}{x^2 - x} = 1 + \\dfrac{x + 1}{x(x - 1)}$.",
+          "Split: $x + 1 = A(x - 1) + Bx$.",
+          "$x = 0$ gives $A = -1$, and $x = 1$ gives $B = 2$.",
+          "$\\int \\left(1 - \\dfrac{1}{x} + \\dfrac{2}{x - 1}\\right)dx = x - \\ln|x| + 2\\ln|x - 1| + C$"
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_0^1 \\dfrac{4}{(x+1)(x^2+1)}\\,dx$.",
+        "options": [
+          {
+            "text": "$3\\ln 2 + \\dfrac{\\pi}{2}$",
+            "says": "The $x$ over $x^2 + 1$ has a minus: $-2x + 2$."
+          },
+          {
+            "text": "$\\ln 2 + \\dfrac{\\pi}{4}$",
+            "says": "$\\arctan 1$ is $\\frac{\\pi}{4}$, and it has a 2 in front."
+          },
+          {
+            "text": "$\\ln 2 + \\dfrac{\\pi}{2}$",
+            "isRight": true,
+            "says": "Right. Two logs and an arctan."
+          }
+        ],
+        "steps": [
+          "$x^2 + 1$ has no real root, so $\\dfrac{4}{(x+1)(x^2+1)} = \\dfrac{A}{x+1} + \\dfrac{Bx + C}{x^2+1}$.",
+          "$4 = A(x^2 + 1) + (Bx + C)(x + 1)$. $x = -1$ gives $A = 2$.",
+          "The $x^2$ need $A + B = 0$, so $B = -2$. The numbers need $A + C = 4$, so $C = 2$.",
+          "$\\Big[2\\ln(x+1) - \\ln(x^2+1) + 2\\arctan x\\Big]_0^1$",
+          "$2\\ln 2 - \\ln 2 + 2 \\cdot \\dfrac{\\pi}{4} = \\ln 2 + \\dfrac{\\pi}{2}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "4 / ((x + 1)*(x^2 + 1))",
+            "math": "f(x) = \\dfrac{4}{(x+1)(x^2+1)}",
+            "from": -0.1,
+            "to": 1.4,
+            "bottom": -0.4,
+            "top": 4.6
+          },
+          "marks": [],
+          "area": [0, 1]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_0^{\\pi/2} \\sin^3 x \\cos^2 x\\,dx$.",
+        "options": [
+          {
+            "text": "$\\dfrac{2}{15}$",
+            "isRight": true,
+            "says": "Right. One sine is saved, and the ends turn round."
+          },
+          {
+            "text": "$-\\dfrac{2}{15}$",
+            "says": "The curve is above zero here. $du = -\\sin x\\,dx$ has a minus."
+          },
+          {
+            "text": "$\\dfrac{8}{15}$",
+            "says": "$\\sin^2 x$ is $1 - u^2$, so the two fractions are subtracted, not added."
+          }
+        ],
+        "steps": [
+          "The sine is odd. Save $\\sin x$ and take $u = \\cos x$, so $du = -\\sin x\\,dx$.",
+          "What is left: $\\sin^2 x \\cos^2 x = (1 - u^2)u^2$.",
+          "Ends: $u$ goes from $1$ to $0$. The minus turns them round: $\\int_0^1 (u^2 - u^4)\\,du$.",
+          "$\\dfrac{1}{3} - \\dfrac{1}{5} = \\dfrac{2}{15}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "sin(x)^3 * cos(x)^2",
+            "math": "f(x) = \\sin^3 x \\cos^2 x",
+            "from": -0.1,
+            "to": 1.7,
+            "bottom": -0.03,
+            "top": 0.24
+          },
+          "marks": [],
+          "area": [0, 1.5707963268]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_0^{\\pi/4} \\tan^4 x\\,dx$.",
+        "options": [
+          {
+            "text": "$\\dfrac{1}{5}$",
+            "says": "The power rule needs a $\\sec^2 x$ beside it. There is none."
+          },
+          {
+            "text": "$\\dfrac{1}{3}$",
+            "says": "That is the first part. $\\int \\tan^2 x\\,dx$ still has to go."
+          },
+          {
+            "text": "$\\dfrac{\\pi}{4} - \\dfrac{2}{3}$",
+            "isRight": true,
+            "says": "Right. The rule $\\tan^2 x = \\sec^2 x - 1$ is used twice."
+          }
+        ],
+        "steps": [
+          "No $\\sec x$ is there to save, so use the rule: $\\tan^4 x = \\tan^2 x \\sec^2 x - \\tan^2 x$.",
+          "First part, $u = \\tan x$: $\\int_0^1 u^2\\,du = \\dfrac{1}{3}$.",
+          "Second part: $\\int_0^{\\pi/4} (\\sec^2 x - 1)\\,dx = \\Big[\\tan x - x\\Big]_0^{\\pi/4} = 1 - \\dfrac{\\pi}{4}$.",
+          "$\\dfrac{1}{3} - 1 + \\dfrac{\\pi}{4} = \\dfrac{\\pi}{4} - \\dfrac{2}{3} \\approx 0.12$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "(sin(x) / cos(x))^4",
+            "math": "f(x) = \\tan^4 x",
+            "from": -0.1,
+            "to": 0.9,
+            "bottom": -0.12,
+            "top": 1.4
+          },
+          "marks": [],
+          "area": [0, 0.7853981634]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_{-1}^{2} \\sqrt{8 - 2x - x^2}\\,dx$.",
+        "options": [
+          {
+            "text": "$\\dfrac{9\\pi}{2}$",
+            "says": "$\\cos^2\\theta$ is $\\frac{1 + \\cos 2\\theta}{2}$. A half is missing."
+          },
+          {
+            "text": "$\\dfrac{9\\pi}{4}$",
+            "isRight": true,
+            "says": "Right. It is a quarter of a circle with radius 3."
+          },
+          {
+            "text": "$\\dfrac{3\\pi}{4}$",
+            "says": "One $3$ is missing. The root gives a $3$, and $dx$ gives another one."
+          }
+        ],
+        "steps": [
+          "Complete the square: $8 - 2x - x^2 = 9 - (x + 1)^2$.",
+          "Take $x + 1 = 3\\sin\\theta$, so the root is $3\\cos\\theta$ and $dx = 3\\cos\\theta\\,d\\theta$.",
+          "Ends: $x = -1$ gives $\\theta = 0$, and $x = 2$ gives $\\theta = \\dfrac{\\pi}{2}$.",
+          "$\\int_0^{\\pi/2} 9\\cos^2\\theta\\,d\\theta = \\dfrac{9}{2}\\left[\\theta + \\dfrac{\\sin 2\\theta}{2}\\right]_0^{\\pi/2}$",
+          "$\\dfrac{9}{2} \\cdot \\dfrac{\\pi}{2} = \\dfrac{9\\pi}{4}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "sqrt(8 - 2*x - x^2)",
+            "math": "f(x) = \\sqrt{8 - 2x - x^2}",
+            "from": -4.4,
+            "to": 2.4,
+            "bottom": -0.3,
+            "top": 3.4
+          },
+          "marks": [],
+          "area": [-1, 2]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_0^{\\pi/2} \\dfrac{dx}{5 + 4\\cos x}$.",
+        "options": [
+          {
+            "text": "$\\dfrac{2}{3}\\arctan\\dfrac{1}{3}$",
+            "isRight": true,
+            "says": "Right. After the swap only $\\dfrac{2}{9 + z^2}$ is left."
+          },
+          {
+            "text": "$\\dfrac{1}{3}\\arctan\\dfrac{1}{3}$",
+            "says": "$dx$ is $\\dfrac{2}{1+z^2}\\,dz$. The 2 is missing."
+          },
+          {
+            "text": "$2\\arctan\\dfrac{1}{3}$",
+            "says": "$\\int \\dfrac{dz}{9 + z^2}$ also has a $\\frac{1}{3}$ in front."
+          }
+        ],
+        "steps": [
+          "Take $z = \\tan\\dfrac{x}{2}$, so $\\cos x = \\dfrac{1 - z^2}{1 + z^2}$ and $dx = \\dfrac{2\\,dz}{1 + z^2}$.",
+          "Multiply it out: $\\dfrac{2\\,dz}{5(1 + z^2) + 4(1 - z^2)} = \\dfrac{2\\,dz}{9 + z^2}$.",
+          "Ends: $x = 0$ gives $z = 0$, and $x = \\dfrac{\\pi}{2}$ gives $z = \\tan\\dfrac{\\pi}{4} = 1$.",
+          "$\\int_0^1 \\dfrac{2\\,dz}{9 + z^2} = \\left[\\dfrac{2}{3}\\arctan\\dfrac{z}{3}\\right]_0^1 = \\dfrac{2}{3}\\arctan\\dfrac{1}{3} \\approx 0.21$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1 / (5 + 4*cos(x))",
+            "math": "f(x) = \\dfrac{1}{5 + 4\\cos x}",
+            "from": -0.1,
+            "to": 1.8,
+            "bottom": -0.03,
+            "top": 0.28
+          },
+          "marks": [],
+          "area": [0, 1.5707963268]
+        }
+      }
+    ]
+  }
+}
