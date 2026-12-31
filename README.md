@@ -28,15 +28,16 @@ The site is then at `http://127.0.0.1:3000/notes`.
 
 Everything a visitor reads is in `content/`.
 
-| File               | Holds                                                                     |
-| ------------------ | ------------------------------------------------------------------------- |
-| `site.json`        | The addresses, the name, and the words on the first page                  |
-| `collections.json` | What belongs together, such as University, and its groups, such as Year 1 |
-| `fields.json`      | The fields of subjects, each with its color                               |
+| File               | Holds                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------ |
+| `site.json`        | The addresses, the name, and the words on the first page                             |
+| `collections.json` | What belongs together, such as University, and its groups, such as University Year 1 |
+| `fields.json`      | The fields of subjects, each with its color                                          |
+| `subjects/`        | A folder for each subject: `subject.json`, and its chapters in `chapters/`           |
 
-Groups and fields are shown in the order of their files, and only when they have subjects.
+Groups and fields are shown in the order of their files, and only when they have subjects. The name of a chapter's file, such as `01-slope-from-zero.json`, gives its place and its address. A new file needs a restart of `pnpm dev`.
 
-Every field is defined in [`src/content/schema.ts`](src/content/schema.ts). A mistake is reported with its file and field.
+The fields are defined in [`src/content/`](src/content), starting from [`schema.ts`](src/content/schema.ts). A mistake is reported with its file and field.
 
 ## The interface
 
