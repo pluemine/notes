@@ -62,7 +62,7 @@ export function Between({
     { ...example, ...way },
     signs.stops,
     from,
-    true,
+    'again',
   );
   const inside = Math.min(to, Math.max(from, x));
   const stop = nearIn({ ...example, ...way }, signs.stops, inside);

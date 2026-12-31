@@ -41,7 +41,7 @@ export function Area({
     };
   }, [frame, area, start]);
 
-  const { x, isMine, move, restart, drag } = useJourney(stage, frame, signs.stops, start, true);
+  const { x, isMine, move, restart, drag } = useJourney(stage, frame, signs.stops, start, 'again');
   const inside = Math.max(start, x);
   const stop = nearIn(frame, signs.stops, inside);
   const at = isMine ? (stop?.x ?? inside) : inside;

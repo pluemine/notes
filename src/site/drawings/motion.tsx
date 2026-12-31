@@ -64,7 +64,7 @@ export function Motion({
   const stage = useRef<HTMLDivElement>(null);
   const { formula, draw, parts, places, fastest } = useMemo(() => read(example), [example]);
 
-  const { x, isMine, move, restart, drag } = useJourney(stage, frame, places, frame.from, true);
+  const { x, isMine, move, restart, drag } = useJourney(stage, frame, places, frame.from, 'again');
   const place = nearIn(frame, places, x);
   // The numbers rest on a place while the point passes it, so they agree with the words.
   const exact = place?.x ?? x;

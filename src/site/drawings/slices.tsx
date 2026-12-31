@@ -40,7 +40,7 @@ export function Slices({
     };
   }, [example]);
 
-  const { x, isMine, move, restart, drag } = useJourney(stage, frame, [], from, true);
+  const { x, isMine, move, restart, drag } = useJourney(stage, frame, [], from, 'again');
   const at = Math.min(to, Math.max(from, x));
   const [now, volume, whole] = [slice(at), volumeTo(at), volumeTo(to)];
   const isDone = at - from >= (to - from) * arrival;
