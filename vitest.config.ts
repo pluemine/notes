@@ -5,6 +5,6 @@ export default defineConfig({
     alias: { '@/': new URL('./src/', import.meta.url).pathname },
   },
   test: {
-    include: ['test/**/*.test.ts'],
+    include: ['test/**/*.test.{ts,tsx}'],
   },
 });

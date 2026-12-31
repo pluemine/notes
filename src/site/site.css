@@ -24,6 +24,12 @@ body {
   padding: 0 0 var(--bar-height) var(--strip-width);
 }
 
+/* A formula is set a little larger than the text around it, and never wider than its place. */
+.katex {
+  font-size: 1.08em;
+  white-space: nowrap;
+}
+
 /* The light of a page that does not scroll reaches the edge of the window. */
 html {
   scrollbar-gutter: auto;

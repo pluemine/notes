@@ -9,6 +9,7 @@ import { fontVariables } from '@/ui/fonts';
 import { HeadScript } from '@/ui/head-script';
 import { PointerEffects } from '@/ui/pointer/pointer-effects';
 import { Reveals } from '@/ui/reveal/reveals';
+import 'katex/dist/katex.min.css';
 import '@/ui/styles/index.css';
 import '@/site/site.css';
 
