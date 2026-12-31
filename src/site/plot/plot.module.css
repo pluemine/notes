@@ -1,0 +1,99 @@
+.plot {
+  position: relative;
+  height: clamp(240px, 43svh, 440px);
+}
+
+@media (width < 768px) {
+  .plot {
+    height: clamp(220px, 36svh, 340px);
+  }
+}
+
+.plot svg {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.plot svg :is(path, line) {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.axes {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+
+.guide {
+  stroke: var(--color-ink-muted);
+  stroke-dasharray: 2 5;
+  stroke-width: 1;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.layer:has([data-look='held']) {
+  will-change: transform;
+}
+
+/* A layer is as large as the plot, so moving it by a share of itself lays out nothing again. */
+.dot {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  font-style: normal;
+  background: var(--tone, var(--color-ink));
+  border-radius: var(--radius-full);
+  translate: -50% -50%;
+}
+
+.dot[data-tone='none'] {
+  background: var(--color-ink);
+}
+
+.dot[data-look='open'] {
+  background: var(--color-canvas);
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+
+.dot[data-look='held'] {
+  width: 22px;
+  height: 22px;
+  background: var(--color-ink);
+}
+
+.dot span {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 50%;
+  font: var(--type-caption);
+  color: var(--color-ink);
+  text-shadow:
+    0 0 3px var(--color-canvas),
+    0 0 3px var(--color-canvas),
+    0 0 6px var(--color-canvas);
+  white-space: nowrap;
+}
+
+.dot span.below {
+  top: calc(100% + var(--space-2));
+  bottom: auto;
+}
+
+/* Above zero and below zero have the same two colours everywhere. */
+:global([data-tone='above']) {
+  --tone: var(--color-blue);
+}
+
+:global([data-tone='below']) {
+  --tone: var(--color-red);
+}
+
+:global([data-tone='none']) {
+  --tone: var(--color-ink-muted);
+}
