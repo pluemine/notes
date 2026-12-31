@@ -1,0 +1,1039 @@
+{
+  "name": "Mixed practice",
+  "question": "Can you tell which tool a question needs?",
+  "sets": [
+    {
+      "id": "set-1",
+      "name": "Set 1",
+      "text": "Eight questions, one from every chapter, in no order. Say which tool you would use before you choose. After your answer you can see where it is explained.",
+      "questions": [
+        {
+          "level": "Exam level",
+          "from": "slope-from-zero/tied-together",
+          "ask": "Which line is the tangent of $x^3 + y^3 = 9$ at the point $(1, 2)$?",
+          "options": [
+            {
+              "text": "$y = 6 - 4x$",
+              "says": "The slope is upside down. It is $-\\frac{x^2}{y^2}$, not $-\\frac{y^2}{x^2}$."
+            },
+            {
+              "text": "$y = \\dfrac{9 - x}{4}$",
+              "isRight": true,
+              "says": "Right. Its slope is $-\\frac{1}{4}$, and it goes through $(1, 2)$."
+            },
+            {
+              "text": "$y = \\dfrac{x + 7}{4}$",
+              "says": "The minus sign is lost when the terms change sides."
+            }
+          ],
+          "steps": [
+            "Take the derivative of both sides: $3x^2 + 3y^2 y' = 0$.",
+            "So $y' = -\\dfrac{x^2}{y^2}$, and at $(1, 2)$ it is $-\\dfrac{1}{4}$.",
+            "$y = 2 - \\dfrac{1}{4}(x - 1) = \\dfrac{9 - x}{4}$"
+          ],
+          "graph": {
+            "curve": {
+              "formula": "cbrt(9 - x^3)",
+              "math": "x^3 + y^3 = 9",
+              "from": -2,
+              "to": 4,
+              "bottom": -4,
+              "top": 4
+            },
+            "marks": [1]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "limits-that-hide/compare-the-slopes",
+          "ask": "Find $\\displaystyle \\lim_{x \\to 0} \\dfrac{x - \\sin x}{x^3}$.",
+          "options": [
+            {
+              "text": "$0$",
+              "says": "$x$ and $\\sin x$ are close, but so is $x^3$ to zero. $\\frac{0}{0}$ is no answer yet."
+            },
+            {
+              "text": "$\\dfrac{1}{3}$",
+              "says": "In the second round $3x^2$ gives $6x$, not $3x$."
+            },
+            {
+              "text": "$\\dfrac{1}{6}$",
+              "isRight": true,
+              "says": "Right. The rule is needed twice, and then one limit known by heart."
+            }
+          ],
+          "steps": [
+            "It is $\\dfrac{0}{0}$, so compare the slopes: $\\dfrac{1 - \\cos x}{3x^2}$.",
+            "Still $\\dfrac{0}{0}$. Once more: $\\dfrac{\\sin x}{6x}$.",
+            "$\\dfrac{\\sin x}{x}$ goes to 1, so the limit is $\\dfrac{1}{6}$."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "(x - sin(x)) / x^3",
+              "math": "f(x) = \\dfrac{x - \\sin x}{x^3}",
+              "from": -8,
+              "to": 8,
+              "bottom": -0.03,
+              "top": 0.2
+            },
+            "marks": []
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "ways-to-integrate/by-parts",
+          "ask": "Find $\\displaystyle \\int_0^1 x^2 e^x\\,dx$.",
+          "options": [
+            {
+              "text": "$e - 2$",
+              "isRight": true,
+              "says": "Right. Each round takes one power of $x$ away."
+            },
+            {
+              "text": "$e$",
+              "says": "At 0 the last term is $2e^0 = 2$, and it must be taken away."
+            },
+            {
+              "text": "$-e$",
+              "says": "The last term $2e^x$ is missing. An area above the axis is never below zero."
+            }
+          ],
+          "steps": [
+            "By parts with $u = x^2$: $x^2 e^x - \\int 2x e^x\\,dx$.",
+            "Once more with $u = 2x$: $\\int 2x e^x\\,dx = 2x e^x - 2e^x$.",
+            "Together: $x^2 e^x - 2x e^x + 2e^x$.",
+            "At 1 it is $e$ and at 0 it is $2$, so the area is $e - 2$."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "x^2 * exp(x)",
+              "math": "f(x) = x^2 e^x",
+              "from": -0.4,
+              "to": 1.3,
+              "bottom": -0.3,
+              "top": 3.4
+            },
+            "marks": [],
+            "area": [0, 1]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "best-choice/less-material",
+          "ask": "A page holds $54$ cm² of print. Its margins are $3$ cm at the top and the bottom and $2$ cm at each side. Which page needs the least paper?",
+          "picture": {
+            "x": 8,
+            "figure": {
+              "from": -3,
+              "to": 15,
+              "bottom": -1.6,
+              "top": 14.4,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    ["x + 4", 0],
+                    ["x + 4", "54/x + 6"],
+                    [0, "54/x + 6"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [2, 3],
+                    ["x + 2", 3],
+                    ["x + 2", "54/x + 3"],
+                    [2, "54/x + 3"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["x/2 + 2", "27/x + 3"],
+                  "side": "middle",
+                  "text": "54 cm²"
+                },
+                {
+                  "at": [1, "27/x + 3"],
+                  "side": "middle",
+                  "text": "2"
+                },
+                {
+                  "at": ["x + 3", "27/x + 3"],
+                  "side": "middle",
+                  "text": "2"
+                },
+                {
+                  "at": ["x/2 + 2", 1.5],
+                  "side": "middle",
+                  "text": "3"
+                },
+                {
+                  "at": ["x/2 + 2", "54/x + 4.5"],
+                  "side": "middle",
+                  "text": "3"
+                }
+              ]
+            }
+          },
+          "options": [
+            {
+              "text": "$6$ by $9$ cm",
+              "says": "That is the print alone. The margins are part of the page."
+            },
+            {
+              "text": "$13$ by $12$ cm",
+              "says": "This page has $156$ cm². There is one with only $150$ cm²."
+            },
+            {
+              "text": "$10$ cm wide, $15$ cm high",
+              "isRight": true,
+              "says": "Right. The print is $6$ by $9$ cm."
+            }
+          ],
+          "steps": [
+            "Call the width of the print $w$. Its height is $\\dfrac{54}{w}$.",
+            "The page: $A = (w + 4)\\left(\\dfrac{54}{w} + 6\\right)$",
+            "Multiply it out: $A = 78 + 6w + \\dfrac{216}{w}$.",
+            "$A' = 6 - \\dfrac{216}{w^2} = 0$ gives $w = 6$.",
+            "$A'$ goes from below zero to above, so this is the least. The page is $6 + 4 = 10$ wide and $9 + 6 = 15$ high."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "78 + 6*x + 216/x",
+              "math": "A(w) = 78 + 6w + \\dfrac{216}{w}",
+              "from": 0,
+              "to": 16,
+              "bottom": 100,
+              "top": 260
+            },
+            "marks": [6]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "shape-of-a-graph/how-it-bends",
+          "ask": "Where is the inflection point of $f(x) = x e^{-x}$?",
+          "options": [
+            {
+              "text": "At $x = 0$",
+              "says": "There the curve crosses the axis. It bends down on both sides."
+            },
+            {
+              "text": "At $x = 1$",
+              "says": "There the slope is zero. That is the peak."
+            },
+            {
+              "text": "At $x = 2$",
+              "isRight": true,
+              "says": "Right. The second derivative changes its sign there."
+            }
+          ],
+          "steps": [
+            "By the product rule, $f'(x) = (1 - x)e^{-x}$.",
+            "Once more: $f''(x) = (x - 2)e^{-x}$.",
+            "$e^{-x}$ is always above zero, so the sign changes only at $x = 2$."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "x * exp(-x)",
+              "math": "f(x) = x e^{-x}",
+              "from": -0.5,
+              "to": 6,
+              "bottom": -0.25,
+              "top": 0.5
+            },
+            "marks": [2]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "improper-integrals/a-wall-inside",
+          "ask": "Find $\\displaystyle \\int_{-1}^{8} \\dfrac{dx}{\\sqrt[3]{x}}$.",
+          "options": [
+            {
+              "text": "It has no end",
+              "says": "There is a wall at 0, but the power $\\frac{1}{3}$ is below 1. Both pieces have a size."
+            },
+            {
+              "text": "$\\dfrac{9}{2}$",
+              "isRight": true,
+              "says": "Right. The left piece counts below zero."
+            },
+            {
+              "text": "$\\dfrac{15}{2}$",
+              "says": "The left piece lies below the axis, so its $\\frac{3}{2}$ is taken away, not added."
+            }
+          ],
+          "steps": [
+            "The curve has a wall at $x = 0$, so cut there.",
+            "The way back is $\\dfrac{3}{2}x^{2/3}$, and it goes to 0 at the wall.",
+            "Left piece: $0 - \\dfrac{3}{2} = -\\dfrac{3}{2}$. Right piece: $\\dfrac{3}{2} \\cdot 4 = 6$.",
+            "Both have a size, so add them: $6 - \\dfrac{3}{2} = \\dfrac{9}{2}$."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "1 / cbrt(x)",
+              "math": "f(x) = \\dfrac{1}{\\sqrt[3]{x}}",
+              "from": -2,
+              "to": 8.5,
+              "bottom": -3,
+              "top": 3
+            },
+            "marks": []
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "related-rates/distance-and-angle",
+          "ask": "One car is $3$ km east of a crossing and drives away from it at $60$ km/h. Another is $4$ km north of it and drives towards it at $50$ km/h. How does the distance between them change?",
+          "picture": {
+            "x": 3,
+            "figure": {
+              "from": -1.6,
+              "to": 5.6,
+              "bottom": -1,
+              "top": 5,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [5.2, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, 4.8]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["x", 0],
+                    [0, 4]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "center": ["x", 0],
+                  "radius": 0.12
+                },
+                {
+                  "center": [0, 4],
+                  "radius": 0.12
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["x/2", 0],
+                  "side": "below",
+                  "text": "3 km"
+                },
+                {
+                  "at": [0, 2],
+                  "side": "left",
+                  "text": "4 km"
+                }
+              ]
+            }
+          },
+          "options": [
+            {
+              "text": "It shrinks by $4$ km/h",
+              "isRight": true,
+              "says": "Right. For now, the car that comes closer wins."
+            },
+            {
+              "text": "It grows by $76$ km/h",
+              "says": "The second car comes closer, so its rate is $-50$."
+            },
+            {
+              "text": "It grows by $10$ km/h",
+              "says": "The rates are not simply added. Each one counts with its own side."
+            }
+          ],
+          "steps": [
+            "Call the sides $x$ and $y$: $D^2 = x^2 + y^2$, so now $D = 5$ km.",
+            "Over time: $D\\,\\dfrac{dD}{dt} = x\\,\\dfrac{dx}{dt} + y\\,\\dfrac{dy}{dt}$.",
+            "$5\\,\\dfrac{dD}{dt} = 3 \\cdot 60 + 4 \\cdot (-50) = -20$",
+            "$\\dfrac{dD}{dt} = -4$ km/h"
+          ]
+        },
+        {
+          "level": "Exam level",
+          "from": "areas-and-volumes/leave-a-hole",
+          "ask": "The area between $y = \\sqrt{x}$ and $y = x^2$ turns about the x-axis. Find the volume.",
+          "options": [
+            {
+              "text": "$\\dfrac{9\\pi}{70}$",
+              "says": "That squares $\\sqrt{x} - x^2$. Square each radius first, then subtract."
+            },
+            {
+              "text": "$\\dfrac{7\\pi}{10}$",
+              "says": "The hole must be taken away, not added."
+            },
+            {
+              "text": "$\\dfrac{3\\pi}{10}$",
+              "isRight": true,
+              "says": "Right. Each slice is a ring."
+            }
+          ],
+          "steps": [
+            "The curves meet at 0 and 1, and $\\sqrt{x}$ is on top.",
+            "A slice is a ring: $\\pi\\left((\\sqrt{x})^2 - (x^2)^2\\right) = \\pi(x - x^4)$.",
+            "$\\pi\\int_0^1 (x - x^4)\\,dx = \\pi\\left(\\dfrac{1}{2} - \\dfrac{1}{5}\\right)$",
+            "$= \\dfrac{3\\pi}{10}$"
+          ],
+          "graph": {
+            "curve": {
+              "formula": "sqrt(x)",
+              "math": "y = \\sqrt{x} \\quad y = x^2",
+              "from": -0.2,
+              "to": 1.4,
+              "bottom": -0.2,
+              "top": 1.4
+            },
+            "marks": [],
+            "area": [0, 1],
+            "floor": "x^2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set-2",
+      "name": "Set 2",
+      "text": "Eight more. If you get stuck, draw what the question says, then open one step at a time.",
+      "questions": [
+        {
+          "level": "Exam level",
+          "from": "shape-of-a-graph/highest-and-lowest",
+          "ask": "Find the highest and the lowest value of $f(x) = x - 2\\sin x$ on $[0, \\pi]$.",
+          "options": [
+            {
+              "text": "Highest $\\pi$, lowest $0$",
+              "says": "These are only the ends. There is also a critical point between them."
+            },
+            {
+              "text": "Highest $\\pi$, lowest $\\dfrac{\\pi}{3} - \\sqrt{3}$",
+              "isRight": true,
+              "says": "Right. One is at an end and one is inside."
+            },
+            {
+              "text": "Highest $0$, lowest $\\dfrac{\\pi}{3} - \\sqrt{3}$",
+              "says": "The end at $\\pi$ is missing, and it is the highest of all."
+            }
+          ],
+          "steps": [
+            "$f'(x) = 1 - 2\\cos x = 0$ gives $\\cos x = \\dfrac{1}{2}$, so $x = \\dfrac{\\pi}{3}$.",
+            "There, $f = \\dfrac{\\pi}{3} - \\sqrt{3} \\approx -0.68$.",
+            "At the ends: $f(0) = 0$ and $f(\\pi) = \\pi$.",
+            "Compare: the highest is $\\pi$, the lowest $\\dfrac{\\pi}{3} - \\sqrt{3}$."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "x - 2*sin(x)",
+              "math": "f(x) = x - 2\\sin x",
+              "from": -0.3,
+              "to": 3.6,
+              "bottom": -1.4,
+              "top": 4.6
+            },
+            "marks": [1.0471975512, 3.1415926536]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "improper-integrals/compare-two",
+          "ask": "Does $\\displaystyle \\int_1^\\infty \\dfrac{dx}{\\sqrt{x^3 + 1}}$ have a size?",
+          "options": [
+            {
+              "text": "No, it is larger than $\\int_1^\\infty \\dfrac{dx}{x^3}$",
+              "says": "Larger than something with a size says nothing."
+            },
+            {
+              "text": "Yes, the curve goes to zero",
+              "says": "That is not enough. $\\frac{1}{x}$ goes to zero too, and its area has no end."
+            },
+            {
+              "text": "Yes, it is smaller than $\\int_1^\\infty \\dfrac{dx}{x^{3/2}}$",
+              "isRight": true,
+              "says": "Right. The power $\\frac{3}{2}$ is above 1."
+            }
+          ],
+          "steps": [
+            "Far away the 1 does not matter, so look at $\\sqrt{x^3} = x^{3/2}$.",
+            "$\\sqrt{x^3 + 1} > x^{3/2}$, so $\\dfrac{1}{\\sqrt{x^3 + 1}} < \\dfrac{1}{x^{3/2}}$.",
+            "$\\int_1^\\infty \\dfrac{dx}{x^{3/2}} = 2$ has a size, because $\\dfrac{3}{2} > 1$.",
+            "A positive curve below it has a size too."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "1 / sqrt(x^3 + 1)",
+              "math": "f(x) = \\dfrac{1}{\\sqrt{x^3+1}}",
+              "from": 0,
+              "to": 10,
+              "bottom": -0.08,
+              "top": 1.1
+            },
+            "marks": []
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "slope-from-zero/inside-out",
+          "ask": "$h(x) = f(g(x))$, with $g(1) = 3$, $g'(1) = 2$, $f'(1) = 4$ and $f'(3) = 5$. Find $h'(1)$.",
+          "options": [
+            {
+              "text": "$8$",
+              "says": "The outside is asked at $g(1) = 3$, not at 1. So use $f'(3)$."
+            },
+            {
+              "text": "$5$",
+              "says": "The slope of the inside is missing."
+            },
+            {
+              "text": "$10$",
+              "isRight": true,
+              "says": "Right. The outside at 3, times the inside at 1."
+            }
+          ],
+          "steps": [
+            "By the chain rule, $h'(1) = f'(g(1)) \\cdot g'(1)$.",
+            "$g(1) = 3$, so the outside is $f'(3) = 5$.",
+            "$5 \\cdot 2 = 10$"
+          ]
+        },
+        {
+          "level": "Exam level",
+          "from": "ways-to-integrate/draw-a-triangle",
+          "ask": "Find $\\displaystyle \\int_0^2 \\dfrac{dx}{(x^2 + 4)^{3/2}}$.",
+          "options": [
+            {
+              "text": "$\\dfrac{\\sqrt{2}}{8}$",
+              "isRight": true,
+              "says": "Right. With $x = 2\\tan\\theta$ only $\\frac{1}{4}\\cos\\theta$ is left."
+            },
+            {
+              "text": "$\\dfrac{\\sqrt{2}}{2}$",
+              "says": "The numbers leave $\\frac{2}{8} = \\frac{1}{4}$ in front."
+            },
+            {
+              "text": "$\\dfrac{\\pi}{16}$",
+              "says": "One $\\sec\\theta$ stays below, so it is $\\cos\\theta$ that you integrate, not 1."
+            }
+          ],
+          "steps": [
+            "$x = 2\\tan\\theta$, so $dx = 2\\sec^2\\theta\\,d\\theta$ and $\\sqrt{x^2+4} = 2\\sec\\theta$.",
+            "$\\dfrac{2\\sec^2\\theta}{8\\sec^3\\theta} = \\dfrac{1}{4}\\cos\\theta$",
+            "The ends: $x = 0$ is $\\theta = 0$, and $x = 2$ is $\\theta = \\dfrac{\\pi}{4}$.",
+            "$\\dfrac{1}{4}\\sin\\dfrac{\\pi}{4} = \\dfrac{\\sqrt{2}}{8}$"
+          ],
+          "graph": {
+            "curve": {
+              "formula": "(x^2 + 4)^-1.5",
+              "math": "f(x) = \\dfrac{1}{(x^2+4)^{3/2}}",
+              "from": -0.6,
+              "to": 5,
+              "bottom": -0.012,
+              "top": 0.15
+            },
+            "marks": [],
+            "area": [0, 2]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "related-rates/a-tank-that-fills",
+          "ask": "A trough is $5$ m long, and its end is the triangle below: $2$ m across the top and $1$ m deep. Water runs in at $1$ m³ a minute. How fast does the level rise when the water is $0.5$ m deep?",
+          "picture": {
+            "x": 0.5,
+            "figure": {
+              "from": -1.9,
+              "to": 1.9,
+              "bottom": -0.25,
+              "top": 1.35,
+              "pieces": [
+                {
+                  "points": [
+                    ["-x", "x"],
+                    ["x", "x"],
+                    [0, 0]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-1, 1],
+                    [0, 0],
+                    [1, 1]
+                  ]
+                },
+                {
+                  "points": [
+                    [-1, 1],
+                    [1, 1]
+                  ],
+                  "look": "dashed"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, 1],
+                  "side": "above",
+                  "text": "2 m"
+                },
+                {
+                  "at": ["x + 0.08", "x"],
+                  "side": "right",
+                  "text": "0.5 m deep"
+                }
+              ]
+            }
+          },
+          "options": [
+            {
+              "text": "$0.1$ m/min",
+              "says": "The surface is only $1$ m wide at this level, not $2$ m."
+            },
+            {
+              "text": "$0.2$ m/min",
+              "isRight": true,
+              "says": "Right. The water spreads over a surface of $5$ m²."
+            },
+            {
+              "text": "$0.8$ m/min",
+              "says": "That divides by the volume, $1.25$ m³. Divide by the surface."
+            }
+          ],
+          "steps": [
+            "At the depth $h$ the water is $2h$ wide.",
+            "$V = 5 \\cdot \\dfrac{1}{2} \\cdot 2h \\cdot h = 5h^2$",
+            "Over time: $\\dfrac{dV}{dt} = 10h\\,\\dfrac{dh}{dt}$.",
+            "$1 = 10 \\cdot 0.5\\,\\dfrac{dh}{dt}$, so $\\dfrac{dh}{dt} = 0.2$ m/min."
+          ]
+        },
+        {
+          "level": "Exam level",
+          "from": "areas-and-volumes/move-the-line",
+          "ask": "The area under $y = \\sqrt{x}$ from $x = 0$ to $x = 4$ turns about the line $y = -1$. Find the volume.",
+          "options": [
+            {
+              "text": "$8\\pi$",
+              "says": "That is for turning about the x-axis. Here every radius is 1 longer."
+            },
+            {
+              "text": "$\\dfrac{68\\pi}{3}$",
+              "says": "The hole between the line and the x-axis must be taken away."
+            },
+            {
+              "text": "$\\dfrac{56\\pi}{3}$",
+              "isRight": true,
+              "says": "Right. Each slice is a ring with a hole of radius 1."
+            }
+          ],
+          "steps": [
+            "From $y = -1$, the outer radius is $\\sqrt{x} + 1$ and the inner one is $1$.",
+            "A slice: $\\pi\\left((\\sqrt{x} + 1)^2 - 1\\right) = \\pi(x + 2\\sqrt{x})$.",
+            "$\\pi\\left[\\dfrac{x^2}{2} + \\dfrac{4}{3}x^{3/2}\\right]_0^4 = \\pi\\left(8 + \\dfrac{32}{3}\\right)$",
+            "$= \\dfrac{56\\pi}{3}$"
+          ],
+          "graph": {
+            "curve": {
+              "formula": "sqrt(x)",
+              "math": "y = \\sqrt{x}",
+              "from": -0.6,
+              "to": 5,
+              "bottom": -1.4,
+              "top": 2.6
+            },
+            "marks": [],
+            "area": [0, 4]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "limits-that-hide/hidden-in-a-power",
+          "ask": "Find $\\displaystyle \\lim_{x \\to \\infty} (x + e^x)^{1/x}$.",
+          "options": [
+            {
+              "text": "$1$",
+              "says": "$\\infty^0$ is hidden. The power goes to zero, but the base grows very fast."
+            },
+            {
+              "text": "$e$",
+              "isRight": true,
+              "says": "Right. Far away it is almost $(e^x)^{1/x}$."
+            },
+            {
+              "text": "It has no end",
+              "says": "The base grows without end, but the power $\\frac{1}{x}$ holds it back."
+            }
+          ],
+          "steps": [
+            "Call it $y$ and take the log: $\\ln y = \\dfrac{\\ln(x + e^x)}{x}$.",
+            "It is $\\dfrac{\\infty}{\\infty}$. Compare the slopes: $\\dfrac{1 + e^x}{x + e^x}$.",
+            "Divide by $e^x$: this goes to $1$.",
+            "So $\\ln y \\to 1$, and the limit is $e^1 = e$."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "exp(ln(x + exp(x)) / x)",
+              "math": "f(x) = (x + e^x)^{1/x}",
+              "from": 0,
+              "to": 14,
+              "bottom": -0.4,
+              "top": 8
+            },
+            "marks": []
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "best-choice/inside-a-shape",
+          "ask": "A rectangle stands on the x-axis, and its two upper corners touch $y = 12 - x^2$. What is its largest area?",
+          "options": [
+            {
+              "text": "$32$",
+              "isRight": true,
+              "says": "Right. It is $4$ wide and $8$ high."
+            },
+            {
+              "text": "$16$",
+              "says": "That is only the right half. The width is $2x$."
+            },
+            {
+              "text": "$18\\sqrt{3}$",
+              "says": "That is the corner at $x = \\sqrt{3}$. It is close, but not the best."
+            }
+          ],
+          "steps": [
+            "With the corner at $x$, the width is $2x$ and the height $12 - x^2$.",
+            "$A = 2x(12 - x^2) = 24x - 2x^3$",
+            "$A' = 24 - 6x^2 = 0$ gives $x = 2$.",
+            "$A(2) = 4 \\cdot 8 = 32$. At both ends the area is zero, so this is the largest."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "12 - x^2",
+              "math": "y = 12 - x^2",
+              "from": -4,
+              "to": 4,
+              "bottom": -1.5,
+              "top": 13.5
+            },
+            "marks": [-2, 2]
+          }
+        }
+      ]
+    },
+    {
+      "id": "set-3",
+      "name": "Set 3",
+      "text": "The last eight. Try them on paper first, with a clock beside you.",
+      "questions": [
+        {
+          "level": "Exam level",
+          "from": "limits-that-hide/infinity-minus-infinity",
+          "ask": "Find $\\displaystyle \\lim_{x \\to \\infty} \\left(\\sqrt{x^2 + 6x} - x\\right)$.",
+          "options": [
+            {
+              "text": "$0$",
+              "says": "$\\infty - \\infty$ is hidden. The two sizes keep a gap between them."
+            },
+            {
+              "text": "$6$",
+              "says": "The bottom goes to $2x$, not to $x$."
+            },
+            {
+              "text": "$3$",
+              "isRight": true,
+              "says": "Right. The gap comes to 3 and stays."
+            }
+          ],
+          "steps": [
+            "Multiply by the partner: $\\dfrac{(x^2 + 6x) - x^2}{\\sqrt{x^2 + 6x} + x}$.",
+            "Divide the top and the bottom by $x$: $\\dfrac{6}{\\sqrt{1 + 6/x} + 1}$.",
+            "This goes to $\\dfrac{6}{2} = 3$."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "sqrt(x^2 + 6*x) - x",
+              "math": "f(x) = \\sqrt{x^2+6x} - x",
+              "from": 0,
+              "to": 30,
+              "bottom": -0.3,
+              "top": 4
+            },
+            "marks": []
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "areas-and-volumes/slice-by-slice",
+          "ask": "The base of a solid is the disc $x^2 + y^2 \\le 9$. Every slice across the x-axis is a square that stands on this base. Find its volume.",
+          "options": [
+            {
+              "text": "$144$",
+              "isRight": true,
+              "says": "Right. The side of a square is the whole width of the disc."
+            },
+            {
+              "text": "$36$",
+              "says": "The side of the square is $2y$. This uses only $y$."
+            },
+            {
+              "text": "$72$",
+              "says": "That is the half from $0$ to $3$. The disc begins at $-3$."
+            }
+          ],
+          "steps": [
+            "At $x$ the disc is $2\\sqrt{9 - x^2}$ wide, and that is the side.",
+            "A slice has the area $4(9 - x^2)$.",
+            "$\\int_{-3}^{3} 4(9 - x^2)\\,dx = 4\\left[9x - \\dfrac{x^3}{3}\\right]_{-3}^{3}$",
+            "$= 4 \\cdot 36 = 144$"
+          ],
+          "graph": {
+            "curve": {
+              "formula": "4*(9 - x^2)",
+              "math": "A(x) = 4(9 - x^2)",
+              "from": -3.6,
+              "to": 3.6,
+              "bottom": -4,
+              "top": 40
+            },
+            "marks": [],
+            "area": [-3, 3]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "best-choice/the-best-price",
+          "ask": "A studio sells $x$ mugs a day at $200 - x$ baht each. A mug costs $20$ baht to make, and the oven has room for $60$ a day. How many mugs bring the most profit?",
+          "options": [
+            {
+              "text": "$100$",
+              "says": "That is the best income without the cost and without the oven."
+            },
+            {
+              "text": "$60$",
+              "isRight": true,
+              "says": "Right. The best place lies outside, so an end wins."
+            },
+            {
+              "text": "$90$",
+              "says": "The slope is zero there, but the oven only has room for $60$."
+            }
+          ],
+          "steps": [
+            "$P = x(200 - x) - 20x = 180x - x^2$",
+            "$P' = 180 - 2x = 0$ gives $x = 90$, but only $0 \\le x \\le 60$ is possible.",
+            "Up to $60$ the slope is above zero, so the profit grows all the way.",
+            "The end wins: $60$ mugs, with a profit of $7200$ baht."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "180*x - x^2",
+              "math": "P(x) = 180x - x^2",
+              "from": 0,
+              "to": 180,
+              "bottom": -600,
+              "top": 9200
+            },
+            "marks": [60]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "slope-from-zero/pick-the-rule",
+          "ask": "Find the derivative of $y = x^{\\sin x}$ for $x > 0$.",
+          "options": [
+            {
+              "text": "$\\sin x \\cdot x^{\\sin x - 1}$",
+              "says": "The power rule needs a power that stays the same."
+            },
+            {
+              "text": "$x^{\\sin x} \\ln x \\cos x$",
+              "says": "That is right only if the base stays the same. Here both change."
+            },
+            {
+              "text": "$x^{\\sin x}\\left(\\cos x \\ln x + \\dfrac{\\sin x}{x}\\right)$",
+              "isRight": true,
+              "says": "Right. Take the log first."
+            }
+          ],
+          "steps": [
+            "$x$ is in the base and in the power, so take the log: $\\ln y = \\sin x \\ln x$.",
+            "Both sides: $\\dfrac{y'}{y} = \\cos x \\ln x + \\dfrac{\\sin x}{x}$.",
+            "Multiply by $y = x^{\\sin x}$."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "exp(sin(x) * ln(x))",
+              "math": "y = x^{\\sin x}",
+              "from": 0,
+              "to": 8,
+              "bottom": -0.4,
+              "top": 7.6
+            },
+            "marks": []
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "ways-to-integrate/swap-the-variable",
+          "ask": "Find $\\displaystyle \\int_0^4 e^{\\sqrt{x}}\\,dx$.",
+          "options": [
+            {
+              "text": "$e^2 + 1$",
+              "says": "$dx$ is $2z\\,dz$. The 2 is missing."
+            },
+            {
+              "text": "$2e^2$",
+              "says": "At $z = 0$ the way back is $-2$, not 0. Take it away too."
+            },
+            {
+              "text": "$2e^2 + 2$",
+              "isRight": true,
+              "says": "Right. A swap first, then by parts."
+            }
+          ],
+          "steps": [
+            "Swap $z = \\sqrt{x}$, so $x = z^2$ and $dx = 2z\\,dz$.",
+            "The ends become $0$ and $2$: $2\\int_0^2 z e^z\\,dz$.",
+            "By parts: $\\int z e^z\\,dz = (z - 1)e^z$.",
+            "$2\\left(e^2 - (-1)\\right) = 2e^2 + 2$"
+          ],
+          "graph": {
+            "curve": {
+              "formula": "exp(sqrt(x))",
+              "math": "f(x) = e^{\\sqrt{x}}",
+              "from": -0.4,
+              "to": 5,
+              "bottom": -0.8,
+              "top": 9.6
+            },
+            "marks": [],
+            "area": [0, 4]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "shape-of-a-graph/lines-it-comes-close-to",
+          "ask": "Which asymptotes does $f(x) = \\dfrac{2x^2 - 3x}{x - 2}$ have?",
+          "options": [
+            {
+              "text": "$x = 2$ and $y = 2x + 1$",
+              "isRight": true,
+              "says": "Right. The top is one power higher, so divide."
+            },
+            {
+              "text": "$x = 2$ and $y = 2$",
+              "says": "That needs the same highest power in the top and the bottom."
+            },
+            {
+              "text": "$x = 2$ and $y = 2x$",
+              "says": "The division does not stop at $2x$. There is still $+1$."
+            }
+          ],
+          "steps": [
+            "At $x = 2$ the bottom is zero and the top is $2$, so the line $x = 2$ is one.",
+            "Divide: $\\dfrac{2x^2 - 3x}{x - 2} = 2x + 1 + \\dfrac{2}{x - 2}$.",
+            "Far away the last piece goes to zero, so $y = 2x + 1$ is the other."
+          ],
+          "graph": {
+            "curve": {
+              "formula": "(2*x^2 - 3*x) / (x - 2)",
+              "math": "f(x) = \\dfrac{2x^2-3x}{x-2}",
+              "from": -4,
+              "to": 8,
+              "bottom": -12,
+              "top": 22
+            },
+            "marks": []
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "related-rates/two-rates-at-once",
+          "ask": "A gas is pressed together so that $pV = 600$ always. Now $p = 20$ kPa and $V = 30$ L, and $V$ shrinks by $3$ L every second. How does the pressure change?",
+          "options": [
+            {
+              "text": "It grows by $3$ kPa/s",
+              "says": "That is the rate of $V$. It still needs $\\frac{p}{V}$ in front."
+            },
+            {
+              "text": "It grows by $4.5$ kPa/s",
+              "says": "The fraction is upside down. It is $\\frac{p}{V}$ times the rate of $V$."
+            },
+            {
+              "text": "It grows by $2$ kPa/s",
+              "isRight": true,
+              "says": "Right. Each size adds its part, and together they make zero."
+            }
+          ],
+          "steps": [
+            "The derivative of both sides over time: $V\\,\\dfrac{dp}{dt} + p\\,\\dfrac{dV}{dt} = 0$.",
+            "$V$ shrinks, so $\\dfrac{dV}{dt} = -3$.",
+            "$30\\,\\dfrac{dp}{dt} + 20 \\cdot (-3) = 0$",
+            "$\\dfrac{dp}{dt} = 2$ kPa/s"
+          ],
+          "graph": {
+            "curve": {
+              "formula": "600 / x",
+              "math": "p = \\dfrac{600}{V}",
+              "from": 0,
+              "to": 70,
+              "bottom": 0,
+              "top": 70
+            },
+            "marks": [30]
+          }
+        },
+        {
+          "level": "Exam level",
+          "from": "improper-integrals/an-endless-area",
+          "ask": "Find $\\displaystyle \\int_0^\\infty e^{-x} \\sin x\\,dx$.",
+          "options": [
+            {
+              "text": "It has no end",
+              "says": "The wave goes on forever, but $e^{-x}$ makes it smaller and smaller."
+            },
+            {
+              "text": "$\\dfrac{1}{2}$",
+              "isRight": true,
+              "says": "Right. The same integral comes back, so solve for it."
+            },
+            {
+              "text": "$1$",
+              "says": "The integral comes back, so this is $2I$. Divide by 2."
+            }
+          ],
+          "steps": [
+            "Call it $I$. By parts twice brings it back: $\\int e^{-x}\\sin x\\,dx = -e^{-x}(\\sin x + \\cos x) - \\int e^{-x}\\sin x\\,dx$.",
+            "So $\\int e^{-x}\\sin x\\,dx = -\\dfrac{1}{2}e^{-x}(\\sin x + \\cos x)$.",
+            "Far away it goes to $0$, and at $0$ it is $-\\dfrac{1}{2}$.",
+            "$I = 0 - \\left(-\\dfrac{1}{2}\\right) = \\dfrac{1}{2}$"
+          ],
+          "graph": {
+            "curve": {
+              "formula": "exp(-x) * sin(x)",
+              "math": "f(x) = e^{-x}\\sin x",
+              "from": -0.2,
+              "to": 7,
+              "bottom": -0.06,
+              "top": 0.36
+            },
+            "marks": [],
+            "area": [0, 7]
+          }
+        }
+      ]
+    }
+  ]
+}
