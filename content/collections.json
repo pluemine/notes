@@ -3,10 +3,10 @@
     "id": "university",
     "name": "University",
     "groups": [
-      { "id": "year-1", "name": "Year 1" },
-      { "id": "year-2", "name": "Year 2" },
-      { "id": "year-3", "name": "Year 3" },
-      { "id": "year-4", "name": "Year 4" }
+      { "id": "year-1", "name": "University Year 1" },
+      { "id": "year-2", "name": "University Year 2" },
+      { "id": "year-3", "name": "University Year 3" },
+      { "id": "year-4", "name": "University Year 4" }
     ]
   }
 ]
