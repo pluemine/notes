@@ -1,0 +1,1585 @@
+{
+  "name": "Slope from zero",
+  "question": "How steep is a curve at one single point?",
+  "parts": [
+    {
+      "id": "get-close",
+      "title": "Get close",
+      "terms": ["Limit", "One-sided limits", "Continuity"],
+      "text": "A limit asks which height a curve comes to, not which height it has. Come closer from the left and from the right. If both sides agree on one number, that is the limit.",
+      "facts": [
+        {
+          "name": "Limit",
+          "means": "$\\lim\\limits_{x\\to a} f(x) = L$ if both sides come to $L$"
+        },
+        {
+          "name": "Unbroken",
+          "means": "the limit is there, and it is $f(a)$"
+        },
+        {
+          "name": "No limit",
+          "means": "the sides disagree, or grow without end"
+        }
+      ],
+      "try": "Choose a curve, then come closer",
+      "drawing": {
+        "kind": "near",
+        "curves": [
+          {
+            "name": "Hole",
+            "math": "\\displaystyle\\lim_{x\\to 2} \\dfrac{x^2-4}{x-2} = 4",
+            "left": "x + 2",
+            "right": "x + 2",
+            "at": 2,
+            "limit": 4,
+            "reach": 1.7,
+            "from": 0,
+            "to": 4,
+            "bottom": -0.4,
+            "top": 6.6,
+            "says": {
+              "way": "There is no height at 2, but there is one very close to it.",
+              "end": "Both sides come to 4. The hole does not matter."
+            }
+          },
+          {
+            "name": "Moved",
+            "math": "\\displaystyle\\lim_{x\\to 2} f(x) = 3 \\ne f(2)",
+            "left": "x^2 / 4 + 2",
+            "right": "5 - x",
+            "at": 2,
+            "value": 1,
+            "limit": 3,
+            "reach": 1.7,
+            "from": 0,
+            "to": 4,
+            "bottom": -0.3,
+            "top": 5.2,
+            "says": {
+              "way": "The point at 2 sits somewhere else. The limit does not use it.",
+              "end": "Both sides come to 3, although the height at 2 is 1."
+            }
+          },
+          {
+            "name": "Jump",
+            "math": "\\displaystyle\\lim_{x\\to 2^-} f(x) = 2 \\qquad \\lim_{x\\to 2^+} f(x) = 4",
+            "left": "x",
+            "right": "6 - x",
+            "at": 2,
+            "value": 2,
+            "reach": 1.7,
+            "from": 0,
+            "to": 4,
+            "bottom": -0.3,
+            "top": 5.2,
+            "says": {
+              "way": "Each side goes to a height of its own.",
+              "end": "The left comes to 2 and the right to 4. No limit."
+            }
+          },
+          {
+            "name": "Wall",
+            "math": "\\displaystyle\\lim_{x\\to 2^-} \\dfrac{1}{x-2} = -\\infty \\qquad \\lim_{x\\to 2^+} \\dfrac{1}{x-2} = \\infty",
+            "left": "1 / (x - 2)",
+            "right": "1 / (x - 2)",
+            "at": 2,
+            "reach": 1.7,
+            "from": 0,
+            "to": 4,
+            "bottom": -6,
+            "top": 6,
+            "says": {
+              "way": "One side goes down and the other one goes up.",
+              "end": "Neither side comes to a number. No limit."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "work-it-out",
+      "title": "Work it out",
+      "terms": ["Limit laws", "Finding limits", "Conjugate"],
+      "text": "Always put the number in first. If you get $0/0$, something in the top and the bottom hides the answer, so change the form until it is gone.",
+      "facts": [
+        {
+          "name": "Split",
+          "means": "the limit of a sum or a product is the sum or the product of the limits, if each has one"
+        },
+        {
+          "name": "By heart",
+          "means": "$\\lim\\limits_{x\\to 0} \\dfrac{\\sin x}{x} = 1$, with $x$ in radians"
+        }
+      ],
+      "try": "Choose a limit and see where it stops",
+      "drawing": {
+        "kind": "decide",
+        "ways": [
+          {
+            "ask": "Does x go to infinity?",
+            "way": "Highest powers"
+          },
+          {
+            "ask": "Can you put the number in?",
+            "way": "Put it in"
+          },
+          {
+            "ask": "Is only the bottom zero?",
+            "way": "A wall"
+          },
+          {
+            "ask": "Is it 0/0 with a root?",
+            "way": "Use the partner"
+          },
+          {
+            "ask": "Is it 0/0 with a wave?",
+            "way": "Use sin x over x"
+          },
+          {
+            "ask": "Is it 0/0 with only powers of x?",
+            "way": "Cancel a factor"
+          }
+        ],
+        "examples": [
+          {
+            "name": "$\\lim\\limits_{x\\to\\infty} \\frac{3x^2+x}{x^2-5}$",
+            "takes": "Highest powers",
+            "says": "Divide by $x^2$. The rest goes to 0, and $\\frac{3}{1} = 3$ is left."
+          },
+          {
+            "name": "$\\lim\\limits_{x\\to 3} (x^2-1)$",
+            "takes": "Put it in",
+            "says": "No trouble at 3, so it is $9 - 1 = 8$."
+          },
+          {
+            "name": "$\\lim\\limits_{x\\to 1} \\frac{x+2}{(x-1)^2}$",
+            "takes": "A wall",
+            "says": "The top goes to 3 and the bottom to 0 from above: $\\infty$."
+          },
+          {
+            "name": "$\\lim\\limits_{x\\to 0} \\frac{\\sqrt{x+4}-2}{x}$",
+            "takes": "Use the partner",
+            "says": "Multiply by $\\sqrt{x+4}+2$. It becomes $\\frac{1}{\\sqrt{x+4}+2}$, which goes to $\\frac{1}{4}$."
+          },
+          {
+            "name": "$\\lim\\limits_{x\\to 0} \\frac{\\sin 5x}{x}$",
+            "takes": "Use sin x over x",
+            "says": "Write it as $5 \\cdot \\frac{\\sin 5x}{5x}$, which goes to $5$."
+          },
+          {
+            "name": "$\\lim\\limits_{x\\to 2} \\frac{x^2-4}{x-2}$",
+            "takes": "Cancel a factor",
+            "says": "The top is $(x-2)(x+2)$. Cancel, and $x + 2$ goes to $4$."
+          }
+        ]
+      }
+    },
+    {
+      "id": "slope-at-a-point",
+      "title": "Slope at a point",
+      "terms": ["Derivative", "Tangent line", "Secant line", "Difference quotient"],
+      "text": "A slope is a rise over a run, so it needs two points. Take a second one a step $h$ away, then let it come back. The line through both turns into the tangent.",
+      "facts": [
+        {
+          "name": "Derivative",
+          "means": "$f'(a) = \\lim\\limits_{h\\to 0} \\dfrac{f(a+h) - f(a)}{h}$"
+        },
+        {
+          "name": "Tangent",
+          "means": "$y = f(a) + f'(a)(x - a)$"
+        },
+        {
+          "name": "Meaning",
+          "means": "how fast the height changes right there"
+        }
+      ],
+      "try": "Choose a curve, then bring the points together",
+      "drawing": {
+        "kind": "secant",
+        "curves": [
+          {
+            "name": "$x^2$",
+            "curve": {
+              "formula": "x^2",
+              "math": "\\dfrac{(1+h)^2 - 1}{h} = 2 + h \\;\\to\\; 2",
+              "from": -0.6,
+              "to": 3,
+              "bottom": -0.9,
+              "top": 6.6
+            },
+            "at": 1,
+            "reach": 1.5,
+            "says": {
+              "way": "The line cuts the curve in two points.",
+              "end": "The points meet, and the slope comes to 2."
+            }
+          },
+          {
+            "name": "$\\sqrt{x}$",
+            "curve": {
+              "formula": "sqrt(x)",
+              "math": "\\dfrac{\\sqrt{1+h} - 1}{h} = \\dfrac{1}{\\sqrt{1+h} + 1} \\;\\to\\; \\dfrac{1}{2}",
+              "from": -0.3,
+              "to": 5,
+              "bottom": -0.3,
+              "top": 2.9
+            },
+            "at": 1,
+            "reach": 3.4,
+            "says": {
+              "way": "This line is flatter than the curve at 1.",
+              "end": "The points meet, and the slope comes to 0.5."
+            }
+          },
+          {
+            "name": "$1/x$",
+            "curve": {
+              "formula": "1 / x",
+              "math": "\\dfrac{\\frac{1}{1+h} - 1}{h} = -\\dfrac{1}{1+h} \\;\\to\\; -1",
+              "from": 0,
+              "to": 4,
+              "bottom": -0.4,
+              "top": 3.2
+            },
+            "at": 1,
+            "reach": 2.6,
+            "says": {
+              "way": "The curve falls, so the slope is below zero.",
+              "end": "The points meet, and the slope comes to −1."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-slope-here",
+      "title": "No slope here",
+      "terms": ["Differentiable", "Corner", "Cusp", "Vertical tangent"],
+      "text": "The second point may come from the left or from the right, and both must give the same slope. At a corner they do not, so the curve has no slope there, although it is not broken.",
+      "facts": [
+        {
+          "name": "Slope",
+          "means": "where a curve has a slope, it is also unbroken"
+        },
+        {
+          "name": "Not back",
+          "means": "unbroken does not mean that there is a slope"
+        },
+        {
+          "name": "Look for",
+          "means": "corners, sharp tips, upright tangents and gaps"
+        }
+      ],
+      "try": "Choose a curve, then come from both sides",
+      "drawing": {
+        "kind": "secant",
+        "isBothSides": true,
+        "curves": [
+          {
+            "name": "Corner",
+            "curve": {
+              "formula": "abs(x)",
+              "math": "f(x) = |x|",
+              "from": -2.4,
+              "to": 2.4,
+              "bottom": -0.5,
+              "top": 2.6
+            },
+            "at": 0,
+            "reach": 1.8,
+            "says": {
+              "way": "Each side has a line of its own.",
+              "end": "The left says −1 and the right says 1. No slope."
+            }
+          },
+          {
+            "name": "Tip",
+            "curve": {
+              "formula": "cbrt(x)^2",
+              "math": "f(x) = \\sqrt[3]{x^2}",
+              "from": -2.4,
+              "to": 2.4,
+              "bottom": -0.4,
+              "top": 2.2
+            },
+            "at": 0,
+            "reach": 1.8,
+            "says": {
+              "way": "Both lines get steeper and steeper.",
+              "end": "The left line falls and the right line climbs. No slope."
+            }
+          },
+          {
+            "name": "Upright",
+            "curve": {
+              "formula": "cbrt(x)",
+              "math": "f(x) = \\sqrt[3]{x}",
+              "from": -2.4,
+              "to": 2.4,
+              "bottom": -1.6,
+              "top": 1.6
+            },
+            "at": 0,
+            "reach": 1.8,
+            "says": {
+              "way": "Both sides agree, but the lines get steeper.",
+              "end": "The tangent stands upright, so its slope is no number."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-curve-of-slopes",
+      "title": "Curve of slopes",
+      "terms": ["Derivative function", "Higher derivatives"],
+      "text": "Find the slope at every place and put it down as a height. That makes a new curve, the derivative $f'$. Where the first one is steep, the second one is far from zero.",
+      "facts": [
+        {
+          "name": "Written",
+          "means": "$f'(x)$, $y'$ or $\\dfrac{dy}{dx}$"
+        },
+        {
+          "name": "Again",
+          "means": "the slope of $f'$ is $f''$, the second derivative"
+        },
+        {
+          "name": "Level",
+          "means": "where $f$ is level, $f'$ is zero"
+        }
+      ],
+      "try": "Choose a curve, then drag the point along it",
+      "drawing": {
+        "kind": "slopes",
+        "curves": [
+          {
+            "name": "Bowl",
+            "curve": {
+              "formula": "x^2",
+              "math": "f(x) = x^2 \\qquad f'(x) = 2x",
+              "from": -2,
+              "to": 2,
+              "bottom": -4.4,
+              "top": 4.4
+            },
+            "start": -2
+          },
+          {
+            "name": "Hill and dip",
+            "curve": {
+              "formula": "x^3 / 3 - x",
+              "math": "f(x) = \\dfrac{x^3}{3} - x \\qquad f'(x) = x^2 - 1",
+              "from": -2.2,
+              "to": 2.2,
+              "bottom": -1.8,
+              "top": 4.2
+            },
+            "start": -2.2
+          },
+          {
+            "name": "Line",
+            "curve": {
+              "formula": "x / 2 + 1",
+              "math": "f(x) = \\dfrac{x}{2} + 1 \\qquad f'(x) = \\dfrac{1}{2}",
+              "from": -2.4,
+              "to": 2.4,
+              "bottom": -0.6,
+              "top": 2.6
+            },
+            "start": -2.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "know-by-heart",
+      "title": "Know by heart",
+      "terms": ["Derivative formulas", "Power rule", "Trigonometric derivatives"],
+      "text": "Nobody works out the limit every time. A few slopes are enough to build all the others. For a sum, go term by term, and a number in front stays.",
+      "facts": [
+        {
+          "math": "x^n",
+          "means": "$n x^{n-1}$, for any number $n$"
+        },
+        {
+          "math": "\\sin x,\\; \\cos x",
+          "means": "$\\cos x$, $\\;-\\sin x$"
+        },
+        {
+          "math": "e^x,\\; \\ln x",
+          "means": "$e^x$, $\\;\\dfrac{1}{x}$"
+        },
+        {
+          "math": "\\tan x,\\; \\arctan x",
+          "means": "$\\sec^2 x$, $\\;\\dfrac{1}{1+x^2}$"
+        },
+        {
+          "math": "\\arcsin x,\\; a^x",
+          "means": "$\\dfrac{1}{\\sqrt{1-x^2}}$, $\\;a^x \\ln a$"
+        }
+      ],
+      "try": "Choose a curve and watch its slope",
+      "drawing": {
+        "kind": "slopes",
+        "curves": [
+          {
+            "name": "$x^3$",
+            "curve": {
+              "formula": "x^3",
+              "math": "f(x) = x^3 \\qquad f'(x) = 3x^2",
+              "from": -1.4,
+              "to": 1.4,
+              "bottom": -3.2,
+              "top": 6.2
+            },
+            "start": -1.4
+          },
+          {
+            "name": "$\\sin x$",
+            "curve": {
+              "formula": "sin(x)",
+              "math": "f(x) = \\sin x \\qquad f'(x) = \\cos x",
+              "from": 0,
+              "to": 6.2832,
+              "bottom": -1.4,
+              "top": 1.4
+            },
+            "start": 0
+          },
+          {
+            "name": "$e^x$",
+            "curve": {
+              "formula": "exp(x)",
+              "math": "f(x) = e^x \\qquad f'(x) = e^x",
+              "from": -2.4,
+              "to": 1.6,
+              "bottom": -0.5,
+              "top": 5.2
+            },
+            "start": -2.4
+          },
+          {
+            "name": "$\\ln x$",
+            "curve": {
+              "formula": "ln(x)",
+              "math": "f(x) = \\ln x \\qquad f'(x) = \\dfrac{1}{x}",
+              "from": 0,
+              "to": 5,
+              "bottom": -1.9,
+              "top": 4.4
+            },
+            "start": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "id": "times-and-over",
+      "title": "Times and over",
+      "terms": ["Product rule", "Quotient rule"],
+      "text": "Two sizes multiplied are a rectangle. Let both sides grow a little: two strips and a tiny corner come on. The corner shrinks much faster than the strips, so only the strips count.",
+      "facts": [
+        {
+          "name": "Times",
+          "means": "$(uv)' = u'v + uv'$"
+        },
+        {
+          "name": "Over",
+          "means": "$\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$"
+        },
+        {
+          "name": "Careful",
+          "means": "$(uv)'$ is not $u'v'$, and in a fraction the order counts"
+        }
+      ],
+      "try": "Choose a shape, then make the step smaller",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Rectangle",
+            "math": "(uv)' = u'v + uv'",
+            "moves": "Step",
+            "from": 0.04,
+            "to": 1,
+            "figure": {
+              "from": -0.7,
+              "to": 4.9,
+              "bottom": -0.6,
+              "top": 3,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [3, 0],
+                    [3, 2],
+                    [0, 2]
+                  ],
+                  "isClosed": true,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [3, 0],
+                    ["3 + 1*x", 0],
+                    ["3 + 1*x", 2],
+                    [3, 2]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 2],
+                    [3, 2],
+                    [3, "2 + 0.6*x"],
+                    [0, "2 + 0.6*x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [3, 2],
+                    ["3 + 1*x", 2],
+                    ["3 + 1*x", "2 + 0.6*x"],
+                    [3, "2 + 0.6*x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["3 + 1*x", 0],
+                    ["3 + 1*x", "2 + 0.6*x"],
+                    [0, "2 + 0.6*x"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": [1.5, 0],
+                  "side": "below",
+                  "text": "u"
+                },
+                {
+                  "at": [0, 1],
+                  "side": "left",
+                  "text": "v"
+                },
+                {
+                  "at": ["3 + x/2", 0],
+                  "side": "below",
+                  "text": "du"
+                },
+                {
+                  "at": [0, "2 + 0.3*x"],
+                  "side": "left",
+                  "text": "dv"
+                }
+              ]
+            },
+            "sizes": [
+              {
+                "name": "Two strips",
+                "value": "3.8*x",
+                "decimals": 2
+              },
+              {
+                "name": "Corner",
+                "value": "0.6*x^2",
+                "decimals": 2
+              },
+              {
+                "name": "Corner, of all",
+                "value": "60*x^2 / (3.8*x + 0.6*x^2)",
+                "unit": "%",
+                "decimals": 1
+              }
+            ],
+            "says": "The smaller the step, the less the corner matters."
+          },
+          {
+            "name": "Square",
+            "math": "(x^2)' = x + x = 2x",
+            "moves": "Step",
+            "from": 0.04,
+            "to": 1,
+            "figure": {
+              "from": -1.7,
+              "to": 5.1,
+              "bottom": -0.7,
+              "top": 3.7,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [2.4, 0],
+                    [2.4, 2.4],
+                    [0, 2.4]
+                  ],
+                  "isClosed": true,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [2.4, 0],
+                    ["2.4 + 1*x", 0],
+                    ["2.4 + 1*x", 2.4],
+                    [2.4, 2.4]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 2.4],
+                    [2.4, 2.4],
+                    [2.4, "2.4 + 1*x"],
+                    [0, "2.4 + 1*x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [2.4, 2.4],
+                    ["2.4 + 1*x", 2.4],
+                    ["2.4 + 1*x", "2.4 + 1*x"],
+                    [2.4, "2.4 + 1*x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["2.4 + 1*x", 0],
+                    ["2.4 + 1*x", "2.4 + 1*x"],
+                    [0, "2.4 + 1*x"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": [1.2, 0],
+                  "side": "below",
+                  "text": "x"
+                },
+                {
+                  "at": [0, 1.2],
+                  "side": "left",
+                  "text": "x"
+                },
+                {
+                  "at": ["2.4 + x/2", 0],
+                  "side": "below",
+                  "text": "dx"
+                },
+                {
+                  "at": [0, "2.4 + x/2"],
+                  "side": "left",
+                  "text": "dx"
+                }
+              ]
+            },
+            "sizes": [
+              {
+                "name": "Two strips",
+                "value": "4.8*x",
+                "decimals": 2
+              },
+              {
+                "name": "Corner",
+                "value": "x^2",
+                "decimals": 2
+              },
+              {
+                "name": "Corner, of all",
+                "value": "100*x^2 / (4.8*x + x^2)",
+                "unit": "%",
+                "decimals": 1
+              }
+            ],
+            "says": "Two strips, each as long as x. That is where 2x comes from."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inside-out",
+      "title": "Inside out",
+      "terms": ["Chain rule", "Composite function"],
+      "text": "The first wheel drives the second, and the second drives the third. If each one turns twice as fast as the one before, the last turns four times as fast. Rates in a chain are multiplied.",
+      "facts": [
+        {
+          "name": "Chain",
+          "means": "$\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\cdot \\dfrac{du}{dx}$"
+        },
+        {
+          "name": "In words",
+          "means": "slope of the outside, inside left as it is, times the slope of the inside"
+        },
+        {
+          "name": "Example",
+          "means": "$(x^2+1)^5$ gives $5(x^2+1)^4 \\cdot 2x$"
+        }
+      ],
+      "try": "Choose the wheels, then turn the first one",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "2 times 2",
+            "math": "\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\cdot \\dfrac{du}{dx} = 2 \\cdot 2 = 4",
+            "moves": "Turn x",
+            "from": 0,
+            "to": 1,
+            "figure": {
+              "from": -2,
+              "to": 6.1,
+              "bottom": -2.3,
+              "top": 2,
+              "pieces": [
+                {
+                  "points": [
+                    [0.4267, 1.5421],
+                    [3.2133, 0.771]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0.4267, -1.5421],
+                    [3.2133, -0.771]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [3.16, 0.7838],
+                    [5.08, 0.3919]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [3.16, -0.7838],
+                    [5.08, -0.3919]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1.6,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1.6
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["0 + 1.6*sin(6.2831853072*1.0*x)", "1.6*cos(6.2831853072*1.0*x)"]
+                  ]
+                },
+                {
+                  "center": [3, 0],
+                  "radius": 0.8,
+                  "look": "filled"
+                },
+                {
+                  "center": [3, 0],
+                  "radius": 0.8
+                },
+                {
+                  "points": [
+                    [3, 0],
+                    ["3 + 0.8*sin(6.2831853072*2.0*x)", "0.8*cos(6.2831853072*2.0*x)"]
+                  ]
+                },
+                {
+                  "center": [5, 0],
+                  "radius": 0.4,
+                  "look": "filled"
+                },
+                {
+                  "center": [5, 0],
+                  "radius": 0.4
+                },
+                {
+                  "points": [
+                    [5, 0],
+                    ["5 + 0.4*sin(6.2831853072*4.0*x)", "0.4*cos(6.2831853072*4.0*x)"]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -1.62],
+                  "side": "below",
+                  "text": "x"
+                },
+                {
+                  "at": [3, -0.8200000000000001],
+                  "side": "below",
+                  "text": "u"
+                },
+                {
+                  "at": [5, -0.42000000000000004],
+                  "side": "below",
+                  "text": "y"
+                }
+              ]
+            },
+            "sizes": [
+              {
+                "name": "x turns",
+                "value": "x",
+                "decimals": 2
+              },
+              {
+                "name": "u turns",
+                "value": "2*x",
+                "decimals": 2
+              },
+              {
+                "name": "y turns",
+                "value": "4*x",
+                "decimals": 2
+              }
+            ],
+            "says": "One turn of x is two turns of u and four turns of y."
+          },
+          {
+            "name": "2 times 3",
+            "math": "\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\cdot \\dfrac{du}{dx} = 2 \\cdot 3 = 6",
+            "moves": "Turn x",
+            "from": 0,
+            "to": 1,
+            "figure": {
+              "from": -2,
+              "to": 6.1,
+              "bottom": -2.3,
+              "top": 2,
+              "pieces": [
+                {
+                  "points": [
+                    [0.675, 1.6686],
+                    [3.425, 0.5562]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0.675, -1.6686],
+                    [3.425, -0.5562]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [3.3, 0.5916],
+                    [5.05, 0.2958]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [3.3, -0.5916],
+                    [5.05, -0.2958]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1.8,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1.8
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["0 + 1.8*sin(6.2831853072*1.0*x)", "1.8*cos(6.2831853072*1.0*x)"]
+                  ]
+                },
+                {
+                  "center": [3.2, 0],
+                  "radius": 0.6,
+                  "look": "filled"
+                },
+                {
+                  "center": [3.2, 0],
+                  "radius": 0.6
+                },
+                {
+                  "points": [
+                    [3.2, 0],
+                    ["3.2 + 0.6*sin(6.2831853072*3.0*x)", "0.6*cos(6.2831853072*3.0*x)"]
+                  ]
+                },
+                {
+                  "center": [5.0, 0],
+                  "radius": 0.3,
+                  "look": "filled"
+                },
+                {
+                  "center": [5.0, 0],
+                  "radius": 0.3
+                },
+                {
+                  "points": [
+                    [5.0, 0],
+                    ["5.0 + 0.3*sin(6.2831853072*6.0*x)", "0.3*cos(6.2831853072*6.0*x)"]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -1.82],
+                  "side": "below",
+                  "text": "x"
+                },
+                {
+                  "at": [3.2, -0.62],
+                  "side": "below",
+                  "text": "u"
+                },
+                {
+                  "at": [5.0, -0.32],
+                  "side": "below",
+                  "text": "y"
+                }
+              ]
+            },
+            "sizes": [
+              {
+                "name": "x turns",
+                "value": "x",
+                "decimals": 2
+              },
+              {
+                "name": "u turns",
+                "value": "3*x",
+                "decimals": 2
+              },
+              {
+                "name": "y turns",
+                "value": "6*x",
+                "decimals": 2
+              }
+            ],
+            "says": "One turn of x is three turns of u and six turns of y."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tied-together",
+      "title": "Tied together",
+      "terms": ["Implicit differentiation"],
+      "text": "In $x^2 + y^2 = 25$ nobody tells you $y$ alone. You can still take the derivative of both sides. A $y$ depends on $x$, so each time it brings a $y'$ with it.",
+      "facts": [
+        {
+          "name": "Inside",
+          "means": "$y^2$ gives $2y\\,y'$, by the chain rule"
+        },
+        {
+          "name": "Product",
+          "means": "$xy$ gives $y + x\\,y'$"
+        },
+        {
+          "name": "Then",
+          "means": "collect every $y'$ on one side and divide"
+        }
+      ],
+      "try": "Choose a curve, then move the point",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Circle",
+            "math": "2x + 2y\\,y' = 0 \\;\\Rightarrow\\; y' = -\\dfrac{x}{y}",
+            "moves": "x",
+            "from": -4.4,
+            "to": 4.4,
+            "figure": {
+              "from": -9,
+              "to": 9,
+              "bottom": -5.6,
+              "top": 6.8,
+              "pieces": [
+                {
+                  "points": [
+                    [-7, 0],
+                    [7, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, -5.4],
+                    [0, 6.6]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 5
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["x", "sqrt(25 - x^2)"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    ["x - 0.6*sqrt(25 - x^2)", "sqrt(25 - x^2) + 0.6*x"],
+                    ["x + 0.6*sqrt(25 - x^2)", "sqrt(25 - x^2) - 0.6*x"]
+                  ]
+                },
+                {
+                  "center": ["x", "sqrt(25 - x^2)"],
+                  "radius": 0.16
+                }
+              ],
+              "labels": []
+            },
+            "sizes": [
+              {
+                "name": "x",
+                "value": "x",
+                "decimals": 2
+              },
+              {
+                "name": "y",
+                "value": "sqrt(25 - x^2)",
+                "decimals": 2
+              },
+              {
+                "name": "Slope y′",
+                "value": "-x / sqrt(25 - x^2)",
+                "decimals": 2
+              }
+            ],
+            "says": "The tangent stands square on the radius, just as −x/y says."
+          },
+          {
+            "name": "$xy = 4$",
+            "math": "y + x\\,y' = 0 \\;\\Rightarrow\\; y' = -\\dfrac{y}{x}",
+            "moves": "x",
+            "from": 1,
+            "to": 5,
+            "figure": {
+              "from": -1,
+              "to": 8.6,
+              "bottom": -0.6,
+              "top": 6,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [7.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, 5.8]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["x", 0],
+                    ["x", "4 / x"],
+                    [0, "4 / x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0.8, 5.0],
+                    [0.8701, 4.5974],
+                    [0.9463, 4.2272],
+                    [1.0291, 3.8868],
+                    [1.1193, 3.5738],
+                    [1.2173, 3.286],
+                    [1.3239, 3.0214],
+                    [1.4398, 2.7781],
+                    [1.5659, 2.5544],
+                    [1.7031, 2.3487],
+                    [1.8522, 2.1595],
+                    [2.0145, 1.9856],
+                    [2.1909, 1.8257],
+                    [2.3828, 1.6787],
+                    [2.5914, 1.5435],
+                    [2.8184, 1.4192],
+                    [3.0652, 1.305],
+                    [3.3337, 1.1999],
+                    [3.6257, 1.1033],
+                    [3.9432, 1.0144],
+                    [4.2885, 0.9327],
+                    [4.6641, 0.8576],
+                    [5.0726, 0.7886],
+                    [5.5168, 0.7251],
+                    [6.0, 0.6667]
+                  ]
+                },
+                {
+                  "points": [
+                    ["x - 0.45*x", "4/x + 1.8/x"],
+                    ["x + 0.45*x", "4/x - 1.8/x"]
+                  ]
+                },
+                {
+                  "center": ["x", "4 / x"],
+                  "radius": 0.09
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["x/2", "2/x"],
+                  "side": "middle",
+                  "text": "4"
+                }
+              ]
+            },
+            "sizes": [
+              {
+                "name": "x",
+                "value": "x",
+                "decimals": 2
+              },
+              {
+                "name": "y",
+                "value": "4 / x",
+                "decimals": 2
+              },
+              {
+                "name": "Slope y′",
+                "value": "-4 / x^2",
+                "decimals": 2
+              }
+            ],
+            "says": "The rectangle keeps its area, so when x grows, y must fall."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pick-the-rule",
+      "title": "Pick the rule",
+      "terms": ["Differentiation rules", "Logarithmic differentiation"],
+      "text": "Think of how you would work out the value for one $x$. The step that you do last tells you which rule comes first. Ask the questions from the top and stop at the first yes.",
+      "facts": [
+        {
+          "name": "One by one",
+          "means": "each rule leaves smaller derivatives. Ask the same questions for them"
+        },
+        {
+          "name": "Tidy first",
+          "means": "$\\dfrac{x^3+x}{x}$ is just $x^2 + 1$, for $x \\ne 0$"
+        }
+      ],
+      "try": "Choose a formula and see where it stops",
+      "drawing": {
+        "kind": "decide",
+        "ways": [
+          {
+            "ask": "Are x and y tied in one equation?",
+            "way": "Tied together"
+          },
+          {
+            "ask": "Is x in the base and in the power?",
+            "way": "Take the log first"
+          },
+          {
+            "ask": "Is the last step a sum?",
+            "way": "Term by term"
+          },
+          {
+            "ask": "Is the last step a product?",
+            "way": "Times"
+          },
+          {
+            "ask": "Is the last step a division?",
+            "way": "Over"
+          },
+          {
+            "ask": "Is one thing inside another?",
+            "way": "Inside out"
+          }
+        ],
+        "examples": [
+          {
+            "name": "$x^2 + y^3 = 9$",
+            "takes": "Tied together",
+            "says": "$2x + 3y^2y' = 0$, so $y' = -\\frac{2x}{3y^2}$."
+          },
+          {
+            "name": "$x^x$",
+            "takes": "Take the log first",
+            "says": "$\\ln y = x \\ln x$ gives $\\frac{y'}{y} = \\ln x + 1$, so $y' = x^x(\\ln x + 1)$."
+          },
+          {
+            "name": "$x^4 - 3\\cos x$",
+            "takes": "Term by term",
+            "says": "$4x^3 + 3\\sin x$. The two minus signs cancel."
+          },
+          {
+            "name": "$x^2 \\sin 3x$",
+            "takes": "Times",
+            "says": "$2x \\sin 3x + x^2 \\cdot 3\\cos 3x$. The chain comes second."
+          },
+          {
+            "name": "$\\frac{\\ln x}{x}$",
+            "takes": "Over",
+            "says": "$\\frac{\\frac{1}{x} \\cdot x - \\ln x}{x^2} = \\frac{1 - \\ln x}{x^2}$."
+          },
+          {
+            "name": "$\\sqrt{x^2+1}$",
+            "takes": "Inside out",
+            "says": "$\\frac{1}{2\\sqrt{x^2+1}} \\cdot 2x = \\frac{x}{\\sqrt{x^2+1}}$."
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Put the number in, or name the last step, before you begin. Then choose an answer, and open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "Find $\\displaystyle \\lim_{x\\to 3} \\dfrac{x^2-9}{x-3}$.",
+        "options": [
+          {
+            "text": "$0$",
+            "says": "The top goes to 0, but the bottom does too. That is no answer yet."
+          },
+          {
+            "text": "$6$",
+            "isRight": true,
+            "says": "Right. The factor $x - 3$ cancels."
+          },
+          {
+            "text": "There is none",
+            "says": "There is no height at 3, but a limit only looks very close to it."
+          }
+        ],
+        "steps": [
+          "Put 3 in: it is $\\frac{0}{0}$, so look for a common factor.",
+          "$\\dfrac{x^2-9}{x-3} = \\dfrac{(x-3)(x+3)}{x-3} = x + 3$ for $x \\ne 3$.",
+          "Now put 3 in: $3 + 3 = 6$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "(x^2 - 9) / (x - 3)",
+            "math": "f(x) = \\dfrac{x^2-9}{x-3}",
+            "from": -1,
+            "to": 6,
+            "bottom": -1,
+            "top": 9.5
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "Find $\\displaystyle \\lim_{x\\to 1} \\dfrac{|x-1|}{x-1}$.",
+        "options": [
+          {
+            "text": "$1$",
+            "says": "That is only what comes from the right."
+          },
+          {
+            "text": "$0$",
+            "says": "That is the average of the two sides. A limit needs both sides to agree."
+          },
+          {
+            "text": "There is none",
+            "isRight": true,
+            "says": "Right. The two sides do not agree."
+          }
+        ],
+        "steps": [
+          "Right of 1, $|x-1| = x - 1$, so the fraction is $1$.",
+          "Left of 1, $|x-1| = -(x-1)$, so the fraction is $-1$.",
+          "The sides come to different heights, so there is no limit."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "abs(x - 1) / (x - 1)",
+            "math": "f(x) = \\dfrac{|x-1|}{x-1}",
+            "from": -2,
+            "to": 4,
+            "bottom": -1.8,
+            "top": 1.8
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "Find the derivative of $\\displaystyle 3x^4 - 2\\sqrt{x} + \\dfrac{5}{x}$.",
+        "options": [
+          {
+            "text": "$12x^3 - \\dfrac{1}{\\sqrt{x}} + \\dfrac{5}{x^2}$",
+            "says": "The minus sign is lost: $5x^{-1}$ gives $-5x^{-2}$."
+          },
+          {
+            "text": "$12x^3 - \\sqrt{x} - \\dfrac{5}{x^2}$",
+            "says": "The power did not go down: $\\sqrt{x}$ gives $\\frac{1}{2}x^{-1/2}$."
+          },
+          {
+            "text": "$12x^3 - \\dfrac{1}{\\sqrt{x}} - \\dfrac{5}{x^2}$",
+            "isRight": true,
+            "says": "Right. Each term follows the power rule."
+          }
+        ],
+        "steps": [
+          "Write it with powers: $3x^4 - 2x^{1/2} + 5x^{-1}$.",
+          "The power comes to the front and goes down by one, term by term.",
+          "Term by term: $12x^3 - x^{-1/2} - 5x^{-2}$.",
+          "As fractions: $12x^3 - \\dfrac{1}{\\sqrt{x}} - \\dfrac{5}{x^2}$."
+        ]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "Which line is the tangent of $y = x^2 - 3x$ at $x = 2$?",
+        "options": [
+          {
+            "text": "$y = x - 4$",
+            "isRight": true,
+            "says": "Right. It has the slope 1 and goes through $(2, -2)$."
+          },
+          {
+            "text": "$y = x - 2$",
+            "says": "The slope is right, but at $x = 2$ this line has the height 0, not $-2$."
+          },
+          {
+            "text": "$y = -2x + 2$",
+            "says": "This uses the height $-2$ as the slope."
+          }
+        ],
+        "steps": [
+          "Height: $f(2) = 4 - 6 = -2$.",
+          "Slope: $f'(x) = 2x - 3$, so $f'(2) = 1$.",
+          "$y = -2 + 1 \\cdot (x - 2) = x - 4$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x^2 - 3*x",
+            "math": "f(x) = x^2 - 3x",
+            "from": -1,
+            "to": 4.4,
+            "bottom": -3,
+            "top": 5
+          },
+          "marks": [2]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle \\lim_{x\\to 0} \\dfrac{\\sqrt{x+9}-3}{x}$.",
+        "options": [
+          {
+            "text": "$\\dfrac{1}{3}$",
+            "says": "The $+3$ of the partner is missing: $\\sqrt{9} + 3$ is 6, not 3."
+          },
+          {
+            "text": "$\\dfrac{1}{6}$",
+            "isRight": true,
+            "says": "Right. It is also the slope of $\\sqrt{x}$ at 9."
+          },
+          {
+            "text": "There is none",
+            "says": "$\\frac{0}{0}$ does not mean that there is no limit. Change the form first."
+          }
+        ],
+        "steps": [
+          "It is $\\frac{0}{0}$ with a root, so multiply by the partner $\\sqrt{x+9} + 3$.",
+          "The top becomes $(x + 9) - 9 = x$.",
+          "$\\dfrac{x}{x(\\sqrt{x+9}+3)} = \\dfrac{1}{\\sqrt{x+9}+3}$",
+          "Put 0 in: $\\dfrac{1}{3+3} = \\dfrac{1}{6}$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "(sqrt(x + 9) - 3) / x",
+            "math": "f(x) = \\dfrac{\\sqrt{x+9}-3}{x}",
+            "from": -8,
+            "to": 8,
+            "bottom": -0.03,
+            "top": 0.32
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle \\lim_{h\\to 0} \\dfrac{(2+h)^3 - 8}{h}$.",
+        "options": [
+          {
+            "text": "$8$",
+            "says": "That is the height at 2. The limit asks for the slope."
+          },
+          {
+            "text": "$12$",
+            "isRight": true,
+            "says": "Right. It is the slope of $x^3$ at 2."
+          },
+          {
+            "text": "$6$",
+            "says": "$3x^2$ at 2 is $3 \\cdot 4$, not $3 \\cdot 2$."
+          }
+        ],
+        "steps": [
+          "This is $\\dfrac{f(2+h) - f(2)}{h}$ with $f(x) = x^3$, because $2^3 = 8$.",
+          "So the limit is $f'(2)$.",
+          "$f'(x) = 3x^2$, and $3 \\cdot 2^2 = 12$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x^3",
+            "math": "f(x) = x^3",
+            "from": -0.6,
+            "to": 2.8,
+            "bottom": -2,
+            "top": 18
+          },
+          "marks": [2]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "$f(x) = x^2$ for $x \\le 1$ and $f(x) = ax + b$ for $x > 1$. Which $a$ and $b$ give a slope at $x = 1$?",
+        "options": [
+          {
+            "text": "$a = 1$, $b = 0$",
+            "says": "The heights meet at 1, but the slopes are 2 and 1. That is a corner."
+          },
+          {
+            "text": "$a = 2$, $b = 0$",
+            "says": "The slopes agree, but the right side starts at 2 instead of 1. That is a jump."
+          },
+          {
+            "text": "$a = 2$, $b = -1$",
+            "isRight": true,
+            "says": "Right. Both the heights and the slopes agree."
+          }
+        ],
+        "steps": [
+          "No jump: both heights at 1 must agree, so $a + b = 1$.",
+          "No corner: both slopes at 1 must agree. The left one is $2x = 2$, so $a = 2$.",
+          "Then $b = 1 - 2 = -1$. The line is the tangent of $x^2$ at 1."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find the derivative of $\\displaystyle x^2 e^{-3x}$.",
+        "options": [
+          {
+            "text": "$-6x e^{-3x}$",
+            "says": "That multiplies the two derivatives. A product gives two terms."
+          },
+          {
+            "text": "$x e^{-3x}(2 + x)$",
+            "says": "The $-3$ from the inside of $e^{-3x}$ is missing."
+          },
+          {
+            "text": "$x e^{-3x}(2 - 3x)$",
+            "isRight": true,
+            "says": "Right. A product first, and a chain in its second term."
+          }
+        ],
+        "steps": [
+          "Product with $u = x^2$ and $v = e^{-3x}$.",
+          "$u' = 2x$. The chain rule gives $v' = -3e^{-3x}$.",
+          "$u'v + uv' = 2x e^{-3x} - 3x^2 e^{-3x}$",
+          "Take out what both have: $x e^{-3x}(2 - 3x)$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x^2 * exp(-3*x)",
+            "math": "f(x) = x^2 e^{-3x}",
+            "from": -0.3,
+            "to": 3,
+            "bottom": -0.02,
+            "top": 0.13
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "What is the slope of $y = \\sin^2 3x$ at $x = \\dfrac{\\pi}{12}$?",
+        "options": [
+          {
+            "text": "$1$",
+            "says": "The 3 from the inside $3x$ is missing."
+          },
+          {
+            "text": "$3$",
+            "isRight": true,
+            "says": "Right. The chain has three links here."
+          },
+          {
+            "text": "$6$",
+            "says": "$\\sin\\frac{\\pi}{4}\\cos\\frac{\\pi}{4}$ is $\\frac{1}{2}$, not 1."
+          }
+        ],
+        "steps": [
+          "Outside: a square. Then a sine. Then $3x$.",
+          "$y' = 2\\sin 3x \\cdot \\cos 3x \\cdot 3$",
+          "At $x = \\dfrac{\\pi}{12}$, $3x = \\dfrac{\\pi}{4}$, and both waves are $\\dfrac{\\sqrt{2}}{2}$.",
+          "$6 \\cdot \\dfrac{\\sqrt{2}}{2} \\cdot \\dfrac{\\sqrt{2}}{2} = 3$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "sin(3*x)^2",
+            "math": "f(x) = \\sin^2 3x",
+            "from": -0.1,
+            "to": 1.15,
+            "bottom": -0.12,
+            "top": 1.2
+          },
+          "marks": [0.2617993878]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "What is the slope of $x^2 + xy + y^2 = 7$ at the point $(1, 2)$?",
+        "options": [
+          {
+            "text": "$-\\dfrac{4}{5}$",
+            "isRight": true,
+            "says": "Right. The product $xy$ gives two terms."
+          },
+          {
+            "text": "$-\\dfrac{2}{5}$",
+            "says": "$xy$ gives $y + xy'$. The first part, $y$, is missing."
+          },
+          {
+            "text": "$-1$",
+            "says": "$xy$ gives $y + xy'$. The second part, $xy'$, is missing."
+          }
+        ],
+        "steps": [
+          "Take the derivative of both sides: $2x + (y + xy') + 2y\\,y' = 0$.",
+          "Collect: $y'(x + 2y) = -(2x + y)$.",
+          "$y' = -\\dfrac{2x + y}{x + 2y}$, and at $(1, 2)$ it is $-\\dfrac{4}{5}$."
+        ]
+      }
+    ]
+  }
+}
