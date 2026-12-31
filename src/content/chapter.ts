@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { figureSchema } from './figure';
+import { figureSchema, line } from './figure';
 import { frame, inOrder } from './frame';
 import { formula, id, text } from './text';
 
@@ -126,6 +126,52 @@ const drawing = z.discriminatedUnion('kind', [
         figure: figureSchema,
         /** The time that a question would ask about, and what there is to see then. */
         moment: z.strictObject({ at: z.number(), says: text }),
+      }),
+    ),
+  }),
+  /** A thing that moves, and up to three of its sizes over the same time, which starts at 0. */
+  z.strictObject({
+    kind: z.literal('course'),
+    curves: atLeastOne(
+      z.strictObject({
+        name: text,
+        math: text,
+        /** What goes on evenly from 0. It can be a distance too, with a name of its own. */
+        time: z.strictObject({
+          name: text.default('Time'),
+          to: z.number().positive(),
+          unit: text,
+        }),
+        /** Drawn for the time as x. */
+        figure: figureSchema,
+        rows: z
+          .array(
+            z
+              .strictObject({
+                name: text,
+                unit: text,
+                formula,
+                bottom: z.number(),
+                top: z.number(),
+                line: line.default('second'),
+              })
+              .refine(({ bottom, top }) => bottom < top, {
+                path: ['top'],
+                error: 'Must be more than "bottom"',
+              }),
+          )
+          .min(1)
+          .max(3),
+        /** Each row is the slope of the one above it: shown as a tangent above, or an area below. */
+        shows: z.enum(['slope', 'area']).optional(),
+        /** What there is to see, each until a time. The last one goes on to the end. */
+        says: z
+          .array(z.strictObject({ until: z.number().optional(), text }))
+          .refine((says) => says.length > 0 && says.at(-1)?.until === undefined, {
+            error: 'The last one must go on to the end',
+          }),
+        /** Times when the motion holds still for a sentence of their own. */
+        moments: z.array(z.strictObject({ at: z.number(), says: text })).default([]),
       }),
     ),
   }),

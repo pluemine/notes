@@ -12,6 +12,9 @@ const brake = 0.09;
 const slowest = 0.12;
 /** How much faster than the journey the way back is, when it only goes one way. */
 const rewind = 6;
+/** How long a clock holds still at a stop, and at both ends, in milliseconds. */
+const hold = 2200;
+const breath = 900;
 
 interface Place {
   x: number;
@@ -25,8 +28,9 @@ export const nearIn = <Item extends Place>(
 ): Item | undefined => places.find((place) => Math.abs(place.x - x) < (to - from) * reach);
 
 /**
- * A point goes from one end to the other and back, or quickly back to start again, until the visitor takes
- * hold of it.
+ * A point goes from one end to the other until the visitor takes hold of it. It comes `back` the
+ * same way, or goes quickly back to start `again`. A `clock` starts again too, but it runs evenly
+ * and only holds still at a stop, so what it drives moves as it does in nature.
  */
 export function useJourney(
   stage: RefObject<HTMLElement | null>,
@@ -34,17 +38,33 @@ export function useJourney(
   /** The places where there is something to read. */
   stops: readonly Place[],
   start: number,
-  isOneWay = false,
+  run: 'back' | 'again' | 'clock' = 'back',
 ) {
   const [x, setX] = useState(start);
   const [isMine, setIsMine] = useState(false);
   const direction = useRef(1);
+  const rest = useRef(0);
   const width = to - from;
   const inside = (place: number) => Math.min(to, Math.max(from, place));
 
   useFrames(stage, !isMine, (step) => {
+    const isRewinding = run !== 'back' && direction.current < 0;
+    if (run === 'clock') {
+      if (rest.current > 0) {
+        rest.current -= step;
+        return;
+      }
+      const next = x + ((direction.current * width * step) / journey) * (isRewinding ? rewind : 1);
+      const stop = isRewinding ? undefined : stops.find((place) => place.x > x && place.x <= next);
+      if (stop) rest.current = hold;
+      else if (next <= from || next >= to) {
+        rest.current = breath;
+        direction.current *= -1;
+      }
+      setX(stop?.x ?? inside(next));
+      return;
+    }
     // The point slows down where there is something to read, and where it turns back.
-    const isRewinding = isOneWay && direction.current < 0;
     const places = [from, to, ...(isRewinding ? [] : stops.map((stop) => stop.x))];
     const distance = Math.min(...places.map((place) => Math.abs(place - x))) / width;
     const speed = slowest + (1 - slowest) * ease(distance / brake);
@@ -72,6 +92,7 @@ export function useJourney(
       setX(place);
       setIsMine(false);
       direction.current = 1;
+      rest.current = 0;
     },
     /** What the plot needs, so that the point can be dragged along it. */
     drag: {

@@ -2,8 +2,8 @@ import type { Formula } from './formula';
 
 export type Sign = -1 | 0 | 1;
 
-/** Which derivative is looked at: the slope is the first and the bend the second. */
-export type Order = 1 | 2;
+/** Which derivative is looked at: none, the slope or the bend. */
+export type Order = 0 | 1 | 2;
 
 /** A place where the sign can change, because the derivative is zero, or is missing. */
 export interface Stop {

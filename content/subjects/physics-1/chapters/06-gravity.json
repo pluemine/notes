@@ -1,0 +1,2218 @@
+{
+  "name": "Gravity",
+  "question": "Why does the Moon not fall down?",
+  "parts": [
+    {
+      "id": "the-law",
+      "title": "Every mass pulls",
+      "terms": [
+        "Newton's law of gravitation",
+        "Gravitational force",
+        "Inverse-square law",
+        "Gravitational constant"
+      ],
+      "text": "Any two things pull on each other. The pull grows with both masses and gets weaker with the square of the distance. Between things on a table it is far too small to notice. It takes something as heavy as the Earth to feel it.",
+      "facts": [
+        {
+          "math": "F = G\\,\\dfrac{m_1 m_2}{r^2}",
+          "means": "both sides feel the same pull, in opposite directions"
+        },
+        {
+          "math": "G = 6.67 \\cdot 10^{-11}",
+          "means": "the same number everywhere, in N·m²/kg²"
+        },
+        {
+          "name": "Distance",
+          "means": "for balls, $r$ goes from centre to centre"
+        }
+      ],
+      "try": "Move two balls of lead apart, or make one heavier",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Distance",
+            "math": "F = G \\cdot \\dfrac{1000 \\cdot 1000}{r^2}",
+            "figure": {
+              "from": -4.5,
+              "to": 4.5,
+              "bottom": -1.7,
+              "top": 1.9,
+              "pieces": [
+                {
+                  "points": [
+                    ["0 - (1.2*x)", -1.35],
+                    ["(1.2*x)", -1.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "center": ["0 - (1.2*x)", 0],
+                  "radius": 0.66,
+                  "look": "filled"
+                },
+                {
+                  "center": ["0 - (1.2*x)", 0],
+                  "radius": 0.66
+                },
+                {
+                  "center": ["(1.2*x)", 0],
+                  "radius": 0.66,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(1.2*x)", 0],
+                  "radius": 0.66
+                },
+                {
+                  "arrow": [
+                    ["0 - (1.2*x)", 0],
+                    ["0 - (1.2*x) + 1.1/x^2", 0]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    ["(1.2*x)", 0],
+                    ["(1.2*x) - 1.1/x^2", 0]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["0 - (1.2*x)", 1.15],
+                  "side": "above",
+                  "text": "1000 kg"
+                },
+                {
+                  "at": ["(1.2*x)", 1.15],
+                  "side": "above",
+                  "text": "1000 kg"
+                }
+              ]
+            },
+            "moves": "Distance",
+            "from": 1,
+            "to": 3,
+            "sizes": [
+              {
+                "name": "Distance",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Pull",
+                "value": "66.7/x^2",
+                "unit": "µN",
+                "decimals": 1
+              }
+            ],
+            "says": "At 1 m, two balls of a tonne pull with 67 µN. That is the weight of one coarse grain of sand. At twice the distance, a quarter is left."
+          },
+          {
+            "name": "Mass",
+            "math": "F = G \\cdot \\dfrac{1000 \\cdot m_2}{2^2}",
+            "figure": {
+              "from": -4.5,
+              "to": 4.5,
+              "bottom": -1.7,
+              "top": 1.9,
+              "pieces": [
+                {
+                  "points": [
+                    ["0 - 2.4", -1.35],
+                    ["2.4", -1.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "center": ["0 - 2.4", 0],
+                  "radius": 0.66,
+                  "look": "filled"
+                },
+                {
+                  "center": ["0 - 2.4", 0],
+                  "radius": 0.66
+                },
+                {
+                  "center": ["2.4", 0],
+                  "radius": "0.66*cbrt(x)",
+                  "look": "filled"
+                },
+                {
+                  "center": ["2.4", 0],
+                  "radius": "0.66*cbrt(x)"
+                },
+                {
+                  "arrow": [
+                    ["0 - 2.4", 0],
+                    ["0 - 2.4 + 0.275*x", 0]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    ["2.4", 0],
+                    ["2.4 - 0.275*x", 0]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["0 - 2.4", 1.15],
+                  "side": "above",
+                  "text": "1000 kg"
+                },
+                {
+                  "at": ["2.4", 1.15],
+                  "side": "above",
+                  "text": "m₂"
+                }
+              ]
+            },
+            "moves": "Second mass",
+            "from": 1,
+            "to": 4,
+            "sizes": [
+              {
+                "name": "Second mass",
+                "value": "1000*x",
+                "unit": "kg",
+                "decimals": 0
+              },
+              {
+                "name": "Pull on each",
+                "value": "16.675*x",
+                "unit": "µN",
+                "decimals": 1
+              }
+            ],
+            "says": "The centres stay 2 m apart. Only one ball gets heavier, but the pull grows on both sides."
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-field",
+      "title": "The pull at a place",
+      "terms": ["Gravitational field", "Acceleration of free fall", "Weight", "Superposition"],
+      "text": "The Earth pulls at every place around it. Divide the pull by the mass it acts on, and you get a number that belongs to the place alone: the field. It is the same $g$ that everything falls with. High above the ground it gets weaker.",
+      "facts": [
+        {
+          "math": "g = \\dfrac{F}{m} = \\dfrac{GM}{r^2}",
+          "means": "outside a ball of mass $M$, measured from its centre"
+        },
+        {
+          "math": "GM = g_0 R^2",
+          "means": "$g_0$ is the value at the ground. This saves you from looking up $G$ and $M$"
+        },
+        {
+          "name": "Several masses",
+          "means": "their fields add like arrows"
+        }
+      ],
+      "try": "Go up, or travel to the Moon",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Above the Earth",
+            "math": "g = 9.8 \\cdot \\left(\\dfrac{R}{R + h}\\right)^2",
+            "figure": {
+              "from": -2.9,
+              "to": 2.9,
+              "bottom": -2.9,
+              "top": 2.9,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 0.9,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.9
+                },
+                {
+                  "center": [0, 0],
+                  "radius": "0.9*(1 + x)",
+                  "look": "faint"
+                },
+                {
+                  "arrow": [
+                    ["(0.9*(1 + x))*1", 0],
+                    ["(0.9*(1 + x) - 0.85/(1 + x)^2)*1", 0]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    ["(0.9*(1 + x))*0.7071", "(0.9*(1 + x))*0.7071"],
+                    [
+                      "(0.9*(1 + x) - 0.85/(1 + x)^2)*0.7071",
+                      "(0.9*(1 + x) - 0.85/(1 + x)^2)*0.7071"
+                    ]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    [0, "(0.9*(1 + x))*1"],
+                    [0, "(0.9*(1 + x) - 0.85/(1 + x)^2)*1"]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    ["0 - (0.9*(1 + x))*0.7071", "(0.9*(1 + x))*0.7071"],
+                    [
+                      "0 - (0.9*(1 + x) - 0.85/(1 + x)^2)*0.7071",
+                      "(0.9*(1 + x) - 0.85/(1 + x)^2)*0.7071"
+                    ]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    ["0 - (0.9*(1 + x))*1", 0],
+                    ["0 - (0.9*(1 + x) - 0.85/(1 + x)^2)*1", 0]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    ["0 - (0.9*(1 + x))*0.7071", "0 - (0.9*(1 + x))*0.7071"],
+                    [
+                      "0 - (0.9*(1 + x) - 0.85/(1 + x)^2)*0.7071",
+                      "0 - (0.9*(1 + x) - 0.85/(1 + x)^2)*0.7071"
+                    ]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    [0, "0 - (0.9*(1 + x))*1"],
+                    [0, "0 - (0.9*(1 + x) - 0.85/(1 + x)^2)*1"]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    ["(0.9*(1 + x))*0.7071", "0 - (0.9*(1 + x))*0.7071"],
+                    [
+                      "(0.9*(1 + x) - 0.85/(1 + x)^2)*0.7071",
+                      "0 - (0.9*(1 + x) - 0.85/(1 + x)^2)*0.7071"
+                    ]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Height",
+            "from": 0,
+            "to": 2,
+            "sizes": [
+              {
+                "name": "Height",
+                "value": "6371*x",
+                "unit": "km",
+                "decimals": 0
+              },
+              {
+                "name": "Field",
+                "value": "9.8/(1 + x)^2",
+                "unit": "m/s²",
+                "decimals": 2
+              }
+            ],
+            "says": "One Earth radius up, you are twice as far from the centre. A quarter of the field is left."
+          },
+          {
+            "name": "On the way to the Moon",
+            "math": "g = \\dfrac{GM_E}{r^2} \\ \\text{and}\\ \\dfrac{GM_M}{(d - r)^2}",
+            "figure": {
+              "from": -1,
+              "to": 9,
+              "bottom": -1.5,
+              "top": 1.7,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [7.688, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.5,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.5
+                },
+                {
+                  "center": [7.688, 0],
+                  "radius": 0.2,
+                  "look": "filled"
+                },
+                {
+                  "center": [7.688, 0],
+                  "radius": 0.2
+                },
+                {
+                  "arrow": [
+                    ["x/50", 0],
+                    ["x/50 - 0.06*(398600/x^2)", 0]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["x/50", 0],
+                    ["x/50 + 0.06*(4905/(384.4 - x)^2)", 0]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["x/50", 0.75],
+                    ["x/50 + 0.06*((4905/(384.4 - x)^2) - (398600/x^2))", 0.75]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "center": ["x/50", 0],
+                  "radius": 0.08,
+                  "look": "filled"
+                },
+                {
+                  "center": ["x/50", 0],
+                  "radius": 0.08
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.6],
+                  "side": "below",
+                  "text": "Earth"
+                },
+                {
+                  "at": [7.688, -0.6],
+                  "side": "below",
+                  "text": "Moon"
+                }
+              ]
+            },
+            "moves": "Distance",
+            "from": 150,
+            "to": 368,
+            "sizes": [
+              {
+                "name": "From the Earth",
+                "value": "1000*x",
+                "unit": "km",
+                "decimals": 0
+              },
+              {
+                "name": "Field of the Earth",
+                "value": "(398600/x^2)",
+                "unit": "mm/s²",
+                "decimals": 1
+              },
+              {
+                "name": "Field of the Moon",
+                "value": "(4905/(384.4 - x)^2)",
+                "unit": "mm/s²",
+                "decimals": 1
+              }
+            ],
+            "says": "The Moon is 384,400 km away. The red arrow is both fields together. It is gone at 346,000 km, nine tenths of the way. Past that place, the Moon pulls harder."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inside-the-earth",
+      "title": "Inside the Earth",
+      "terms": ["Shell theorem", "Gravity inside a sphere", "Tunnel through the Earth"],
+      "text": "Go down into the Earth, and there is ground above you too. It no longer counts: the shell further out pulls to all sides at once, and it all cancels. Only the ball below you still pulls. At the centre nothing is left.",
+      "facts": [
+        {
+          "name": "Shell",
+          "means": "a hollow ball pulls nothing inside it. Outside, it pulls as if all its mass were at the centre"
+        },
+        {
+          "math": "g = g_0\\,\\dfrac{r}{R}",
+          "means": "inside a ball that is equally dense everywhere"
+        },
+        {
+          "name": "The real Earth",
+          "means": "its core is much denser, so $g$ stays near 10 m/s² for the first 2900 km down"
+        }
+      ],
+      "try": "Move away from the centre, or fall through a tunnel. This Earth is equally dense everywhere",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "From the centre outwards",
+            "math": "g = 9.8\\,\\dfrac{r}{R} \\quad \\text{then} \\quad g = 9.8\\,\\dfrac{R^2}{r^2}",
+            "time": {
+              "name": "Distance",
+              "to": 3,
+              "unit": "Earth radii"
+            },
+            "figure": {
+              "from": -1.6,
+              "to": 4.1,
+              "bottom": -1.5,
+              "top": 1.5,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 1.2
+                },
+                {
+                  "center": [0, 0],
+                  "radius": "1.2*(((x) + (1) - abs((x) - (1)))/2)",
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": "1.2*(((x) + (1) - abs((x) - (1)))/2)",
+                  "look": "faint"
+                },
+                {
+                  "arrow": [
+                    ["1.2*x", 0],
+                    [
+                      "1.2*x - 0.085*(9.8*(((x) + (1) - abs((x) - (1)))/2)/(((x) + (1) + abs((x) - (1)))/2)^2)",
+                      0
+                    ]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "center": ["1.2*x", 0],
+                  "radius": 0.06,
+                  "look": "filled"
+                },
+                {
+                  "center": ["1.2*x", 0],
+                  "radius": 0.06
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Field",
+                "unit": "m/s²",
+                "formula": "(9.8*(((x) + (1) - abs((x) - (1)))/2)/(((x) + (1) + abs((x) - (1)))/2)^2)",
+                "bottom": 0,
+                "top": 11,
+                "line": "third"
+              }
+            ],
+            "says": [
+              {
+                "until": 1,
+                "text": "Only the filled ball pulls. It grows as you move outwards."
+              },
+              {
+                "text": "Outside, all of the Earth pulls. Now only the distance changes."
+              }
+            ],
+            "moments": [
+              {
+                "at": 1,
+                "says": "At the ground the field is strongest."
+              }
+            ]
+          },
+          {
+            "name": "Fall through a tunnel",
+            "math": "T = 2\\pi\\sqrt{\\dfrac{R}{g_0}} = 84\\ \\text{min}",
+            "time": {
+              "name": "Time",
+              "to": 84.4,
+              "unit": "min"
+            },
+            "figure": {
+              "from": -1.7,
+              "to": 1.7,
+              "bottom": -1.5,
+              "top": 1.5,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 1.2,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1.2
+                },
+                {
+                  "points": [
+                    [-0.07, -1.2],
+                    [-0.07, 1.2]
+                  ]
+                },
+                {
+                  "points": [
+                    [0.07, -1.2],
+                    [0.07, 1.2]
+                  ]
+                },
+                {
+                  "arrow": [
+                    [0.4, "1.2*cos((0.074416*x))"],
+                    [0.4, "1.2*cos((0.074416*x)) - 0.6*sin((0.074416*x))"]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": [0, "1.2*cos((0.074416*x))"],
+                  "radius": 0.07,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, "1.2*cos((0.074416*x))"],
+                  "radius": 0.07
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Place",
+                "unit": "1000 km",
+                "formula": "6.371*cos((0.074416*x))",
+                "bottom": -7,
+                "top": 7
+              },
+              {
+                "name": "Velocity",
+                "unit": "km/s",
+                "formula": "0 - 7.9*sin((0.074416*x))",
+                "bottom": -9,
+                "top": 9,
+                "line": "first"
+              }
+            ],
+            "says": [
+              {
+                "text": "A tunnel through the centre, without air. The pull gets weaker on the way down, but the stone still gets faster."
+              }
+            ],
+            "moments": [
+              {
+                "at": 21.1,
+                "says": "At the centre nothing pulls, and the stone is fastest: 7.9 km/s."
+              },
+              {
+                "at": 42.2,
+                "says": "After 42 minutes it stops at the other side, and falls back."
+              },
+              {
+                "at": 84.4,
+                "says": "Back where it started."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stored-energy",
+      "title": "Energy far from the ground",
+      "terms": ["Gravitational potential energy", "U = -GMm/r", "Bound and unbound"],
+      "text": "The rule $mgh$ only works near the ground, where the pull stays the same. Further out, the pull gets weaker, and lifting gets cheaper. We count the stored energy as zero infinitely far away. Everything closer is then below zero, as if it sat in a hole.",
+      "facts": [
+        {
+          "math": "U = -\\dfrac{GMm}{r}",
+          "means": "outside a ball, with zero infinitely far away. For 1 kg at the ground it is $-g_0R = -62.4$ MJ"
+        },
+        {
+          "math": "\\tfrac12 mv^2 - \\dfrac{GMm}{r} = E",
+          "means": "stays the same when only gravity does work"
+        },
+        {
+          "name": "Sign of the sum",
+          "means": "below zero: it stays bound to the Earth. Zero or more: thrown upwards, it never comes back"
+        }
+      ],
+      "try": "Throw 1 kg straight up, without air",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "With 10 km/s",
+            "math": "\\tfrac12 \\cdot 10^2 - 62.4 = -12.4\\ \\text{MJ}",
+            "time": {
+              "name": "Height",
+              "to": 4.02,
+              "unit": "Earth radii"
+            },
+            "figure": {
+              "from": -0.8,
+              "to": 4.4,
+              "bottom": -0.8,
+              "top": 0.9,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 0.55,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.55
+                },
+                {
+                  "points": [
+                    [0.55, 0],
+                    ["(0.55*(1 + x))", 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "arrow": [
+                    ["(0.55*(1 + x))", 0],
+                    ["(0.55*(1 + x)) + 0.08*sqrt(2*abs((-12.436 + 62.436/(1 + x))))", 0]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": ["(0.55*(1 + x))", 0],
+                  "radius": 0.07,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.55*(1 + x))", 0],
+                  "radius": 0.07
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Moving",
+                "unit": "MJ",
+                "formula": "(-12.436 + 62.436/(1 + x))",
+                "bottom": 0,
+                "top": 70,
+                "line": "first"
+              },
+              {
+                "name": "Stored",
+                "unit": "MJ",
+                "formula": "0 - 62.436/(1 + x)",
+                "bottom": -70,
+                "top": 0
+              },
+              {
+                "name": "Both",
+                "unit": "MJ",
+                "formula": "0 - 12.436",
+                "bottom": -35,
+                "top": 35,
+                "line": "third"
+              }
+            ],
+            "says": [
+              {
+                "text": "The sum is below zero. At some height, nothing is left for moving."
+              }
+            ],
+            "moments": [
+              {
+                "at": 4.02,
+                "says": "It stops 4 Earth radii up, and falls back."
+              }
+            ]
+          },
+          {
+            "name": "With 11.2 km/s",
+            "math": "\\tfrac12 \\cdot 11.2^2 - 62.4 \\approx 0",
+            "time": {
+              "name": "Height",
+              "to": 6,
+              "unit": "Earth radii"
+            },
+            "figure": {
+              "from": -0.8,
+              "to": 4.4,
+              "bottom": -0.8,
+              "top": 0.9,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 0.55,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.55
+                },
+                {
+                  "points": [
+                    [0.55, 0],
+                    ["(0.55*(1 + x))", 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "arrow": [
+                    ["(0.55*(1 + x))", 0],
+                    ["(0.55*(1 + x)) + 0.08*sqrt(2*abs((0 + 62.436/(1 + x))))", 0]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": ["(0.55*(1 + x))", 0],
+                  "radius": 0.07,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.55*(1 + x))", 0],
+                  "radius": 0.07
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Moving",
+                "unit": "MJ",
+                "formula": "(0 + 62.436/(1 + x))",
+                "bottom": 0,
+                "top": 70,
+                "line": "first"
+              },
+              {
+                "name": "Stored",
+                "unit": "MJ",
+                "formula": "0 - 62.436/(1 + x)",
+                "bottom": -70,
+                "top": 0
+              },
+              {
+                "name": "Both",
+                "unit": "MJ",
+                "formula": "0",
+                "bottom": -35,
+                "top": 35,
+                "line": "third"
+              }
+            ],
+            "says": [
+              {
+                "text": "The sum is zero. The stone gets slower and slower, but it always has some speed left."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "escape",
+      "title": "Fast enough to leave",
+      "terms": ["Escape velocity", "Escape speed", "Black hole"],
+      "text": "Throw a stone faster, and it goes higher. The gain grows and grows. At one special speed the stone no longer comes back at all. That is the escape speed. It is the same for a stone and for a rocket, because the mass cancels.",
+      "facts": [
+        {
+          "math": "\\tfrac12 mv^2 = \\dfrac{GMm}{R}",
+          "means": "the energy of motion just fills the hole"
+        },
+        {
+          "math": "v_{\\text{esc}} = \\sqrt{\\dfrac{2GM}{R}} = \\sqrt{2 g_0 R}",
+          "means": "from the surface, without air and without an engine"
+        },
+        {
+          "name": "Direction",
+          "means": "does not matter, as long as the ground is not in the way"
+        }
+      ],
+      "try": "Choose the start speed. The dot is the highest point",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "From the Earth",
+            "math": "v_{\\text{esc}} = \\sqrt{2 \\cdot 9.8 \\cdot 6.371 \\cdot 10^6} = 11.2\\ \\tfrac{\\text{km}}{\\text{s}}",
+            "figure": {
+              "from": -0.9,
+              "to": 4.7,
+              "bottom": -0.8,
+              "top": 0.9,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 0.5,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.5
+                },
+                {
+                  "points": [
+                    [0.5, 0],
+                    ["0.5*(1/(1 - x^2/124.87))", 0]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [0.5, 0.3],
+                    ["0.5 + 0.1*x", 0.3]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": ["0.5*(1/(1 - x^2/124.87))", 0],
+                  "radius": 0.07,
+                  "look": "filled"
+                },
+                {
+                  "center": ["0.5*(1/(1 - x^2/124.87))", 0],
+                  "radius": 0.07
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Start speed",
+            "from": 1,
+            "to": 10.5,
+            "sizes": [
+              {
+                "name": "Start speed",
+                "value": "x",
+                "unit": "km/s",
+                "decimals": 1
+              },
+              {
+                "name": "Highest point",
+                "value": "6371*x^2/(124.87 - x^2)",
+                "unit": "km",
+                "decimals": 0
+              }
+            ],
+            "says": "The last bit of speed counts most. From 10 to 10.5 km/s, the highest point nearly doubles."
+          },
+          {
+            "name": "From the Moon",
+            "math": "v_{\\text{esc}} = \\sqrt{2 \\cdot 1.625 \\cdot 1.737 \\cdot 10^6} = 2.4\\ \\tfrac{\\text{km}}{\\text{s}}",
+            "figure": {
+              "from": -0.9,
+              "to": 4.7,
+              "bottom": -0.8,
+              "top": 0.9,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 0.5,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.5
+                },
+                {
+                  "points": [
+                    [0.5, 0],
+                    ["0.5*(1/(1 - x^2/5.647))", 0]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [0.5, 0.3],
+                    ["0.5 + 0.45*x", 0.3]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": ["0.5*(1/(1 - x^2/5.647))", 0],
+                  "radius": 0.07,
+                  "look": "filled"
+                },
+                {
+                  "center": ["0.5*(1/(1 - x^2/5.647))", 0],
+                  "radius": 0.07
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Start speed",
+            "from": 0.2,
+            "to": 2.2,
+            "sizes": [
+              {
+                "name": "Start speed",
+                "value": "x",
+                "unit": "km/s",
+                "decimals": 1
+              },
+              {
+                "name": "Highest point",
+                "value": "1737*x^2/(5.647 - x^2)",
+                "unit": "km",
+                "decimals": 0
+              }
+            ],
+            "says": "The Moon is light, so it is easy to leave. This is one reason why it has almost no air."
+          }
+        ]
+      }
+    },
+    {
+      "id": "orbits",
+      "title": "Falling around the Earth",
+      "terms": [
+        "Circular orbit",
+        "Orbital speed",
+        "Geostationary satellite",
+        "Total energy of an orbit"
+      ],
+      "text": "Throw a stone sideways, and it lands further away the faster it is. The ground curves away below it. At the right speed the stone falls and falls, but never gets closer. That is an orbit. Gravity alone bends the path into a circle.",
+      "facts": [
+        {
+          "math": "\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}",
+          "means": "the pull is exactly the force that a circle needs"
+        },
+        {
+          "math": "v = \\sqrt{\\dfrac{GM}{r}} \\qquad T = \\dfrac{2\\pi r}{v}",
+          "means": "further out it is slower and has a longer way"
+        },
+        {
+          "math": "E = -\\dfrac{GMm}{2r}",
+          "means": "all energy on a circle: half of the stored one"
+        }
+      ],
+      "try": "Throw something sideways, or choose a circle",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Throw it sideways",
+            "math": "v_{\\text{circle}} = \\sqrt{\\dfrac{GM}{R + 1000\\ \\text{km}}} = 7.35\\ \\tfrac{\\text{km}}{\\text{s}}",
+            "figure": {
+              "from": -2.4,
+              "to": 2.6,
+              "bottom": -3.75,
+              "top": 1.5,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 1,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1
+                },
+                {
+                  "points": [
+                    [
+                      0,
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*1)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*1)) - (1)))/2)*1"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.99619)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.99619)) - (1)))/2)*0.08716",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.99619)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.99619)) - (1)))/2)*0.99619"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.98481)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.98481)) - (1)))/2)*0.17365",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.98481)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.98481)) - (1)))/2)*0.98481"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.96593)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.96593)) - (1)))/2)*0.25882",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.96593)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.96593)) - (1)))/2)*0.96593"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.93969)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.93969)) - (1)))/2)*0.34202",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.93969)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.93969)) - (1)))/2)*0.93969"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.90631)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.90631)) - (1)))/2)*0.42262",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.90631)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.90631)) - (1)))/2)*0.90631"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.86603)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.86603)) - (1)))/2)*0.5",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.86603)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.86603)) - (1)))/2)*0.86603"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.81915)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.81915)) - (1)))/2)*0.57358",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.81915)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.81915)) - (1)))/2)*0.81915"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.76604)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.76604)) - (1)))/2)*0.64279",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.76604)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.76604)) - (1)))/2)*0.76604"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.70711)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.70711)) - (1)))/2)*0.70711",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.70711)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.70711)) - (1)))/2)*0.70711"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.64279)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.64279)) - (1)))/2)*0.76604",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.64279)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.64279)) - (1)))/2)*0.64279"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.57358)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.57358)) - (1)))/2)*0.81915",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.57358)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.57358)) - (1)))/2)*0.57358"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.5)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.5)) - (1)))/2)*0.86603",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.5)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.5)) - (1)))/2)*0.5"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.42262)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.42262)) - (1)))/2)*0.90631",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.42262)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.42262)) - (1)))/2)*0.42262"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.34202)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.34202)) - (1)))/2)*0.93969",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.34202)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.34202)) - (1)))/2)*0.34202"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.25882)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.25882)) - (1)))/2)*0.96593",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.25882)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.25882)) - (1)))/2)*0.25882"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.17365)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.17365)) - (1)))/2)*0.98481",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.17365)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.17365)) - (1)))/2)*0.17365"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.08716)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.08716)) - (1)))/2)*0.99619",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.08716)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.08716)) - (1)))/2)*0.08716"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0)) - (1)))/2)*1",
+                      0
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.08716)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.08716)) - (1)))/2)*0.99619",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.08716)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.08716)) - (1)))/2)*0.08716"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.17365)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.17365)) - (1)))/2)*0.98481",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.17365)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.17365)) - (1)))/2)*0.17365"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.25882)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.25882)) - (1)))/2)*0.96593",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.25882)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.25882)) - (1)))/2)*0.25882"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.34202)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.34202)) - (1)))/2)*0.93969",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.34202)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.34202)) - (1)))/2)*0.34202"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.42262)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.42262)) - (1)))/2)*0.90631",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.42262)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.42262)) - (1)))/2)*0.42262"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.5)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.5)) - (1)))/2)*0.86603",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.5)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.5)) - (1)))/2)*0.5"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.57358)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.57358)) - (1)))/2)*0.81915",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.57358)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.57358)) - (1)))/2)*0.57358"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.64279)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.64279)) - (1)))/2)*0.76604",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.64279)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.64279)) - (1)))/2)*0.64279"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.70711)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.70711)) - (1)))/2)*0.70711",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.70711)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.70711)) - (1)))/2)*0.70711"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.76604)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.76604)) - (1)))/2)*0.64279",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.76604)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.76604)) - (1)))/2)*0.76604"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.81915)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.81915)) - (1)))/2)*0.57358",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.81915)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.81915)) - (1)))/2)*0.81915"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.86603)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.86603)) - (1)))/2)*0.5",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.86603)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.86603)) - (1)))/2)*0.86603"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.90631)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.90631)) - (1)))/2)*0.42262",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.90631)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.90631)) - (1)))/2)*0.90631"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.93969)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.93969)) - (1)))/2)*0.34202",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.93969)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.93969)) - (1)))/2)*0.93969"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.96593)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.96593)) - (1)))/2)*0.25882",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.96593)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.96593)) - (1)))/2)*0.96593"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.98481)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.98481)) - (1)))/2)*0.17365",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.98481)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.98481)) - (1)))/2)*0.98481"
+                    ],
+                    [
+                      "(((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.99619)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.99619)) - (1)))/2)*0.08716",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.99619)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.99619)) - (1)))/2)*0.99619"
+                    ],
+                    [
+                      0,
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*1)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*1)) - (1)))/2)*1"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.99619)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.99619)) - (1)))/2)*0.08716",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.99619)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.99619)) - (1)))/2)*0.99619"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.98481)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.98481)) - (1)))/2)*0.17365",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.98481)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.98481)) - (1)))/2)*0.98481"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.96593)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.96593)) - (1)))/2)*0.25882",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.96593)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.96593)) - (1)))/2)*0.96593"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.93969)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.93969)) - (1)))/2)*0.34202",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.93969)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.93969)) - (1)))/2)*0.93969"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.90631)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.90631)) - (1)))/2)*0.42262",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.90631)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.90631)) - (1)))/2)*0.90631"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.86603)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.86603)) - (1)))/2)*0.5",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.86603)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.86603)) - (1)))/2)*0.86603"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.81915)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.81915)) - (1)))/2)*0.57358",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.81915)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.81915)) - (1)))/2)*0.81915"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.76604)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.76604)) - (1)))/2)*0.64279",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.76604)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.76604)) - (1)))/2)*0.76604"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.70711)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.70711)) - (1)))/2)*0.70711",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.70711)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.70711)) - (1)))/2)*0.70711"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.64279)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.64279)) - (1)))/2)*0.76604",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.64279)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.64279)) - (1)))/2)*0.64279"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.57358)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.57358)) - (1)))/2)*0.81915",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.57358)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.57358)) - (1)))/2)*0.57358"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.5)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.5)) - (1)))/2)*0.86603",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.5)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.5)) - (1)))/2)*0.5"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.42262)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.42262)) - (1)))/2)*0.90631",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.42262)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.42262)) - (1)))/2)*0.42262"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.34202)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.34202)) - (1)))/2)*0.93969",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.34202)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.34202)) - (1)))/2)*0.34202"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.25882)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.25882)) - (1)))/2)*0.96593",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.25882)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.25882)) - (1)))/2)*0.25882"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.17365)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.17365)) - (1)))/2)*0.98481",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.17365)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.17365)) - (1)))/2)*0.17365"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.08716)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.08716)) - (1)))/2)*0.99619",
+                      "0 - (((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.08716)) + (1) + abs((1.157*(x^2/53.96)/(1 - ((x^2/53.96) - 1)*0.08716)) - (1)))/2)*0.08716"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0)) - (1)))/2)*1",
+                      0
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.08716)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.08716)) - (1)))/2)*0.99619",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.08716)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.08716)) - (1)))/2)*0.08716"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.17365)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.17365)) - (1)))/2)*0.98481",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.17365)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.17365)) - (1)))/2)*0.17365"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.25882)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.25882)) - (1)))/2)*0.96593",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.25882)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.25882)) - (1)))/2)*0.25882"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.34202)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.34202)) - (1)))/2)*0.93969",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.34202)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.34202)) - (1)))/2)*0.34202"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.42262)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.42262)) - (1)))/2)*0.90631",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.42262)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.42262)) - (1)))/2)*0.42262"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.5)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.5)) - (1)))/2)*0.86603",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.5)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.5)) - (1)))/2)*0.5"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.57358)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.57358)) - (1)))/2)*0.81915",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.57358)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.57358)) - (1)))/2)*0.57358"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.64279)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.64279)) - (1)))/2)*0.76604",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.64279)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.64279)) - (1)))/2)*0.64279"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.70711)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.70711)) - (1)))/2)*0.70711",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.70711)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.70711)) - (1)))/2)*0.70711"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.76604)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.76604)) - (1)))/2)*0.64279",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.76604)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.76604)) - (1)))/2)*0.76604"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.81915)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.81915)) - (1)))/2)*0.57358",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.81915)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.81915)) - (1)))/2)*0.81915"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.86603)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.86603)) - (1)))/2)*0.5",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.86603)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.86603)) - (1)))/2)*0.86603"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.90631)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.90631)) - (1)))/2)*0.42262",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.90631)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.90631)) - (1)))/2)*0.90631"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.93969)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.93969)) - (1)))/2)*0.34202",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.93969)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.93969)) - (1)))/2)*0.93969"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.96593)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.96593)) - (1)))/2)*0.25882",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.96593)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.96593)) - (1)))/2)*0.96593"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.98481)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.98481)) - (1)))/2)*0.17365",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.98481)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.98481)) - (1)))/2)*0.98481"
+                    ],
+                    [
+                      "0 - (((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.99619)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.99619)) - (1)))/2)*0.08716",
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.99619)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*0.99619)) - (1)))/2)*0.99619"
+                    ],
+                    [
+                      0,
+                      "(((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*1)) + (1) + abs((1.157*(x^2/53.96)/(1 + ((x^2/53.96) - 1)*1)) - (1)))/2)*1"
+                    ]
+                  ]
+                },
+                {
+                  "center": [0, 1.157],
+                  "radius": 0.06,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 1.157],
+                  "radius": 0.06
+                },
+                {
+                  "arrow": [
+                    [0, 1.157],
+                    ["0.2*x", 1.157]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Speed",
+            "from": 3,
+            "to": 9,
+            "sizes": [
+              {
+                "name": "Speed",
+                "value": "x",
+                "unit": "km/s",
+                "decimals": 2
+              },
+              {
+                "name": "Height on the far side",
+                "value": "(((7371*(x^2/53.96)/(2 - (x^2/53.96)) - 6371) + (0) + abs((7371*(x^2/53.96)/(2 - (x^2/53.96)) - 6371) - (0)))/2)",
+                "unit": "km",
+                "decimals": 0
+              }
+            ],
+            "says": "From 1000 km up, without air. Below 7.1 km/s it hits the ground. At 7.35 km/s the path is a circle, and above that it gets longer and longer."
+          },
+          {
+            "name": "Circles",
+            "math": "T = 2\\pi\\sqrt{\\dfrac{r^3}{GM}}",
+            "figure": {
+              "from": -3.6,
+              "to": 3.6,
+              "bottom": -3.6,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 0.5,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.5
+                },
+                {
+                  "center": [0, 0],
+                  "radius": "0.5*x"
+                },
+                {
+                  "center": ["0.5*x", 0],
+                  "radius": 0.1,
+                  "look": "filled"
+                },
+                {
+                  "center": ["0.5*x", 0],
+                  "radius": 0.1
+                },
+                {
+                  "arrow": [
+                    ["0.5*x", 0],
+                    ["0.5*x", "1.3/sqrt(x)"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Distance",
+            "from": 1.06,
+            "to": 6.62,
+            "sizes": [
+              {
+                "name": "Height above the ground",
+                "value": "6371*(x - 1)",
+                "unit": "km",
+                "decimals": 0
+              },
+              {
+                "name": "Speed",
+                "value": "7.902/sqrt(x)",
+                "unit": "km/s",
+                "decimals": 2
+              },
+              {
+                "name": "One turn",
+                "value": "1.4072*x^1.5",
+                "unit": "h",
+                "decimals": 1
+              }
+            ],
+            "says": "At a height of 35,800 km one turn takes a day. Above the equator, and turning the same way as the Earth, such a satellite always stays over the same place."
+          }
+        ]
+      }
+    },
+    {
+      "id": "keplers-laws",
+      "title": "The paths of the planets",
+      "terms": ["Kepler's laws", "Ellipse", "Equal areas in equal times", "Semi-major axis"],
+      "text": "A planet moves on an ellipse, with the Sun a little to one side. It is fast when it is near the Sun and slow when it is far away. The pull always points at the Sun, so it gives no torque: the angular momentum stays the same.",
+      "facts": [
+        {
+          "name": "Ellipse",
+          "means": "the Sun sits in one of its two focal points"
+        },
+        {
+          "name": "Equal areas",
+          "means": "the line to the Sun sweeps the same area in the same time. So $r_1v_1 = r_2v_2$ for the nearest and the farthest point"
+        },
+        {
+          "math": "T^2 = \\dfrac{4\\pi^2}{GM}\\,a^3",
+          "means": "$a$ is half of the long axis. Around the Sun: $T^2 = a^3$ in years and AU. 1 AU is the distance from the Earth to the Sun"
+        }
+      ],
+      "try": "Follow a comet for 8 years, or let two planets race",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "A comet",
+            "math": "a = 4\\ \\text{AU} \\qquad T = \\sqrt{4^3} = 8\\ \\text{years}",
+            "time": {
+              "name": "Time",
+              "to": 8,
+              "unit": "years"
+            },
+            "figure": {
+              "from": -4.8,
+              "to": 4.8,
+              "bottom": -3.9,
+              "top": 3.9,
+              "pieces": [
+                {
+                  "points": [
+                    [4.0, 0.0],
+                    [3.9848, 0.3019],
+                    [3.9392, 0.6015],
+                    [3.8637, 0.8966],
+                    [3.7588, 1.1848],
+                    [3.6252, 1.464],
+                    [3.4641, 1.732],
+                    [3.2766, 1.9869],
+                    [3.0642, 2.2267],
+                    [2.8284, 2.4495],
+                    [2.5712, 2.6537],
+                    [2.2943, 2.8376],
+                    [2.0, 3.0],
+                    [1.6905, 3.1395],
+                    [1.3681, 3.2552],
+                    [1.0353, 3.3461],
+                    [0.6946, 3.4115],
+                    [0.3486, 3.4509],
+                    [0.0, 3.4641],
+                    [-0.3486, 3.4509],
+                    [-0.6946, 3.4115],
+                    [-1.0353, 3.3461],
+                    [-1.3681, 3.2552],
+                    [-1.6905, 3.1395],
+                    [-2.0, 3.0],
+                    [-2.2943, 2.8376],
+                    [-2.5712, 2.6537],
+                    [-2.8284, 2.4495],
+                    [-3.0642, 2.2267],
+                    [-3.2766, 1.9869],
+                    [-3.4641, 1.7321],
+                    [-3.6252, 1.464],
+                    [-3.7588, 1.1848],
+                    [-3.8637, 0.8966],
+                    [-3.9392, 0.6015],
+                    [-3.9848, 0.3019],
+                    [-4.0, 0.0],
+                    [-3.9848, -0.3019],
+                    [-3.9392, -0.6015],
+                    [-3.8637, -0.8966],
+                    [-3.7588, -1.1848],
+                    [-3.6252, -1.464],
+                    [-3.4641, -1.7321],
+                    [-3.2766, -1.9869],
+                    [-3.0642, -2.2267],
+                    [-2.8284, -2.4495],
+                    [-2.5712, -2.6537],
+                    [-2.2943, -2.8376],
+                    [-2.0, -3.0],
+                    [-1.6905, -3.1395],
+                    [-1.3681, -3.2552],
+                    [-1.0353, -3.3461],
+                    [-0.6946, -3.4115],
+                    [-0.3486, -3.4509],
+                    [0.0, -3.4641],
+                    [0.3486, -3.4509],
+                    [0.6946, -3.4115],
+                    [1.0353, -3.3461],
+                    [1.3681, -3.2552],
+                    [1.6905, -3.1395],
+                    [2.0, -3.0],
+                    [2.2943, -2.8376],
+                    [2.5712, -2.6537],
+                    [2.8284, -2.4495],
+                    [3.0642, -2.2267],
+                    [3.2766, -1.9869],
+                    [3.4641, -1.732],
+                    [3.6252, -1.464],
+                    [3.7588, -1.1848],
+                    [3.8637, -0.8966],
+                    [3.9392, -0.6015],
+                    [3.9848, -0.3019],
+                    [4.0, 0.0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [2, 0],
+                    [
+                      "4*cos(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin((0.785398*(x - 1)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin((0.785398*(x - 1)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin((0.785398*(x - 0.875)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin((0.785398*(x - 0.875)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin((0.785398*(x - 0.75)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin((0.785398*(x - 0.75)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin((0.785398*(x - 0.625)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin((0.785398*(x - 0.625)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin((0.785398*(x - 0.5)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin((0.785398*(x - 0.5)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin((0.785398*(x - 0.375)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin((0.785398*(x - 0.375)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin((0.785398*(x - 0.25)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin((0.785398*(x - 0.25)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin((0.785398*(x - 0.125)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin((0.785398*(x - 0.125)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin((0.785398*(x - 0)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin((0.785398*(x - 0)))))))))))))))))))))"
+                    ]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [2, 0],
+                    [
+                      "4*cos(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin((0.785398*(x - 1)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin(((0.785398*(x - 1)) + 0.5*sin((0.785398*(x - 1)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin((0.785398*(x - 0.875)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin(((0.785398*(x - 0.875)) + 0.5*sin((0.785398*(x - 0.875)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin((0.785398*(x - 0.75)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin(((0.785398*(x - 0.75)) + 0.5*sin((0.785398*(x - 0.75)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin((0.785398*(x - 0.625)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin(((0.785398*(x - 0.625)) + 0.5*sin((0.785398*(x - 0.625)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin((0.785398*(x - 0.5)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin(((0.785398*(x - 0.5)) + 0.5*sin((0.785398*(x - 0.5)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin((0.785398*(x - 0.375)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin(((0.785398*(x - 0.375)) + 0.5*sin((0.785398*(x - 0.375)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin((0.785398*(x - 0.25)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin(((0.785398*(x - 0.25)) + 0.5*sin((0.785398*(x - 0.25)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin((0.785398*(x - 0.125)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin(((0.785398*(x - 0.125)) + 0.5*sin((0.785398*(x - 0.125)))))))))))))))))))))"
+                    ],
+                    [
+                      "4*cos(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin((0.785398*(x - 0)))))))))))))))))))))",
+                      "3.4641*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin(((0.785398*(x - 0)) + 0.5*sin((0.785398*(x - 0)))))))))))))))))))))"
+                    ]
+                  ],
+                  "isClosed": true,
+                  "look": "faint"
+                },
+                {
+                  "center": [2, 0],
+                  "radius": 0.3,
+                  "look": "filled"
+                },
+                {
+                  "center": [2, 0],
+                  "radius": 0.3
+                },
+                {
+                  "center": [
+                    "4*cos(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin((0.785398*x))))))))))))))))))))",
+                    "3.4641*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin((0.785398*x))))))))))))))))))))"
+                  ],
+                  "radius": 0.13,
+                  "look": "filled"
+                },
+                {
+                  "center": [
+                    "4*cos(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin((0.785398*x))))))))))))))))))))",
+                    "3.4641*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin((0.785398*x))))))))))))))))))))"
+                  ],
+                  "radius": 0.13
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Distance",
+                "unit": "AU",
+                "formula": "(4 - 2*cos(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin((0.785398*x)))))))))))))))))))))",
+                "bottom": 0,
+                "top": 7
+              },
+              {
+                "name": "Speed",
+                "unit": "km/s",
+                "formula": "29.78*sqrt(2/(4 - 2*cos(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin(((0.785398*x) + 0.5*sin((0.785398*x))))))))))))))))))))) - 0.25)",
+                "bottom": 0,
+                "top": 30,
+                "line": "first"
+              }
+            ],
+            "says": [
+              {
+                "text": "The filled area is swept in one year. It is always equally large."
+              }
+            ],
+            "moments": [
+              {
+                "at": 4,
+                "says": "Three times as far away as at the start, and three times as slow."
+              }
+            ]
+          },
+          {
+            "name": "Two planets",
+            "math": "a = 2.08\\ \\text{AU} \\qquad T = \\sqrt{2.08^3} = 3\\ \\text{years}",
+            "time": {
+              "name": "Time",
+              "to": 3,
+              "unit": "years"
+            },
+            "figure": {
+              "from": -2.6,
+              "to": 2.6,
+              "bottom": -2.4,
+              "top": 2.4,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 0.18,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.18
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1,
+                  "look": "faint"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 2.08,
+                  "look": "faint"
+                },
+                {
+                  "center": ["cos(6.283185*x)", "sin(6.283185*x)"],
+                  "radius": 0.09,
+                  "look": "filled"
+                },
+                {
+                  "center": ["cos(6.283185*x)", "sin(6.283185*x)"],
+                  "radius": 0.09
+                },
+                {
+                  "center": ["2.08*cos(2.094395*x)", "2.08*sin(2.094395*x)"],
+                  "radius": 0.09,
+                  "look": "filled"
+                },
+                {
+                  "center": ["2.08*cos(2.094395*x)", "2.08*sin(2.094395*x)"],
+                  "radius": 0.09
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Inner planet",
+                "unit": "turns",
+                "formula": "x",
+                "bottom": 0,
+                "top": 3.2
+              },
+              {
+                "name": "Outer planet",
+                "unit": "turns",
+                "formula": "x/3",
+                "bottom": 0,
+                "top": 3.2
+              }
+            ],
+            "says": [
+              {
+                "text": "The outer path is about twice as long, and the planet on it is slower too."
+              }
+            ],
+            "moments": [
+              {
+                "at": 3,
+                "says": "Three turns inside, one turn outside."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Measure from the centre, not from the ground. Often you only need to compare two places. Open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "Two balls pull on each other with a force $F$. You move them three times as far apart. How large is the force now?",
+        "options": [
+          {
+            "text": "$F/3$",
+            "says": "The distance counts with its square."
+          },
+          {
+            "text": "$F/9$",
+            "isRight": true,
+            "says": "Right. Three times as far means a ninth of the pull."
+          },
+          {
+            "text": "$F/6$",
+            "says": "That is 2 · 3. The square of 3 is 3 · 3."
+          }
+        ],
+        "steps": ["$F \\sim \\dfrac{1}{r^2}$.", "$\\dfrac{1}{3^2} = \\dfrac19$."]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "A planet has twice the mass and twice the radius of the Earth. How large is $g$ on its ground? On the Earth it is $9.8$ m/s².",
+        "options": [
+          {
+            "text": "$4.9$ m/s²",
+            "isRight": true,
+            "says": "Right. Twice the mass, but a quarter for the distance."
+          },
+          {
+            "text": "$9.8$ m/s²",
+            "says": "That takes the radius without its square, so that both twos cancel."
+          },
+          {
+            "text": "$19.6$ m/s²",
+            "says": "That only counts the larger mass. You also stand further from the centre."
+          }
+        ],
+        "steps": ["$g = \\dfrac{GM}{R^2}$.", "$\\dfrac{2}{2^2} = \\dfrac12$, so $g = 4.9$ m/s²."]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "How high above the ground is $g$ only a quarter as large as at the ground?",
+        "options": [
+          {
+            "text": "One Earth radius",
+            "isRight": true,
+            "says": "Right. You are then two radii from the centre."
+          },
+          {
+            "text": "Two Earth radii",
+            "says": "That is the distance from the centre. The height starts at the ground."
+          },
+          {
+            "text": "Three Earth radii",
+            "says": "This would be right if $g$ fell like $1/r$. It falls like $1/r^2$."
+          }
+        ],
+        "steps": [
+          "A quarter of the field means twice the distance: $r = 2R$.",
+          "Height: $h = 2R - R = R$."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Two stars have the masses $4M$ and $M$. They are $6$ units of length apart. How far from the heavier star do their pulls on a small body between them cancel?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -1,
+            "to": 7,
+            "bottom": -1.3,
+            "top": 1.3,
+            "pieces": [
+              {
+                "points": [
+                  [0, 0],
+                  [6, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "center": [0, 0],
+                "radius": 0.6,
+                "look": "filled"
+              },
+              {
+                "center": [0, 0],
+                "radius": 0.6
+              },
+              {
+                "center": [6, 0],
+                "radius": 0.38,
+                "look": "filled"
+              },
+              {
+                "center": [6, 0],
+                "radius": 0.38
+              },
+              {
+                "center": [4, 0],
+                "radius": 0.09,
+                "look": "filled"
+              },
+              {
+                "center": [4, 0],
+                "radius": 0.09
+              },
+              {
+                "points": [
+                  [0, -1],
+                  [4, -1]
+                ]
+              },
+              {
+                "points": [
+                  [0, -0.88],
+                  [0, -1.12]
+                ]
+              },
+              {
+                "points": [
+                  [4, -0.88],
+                  [4, -1.12]
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "at": [0, 0.65],
+                "side": "above",
+                "text": "4M"
+              },
+              {
+                "at": [6, 0.65],
+                "side": "above",
+                "text": "M"
+              },
+              {
+                "at": [2, -0.95],
+                "side": "above",
+                "text": "x"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$3$",
+            "says": "That is the middle. The heavier star still pulls four times as hard there."
+          },
+          {
+            "text": "$4$",
+            "isRight": true,
+            "says": "Right. Twice as far from the star with four times the mass."
+          },
+          {
+            "text": "$4.8$",
+            "says": "This would be right if the pull fell like $1/r$."
+          }
+        ],
+        "steps": [
+          "The pulls are equal: $\\dfrac{4M}{x^2} = \\dfrac{M}{(6 - x)^2}$.",
+          "Take the root: $\\dfrac{2}{x} = \\dfrac{1}{6 - x}$.",
+          "$12 - 2x = x$, so $x = 4$."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Just above the ground, a satellite would need $7.9$ km/s for a circle. How fast is a satellite on a circle three Earth radii above the ground?",
+        "options": [
+          {
+            "text": "$3.95$ km/s",
+            "isRight": true,
+            "says": "Right. Four times the distance, half the speed."
+          },
+          {
+            "text": "$4.6$ km/s",
+            "says": "That takes 3 radii. The distance counts from the centre, so it is 4."
+          },
+          {
+            "text": "$1.98$ km/s",
+            "says": "That divides by 4. The speed falls with the root of the distance."
+          }
+        ],
+        "steps": [
+          "Distance from the centre: $r = R + 3R = 4R$.",
+          "$v = \\sqrt{\\dfrac{GM}{r}}$, so $v = \\dfrac{7.9}{\\sqrt4}$.",
+          "$v = 3.95$ km/s."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A small planet circles the Sun at four times the distance of the Earth. How long does it take for one turn?",
+        "options": [
+          {
+            "text": "$4$ years",
+            "says": "That is four times the way at the same speed. But it is slower, too."
+          },
+          {
+            "text": "$16$ years",
+            "says": "That takes the square of the distance. The rule is $T^2 = a^3$."
+          },
+          {
+            "text": "$8$ years",
+            "isRight": true,
+            "says": "Right. Four times the way at half the speed."
+          }
+        ],
+        "steps": ["In years and AU: $T^2 = a^3$.", "$T^2 = 4^3 = 64$.", "$T = 8$ years."]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A planet is as dense as the Earth, but has twice its radius. The escape speed of the Earth is $11.2$ km/s. How large is it there?",
+        "options": [
+          {
+            "text": "$22.4$ km/s",
+            "isRight": true,
+            "says": "Right. Eight times the mass and twice the radius make four under the root."
+          },
+          {
+            "text": "$15.8$ km/s",
+            "says": "That takes four times the mass. The volume grows with the cube of the radius, so it is eight times."
+          },
+          {
+            "text": "$31.7$ km/s",
+            "says": "That counts eight times the mass, but forgets the larger radius."
+          }
+        ],
+        "steps": [
+          "Same density: $M \\sim R^3$, so the mass is $2^3 = 8$ times as large.",
+          "$v = \\sqrt{\\dfrac{2GM}{R}}$ grows by $\\sqrt{\\dfrac82} = 2$.",
+          "$v = 2 \\cdot 11.2 = 22.4$ km/s."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Think of an Earth that is equally dense everywhere. A body weighs $600$ N at the ground. What does it weigh halfway down to the centre?",
+        "options": [
+          {
+            "text": "$2400$ N",
+            "says": "That keeps the whole mass and halves the distance. The shell above no longer counts."
+          },
+          {
+            "text": "$300$ N",
+            "isRight": true,
+            "says": "Right. Inside, the pull shrinks evenly down to zero."
+          },
+          {
+            "text": "$75$ N",
+            "says": "That counts the smaller mass, but forgets that you are also closer."
+          }
+        ],
+        "steps": [
+          "The ball below you has half the radius, so $\\left(\\tfrac12\\right)^3 = \\tfrac18$ of the mass.",
+          "You are half as far from the centre, so the pull counts four times.",
+          "$600 \\cdot \\tfrac18 \\cdot 4 = 300$ N."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A satellite of mass $m$ circles the Earth at the distance $r$ from its centre. How much energy does it take to bring it to a circle at $2r$?",
+        "options": [
+          {
+            "text": "$\\dfrac{GMm}{2r}$",
+            "says": "That is only the gain in stored energy. The satellite is slower afterwards and gives some back."
+          },
+          {
+            "text": "$\\dfrac{GMm}{4r}$",
+            "isRight": true,
+            "says": "Right. Half of the gain in stored energy comes from the lost speed."
+          },
+          {
+            "text": "None, because it gets slower",
+            "says": "It loses energy of motion, but it gains twice as much stored energy."
+          }
+        ],
+        "steps": [
+          "On a circle: $E = -\\dfrac{GMm}{2r}$.",
+          "At $2r$: $E = -\\dfrac{GMm}{4r}$.",
+          "Difference: $\\dfrac{GMm}{2r} - \\dfrac{GMm}{4r} = \\dfrac{GMm}{4r}$."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "At its farthest point, a comet is three times as far from the Sun as at its nearest point. At the nearest point it has $36$ km/s. How fast is it at the farthest?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -4.9,
+            "to": 4.9,
+            "bottom": -3.8,
+            "top": 3.8,
+            "pieces": [
+              {
+                "points": [
+                  [4.0, 0.0],
+                  [3.9848, 0.3019],
+                  [3.9392, 0.6015],
+                  [3.8637, 0.8966],
+                  [3.7588, 1.1848],
+                  [3.6252, 1.464],
+                  [3.4641, 1.732],
+                  [3.2766, 1.9869],
+                  [3.0642, 2.2267],
+                  [2.8284, 2.4495],
+                  [2.5712, 2.6537],
+                  [2.2943, 2.8376],
+                  [2.0, 3.0],
+                  [1.6905, 3.1395],
+                  [1.3681, 3.2552],
+                  [1.0353, 3.3461],
+                  [0.6946, 3.4115],
+                  [0.3486, 3.4509],
+                  [0.0, 3.4641],
+                  [-0.3486, 3.4509],
+                  [-0.6946, 3.4115],
+                  [-1.0353, 3.3461],
+                  [-1.3681, 3.2552],
+                  [-1.6905, 3.1395],
+                  [-2.0, 3.0],
+                  [-2.2943, 2.8376],
+                  [-2.5712, 2.6537],
+                  [-2.8284, 2.4495],
+                  [-3.0642, 2.2267],
+                  [-3.2766, 1.9869],
+                  [-3.4641, 1.7321],
+                  [-3.6252, 1.464],
+                  [-3.7588, 1.1848],
+                  [-3.8637, 0.8966],
+                  [-3.9392, 0.6015],
+                  [-3.9848, 0.3019],
+                  [-4.0, 0.0],
+                  [-3.9848, -0.3019],
+                  [-3.9392, -0.6015],
+                  [-3.8637, -0.8966],
+                  [-3.7588, -1.1848],
+                  [-3.6252, -1.464],
+                  [-3.4641, -1.7321],
+                  [-3.2766, -1.9869],
+                  [-3.0642, -2.2267],
+                  [-2.8284, -2.4495],
+                  [-2.5712, -2.6537],
+                  [-2.2943, -2.8376],
+                  [-2.0, -3.0],
+                  [-1.6905, -3.1395],
+                  [-1.3681, -3.2552],
+                  [-1.0353, -3.3461],
+                  [-0.6946, -3.4115],
+                  [-0.3486, -3.4509],
+                  [0.0, -3.4641],
+                  [0.3486, -3.4509],
+                  [0.6946, -3.4115],
+                  [1.0353, -3.3461],
+                  [1.3681, -3.2552],
+                  [1.6905, -3.1395],
+                  [2.0, -3.0],
+                  [2.2943, -2.8376],
+                  [2.5712, -2.6537],
+                  [2.8284, -2.4495],
+                  [3.0642, -2.2267],
+                  [3.2766, -1.9869],
+                  [3.4641, -1.732],
+                  [3.6252, -1.464],
+                  [3.7588, -1.1848],
+                  [3.8637, -0.8966],
+                  [3.9392, -0.6015],
+                  [3.9848, -0.3019],
+                  [4.0, 0.0]
+                ],
+                "look": "faint"
+              },
+              {
+                "center": [2, 0],
+                "radius": 0.3,
+                "look": "filled"
+              },
+              {
+                "center": [2, 0],
+                "radius": 0.3
+              },
+              {
+                "center": [4, 0],
+                "radius": 0.12,
+                "look": "filled"
+              },
+              {
+                "center": [4, 0],
+                "radius": 0.12
+              },
+              {
+                "center": [-4, 0],
+                "radius": 0.12,
+                "look": "filled"
+              },
+              {
+                "center": [-4, 0],
+                "radius": 0.12
+              },
+              {
+                "arrow": [
+                  [4, 0],
+                  [4, 3]
+                ],
+                "line": "first"
+              },
+              {
+                "arrow": [
+                  [-4, 0],
+                  [-4, -1]
+                ],
+                "line": "first"
+              }
+            ],
+            "labels": [
+              {
+                "at": [2, -0.4],
+                "side": "below",
+                "text": "Sun"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$20.8$ km/s",
+            "says": "That divides by $\\sqrt3$, the rule for comparing two separate circles. This is one path."
+          },
+          {
+            "text": "$4$ km/s",
+            "says": "That divides by 9, like the pull. The speed follows from the angular momentum."
+          },
+          {
+            "text": "$12$ km/s",
+            "isRight": true,
+            "says": "Right. The product of distance and speed is the same at both points."
+          }
+        ],
+        "steps": [
+          "The pull points at the Sun, so there is no torque: $L$ stays the same.",
+          "At both points the path is at a right angle to the line to the Sun: $r_1v_1 = r_2v_2$.",
+          "$v_2 = \\dfrac{36}{3} = 12$ km/s."
+        ]
+      }
+    ]
+  }
+}

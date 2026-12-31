@@ -13,6 +13,26 @@ const pathOfStroke = (frame: Frame, { points, isClosed }: Stroke) =>
     )
     .join('') + (isClosed ? 'Z' : '');
 
+/** How long an arrow has to be, as a share of the height of the figure, to have a whole tip. */
+const shortest = 0.05;
+
+/** The two strokes at the end of an arrow. They keep their size, and fade as the arrow gets short. */
+function Tip({ frame, stroke: { points, look } }: { frame: Frame; stroke: Stroke }) {
+  const [[x, y] = [0, 0], [endX, endY] = [0, 0]] = points;
+  const length = Math.hypot(endX - x, endY - y) / (frame.top - frame.bottom);
+  return (
+    <i
+      data-look={look}
+      style={{
+        left: `${acrossIn(frame, endX).toFixed(2)}%`,
+        top: `${downIn(frame, endY).toFixed(2)}%`,
+        rotate: `${(Math.atan2(y - endY, endX - x) + Math.PI / 4).toFixed(3)}rad`,
+        opacity: Math.min(1, length / shortest).toFixed(2),
+      }}
+    />
+  );
+}
+
 /** A shape with its sizes written beside it. It keeps its proportions at every size. */
 export function Figure({
   figure: frame,
@@ -38,6 +58,9 @@ export function Figure({
           <path key={index} d={pathOfStroke(frame, stroke)} data-look={stroke.look} />
         ))}
       </svg>
+      {strokes.map(
+        (stroke, index) => stroke.hasTip && <Tip key={index} frame={frame} stroke={stroke} />,
+      )}
       {labels.map(({ at: [x, y], side, text = '', value, unit, decimals = 1 }, index) => (
         <span
           key={index}

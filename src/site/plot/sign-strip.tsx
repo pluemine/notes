@@ -4,7 +4,10 @@ import { formatNumber } from './numbers';
 import { toneOf } from './plot';
 import styles from './sign-strip.module.css';
 
-const words: Record<Order, Record<Sign, string>> = {
+/** The height itself has no strip. */
+type Derivative = Exclude<Order, 0>;
+
+const words: Record<Derivative, Record<Sign, string>> = {
   1: { 1: 'rises', 0: 'level', [-1]: 'falls' },
   2: { 1: 'bends up', 0: 'straight', [-1]: 'bends down' },
 };
@@ -19,7 +22,7 @@ export function SignStrip({
 }: {
   frame: Frame;
   signs: Signs;
-  order: Order;
+  order: Derivative;
   /** Where the point is, so that its stretch stands out. */
   at?: number | undefined;
 }) {

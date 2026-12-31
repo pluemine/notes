@@ -1,0 +1,2826 @@
+{
+  "name": "Energy",
+  "question": "What does a push give to a body, and where does it go?",
+  "parts": [
+    {
+      "id": "work",
+      "title": "Work",
+      "terms": ["Work done by a force", "Dot product", "Joule", "Negative work"],
+      "text": "Work is what a force does over a distance. Only the part of the force along the way counts. A force straight across the way does none, however hard you push. A force against the way takes energy out.",
+      "facts": [
+        {
+          "math": "W = F\\,d\\,\\cos\\theta",
+          "means": "for a steady force. $\\theta$ is the angle between the force and the way"
+        },
+        {
+          "math": "W = \\vec F \\cdot \\vec d",
+          "means": "the same, written with arrows"
+        },
+        {
+          "math": "1\\ \\text{J} = 1\\ \\text{N} \\cdot 1\\ \\text{m}",
+          "means": "about the work to lift an apple by a metre"
+        }
+      ],
+      "try": "Turn the force while the box moves 5 m to the right",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "20 N",
+            "math": "W = 20 \\cdot 5 \\cdot \\cos\\theta",
+            "figure": {
+              "from": -5.4,
+              "to": 6.6,
+              "bottom": -1.9,
+              "top": 6.3,
+              "pieces": [
+                {
+                  "points": [
+                    [-5.4, 0],
+                    [6.6, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-1.2, 0],
+                    [1.2, 0],
+                    [1.2, 2],
+                    [-1.2, 2]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-1.2, 0],
+                    [1.2, 0],
+                    [1.2, 2],
+                    [-1.2, 2]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["4*cos((x*0.01745329))", "1 + 4*sin((x*0.01745329))"],
+                    ["4*cos((x*0.01745329))", 1]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [0, 1],
+                    ["4*cos((x*0.01745329))", 1]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    [0, 1],
+                    ["4*cos((x*0.01745329))", "1 + 4*sin((x*0.01745329))"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, -0.7],
+                    [5, -0.7]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [5.1, -0.7],
+                  "side": "right",
+                  "text": "5 m"
+                },
+                {
+                  "at": ["4.5*cos((x*0.01745329))", "1 + 4.5*sin((x*0.01745329)) + 0.1"],
+                  "side": "middle",
+                  "text": "F"
+                }
+              ]
+            },
+            "moves": "Angle",
+            "from": 0,
+            "to": 180,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Along the way",
+                "value": "20*cos((x*0.01745329))",
+                "unit": "N",
+                "decimals": 1
+              },
+              {
+                "name": "Work",
+                "value": "100*cos((x*0.01745329))",
+                "unit": "J",
+                "decimals": 0
+              }
+            ],
+            "says": "Only the red part does work. At 90° it is zero, and past 90° the work is negative."
+          }
+        ]
+      }
+    },
+    {
+      "id": "work-is-an-area",
+      "title": "Work is an area",
+      "terms": ["Work by a variable force", "Force-distance graph", "Work integral"],
+      "text": "Most forces change on the way. Then cut the way into small steps, each with its own force. The work of a step is a thin strip under the graph of the force. All strips together are the work.",
+      "facts": [
+        {
+          "math": "W = \\int F\\,dx",
+          "means": "along a straight way. Area below the axis is negative work"
+        },
+        {
+          "math": "W = \\int \\vec F \\cdot d\\vec r",
+          "means": "along any path, added up piece by piece"
+        },
+        {
+          "math": "F = kx",
+          "means": "a spring: twice as far, twice the force"
+        }
+      ],
+      "try": "Choose a force and move the box",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Steady",
+            "math": "W = 10 \\cdot x",
+            "time": {
+              "name": "Place",
+              "to": 5,
+              "unit": "m"
+            },
+            "figure": {
+              "from": -2.4,
+              "to": 7.4,
+              "bottom": -0.85,
+              "top": 1.5,
+              "pieces": [
+                {
+                  "points": [
+                    [-2.4, 0],
+                    [7.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [2, 0],
+                    [2, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [4, 0],
+                    [4, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["x - 0.4", 0],
+                    ["x + 0.4", 0],
+                    ["x + 0.4", 0.8],
+                    ["x - 0.4", 0.8]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["x - 0.4", 0],
+                    ["x + 0.4", 0],
+                    ["x + 0.4", 0.8],
+                    ["x - 0.4", 0.8]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["x + 0.4", 0.4],
+                    ["x + 0.4 + 0.08*(10)", 0.4]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.14],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [2, -0.14],
+                  "side": "below",
+                  "text": "2 m"
+                },
+                {
+                  "at": [4, -0.14],
+                  "side": "below",
+                  "text": "4 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Work",
+                "unit": "J",
+                "formula": "10*x",
+                "bottom": 0,
+                "top": 55
+              },
+              {
+                "name": "Force",
+                "unit": "N",
+                "formula": "10",
+                "bottom": -8,
+                "top": 27,
+                "line": "third"
+              }
+            ],
+            "shows": "area",
+            "says": [
+              {
+                "text": "The strips are all alike, so every metre adds 10 J."
+              }
+            ]
+          },
+          {
+            "name": "Stretching a spring",
+            "math": "F = 8x \\qquad W = 4x^2",
+            "time": {
+              "name": "Place",
+              "to": 3,
+              "unit": "m"
+            },
+            "figure": {
+              "from": -2.4,
+              "to": 7.4,
+              "bottom": -0.85,
+              "top": 1.5,
+              "pieces": [
+                {
+                  "points": [
+                    [-2.4, 0],
+                    [7.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [2, 0],
+                    [2, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [4, 0],
+                    [4, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2, 0],
+                    [-2, 1]
+                  ]
+                },
+                {
+                  "points": [
+                    [-2, 0.4],
+                    ["0 - 2 + (x + 1.6)*0.0417", 0.24000000000000002],
+                    ["0 - 2 + (x + 1.6)*0.125", 0.56],
+                    ["0 - 2 + (x + 1.6)*0.2083", 0.24000000000000002],
+                    ["0 - 2 + (x + 1.6)*0.2917", 0.56],
+                    ["0 - 2 + (x + 1.6)*0.375", 0.24000000000000002],
+                    ["0 - 2 + (x + 1.6)*0.4583", 0.56],
+                    ["0 - 2 + (x + 1.6)*0.5417", 0.24000000000000002],
+                    ["0 - 2 + (x + 1.6)*0.625", 0.56],
+                    ["0 - 2 + (x + 1.6)*0.7083", 0.24000000000000002],
+                    ["0 - 2 + (x + 1.6)*0.7917", 0.56],
+                    ["0 - 2 + (x + 1.6)*0.875", 0.24000000000000002],
+                    ["0 - 2 + (x + 1.6)*0.9583", 0.56],
+                    ["x - 0.4", 0.4]
+                  ]
+                },
+                {
+                  "points": [
+                    ["x - 0.4", 0],
+                    ["x + 0.4", 0],
+                    ["x + 0.4", 0.8],
+                    ["x - 0.4", 0.8]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["x - 0.4", 0],
+                    ["x + 0.4", 0],
+                    ["x + 0.4", 0.8],
+                    ["x - 0.4", 0.8]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["x + 0.4", 0.4],
+                    ["x + 0.4 + 0.08*(8*x)", 0.4]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.14],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [2, -0.14],
+                  "side": "below",
+                  "text": "2 m"
+                },
+                {
+                  "at": [4, -0.14],
+                  "side": "below",
+                  "text": "4 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Work",
+                "unit": "J",
+                "formula": "4*x^2",
+                "bottom": 0,
+                "top": 55
+              },
+              {
+                "name": "Force",
+                "unit": "N",
+                "formula": "8*x",
+                "bottom": -8,
+                "top": 27,
+                "line": "third"
+              }
+            ],
+            "shows": "area",
+            "says": [
+              {
+                "text": "The force grows on the way, so the area is a triangle."
+              }
+            ],
+            "moments": [
+              {
+                "at": 3,
+                "says": "The whole triangle is 24 · 3 / 2 = 36 J."
+              }
+            ]
+          },
+          {
+            "name": "Turning against",
+            "math": "F = 10 - 3x \\qquad W = 10x - 1.5x^2",
+            "time": {
+              "name": "Place",
+              "to": 5,
+              "unit": "m"
+            },
+            "figure": {
+              "from": -2.4,
+              "to": 7.4,
+              "bottom": -0.85,
+              "top": 1.5,
+              "pieces": [
+                {
+                  "points": [
+                    [-2.4, 0],
+                    [7.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [2, 0],
+                    [2, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [4, 0],
+                    [4, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["x - 0.4", 0],
+                    ["x + 0.4", 0],
+                    ["x + 0.4", 0.8],
+                    ["x - 0.4", 0.8]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["x - 0.4", 0],
+                    ["x + 0.4", 0],
+                    ["x + 0.4", 0.8],
+                    ["x - 0.4", 0.8]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["x + 0.4", 0.4],
+                    ["x + 0.4 + 0.08*(10 - 3*x)", 0.4]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.14],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [2, -0.14],
+                  "side": "below",
+                  "text": "2 m"
+                },
+                {
+                  "at": [4, -0.14],
+                  "side": "below",
+                  "text": "4 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Work",
+                "unit": "J",
+                "formula": "10*x - 1.5*x^2",
+                "bottom": 0,
+                "top": 55
+              },
+              {
+                "name": "Force",
+                "unit": "N",
+                "formula": "10 - 3*x",
+                "bottom": -8,
+                "top": 27,
+                "line": "third"
+              }
+            ],
+            "shows": "area",
+            "says": [
+              {
+                "until": 3.33,
+                "text": "The force helps, so the work grows."
+              },
+              {
+                "text": "The force points back now, and takes work away again."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "energy-of-motion",
+      "title": "Energy of motion",
+      "terms": ["Kinetic energy", "Work-energy theorem", "Braking distance", "Stopping distance"],
+      "text": "Whatever moves carries energy. To stop it, a force has to take all of it out again, as work over some distance. The energy goes with the square of the speed, so with the same brakes, twice the speed needs four times the way.",
+      "facts": [
+        {
+          "math": "K = \\tfrac12 mv^2",
+          "means": "the energy of motion"
+        },
+        {
+          "math": "W_{\\text{net}} = \\Delta K",
+          "means": "the work of all forces together is the change of $K$"
+        },
+        {
+          "math": "\\mu mg\\,d = \\tfrac12 mv^2",
+          "means": "braking with locked wheels on a level road. The mass cancels"
+        }
+      ],
+      "try": "Double the speed and compare the way to stop",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Car of 1200 kg",
+            "math": "K = \\tfrac12 \\cdot 1200 \\cdot v^2 \\qquad d = \\dfrac{v^2}{2 \\cdot 0.7 \\cdot 9.8}",
+            "figure": {
+              "from": -12,
+              "to": 86,
+              "bottom": -8,
+              "top": 15.5,
+              "pieces": [
+                {
+                  "points": [
+                    [-12, 0],
+                    [86, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -1.4]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -1.4]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [40, 0],
+                    [40, -1.4]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [60, 0],
+                    [60, -1.4]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["(x^2/13.72)", 0]
+                  ]
+                },
+                {
+                  "arrow": [
+                    [0, 13],
+                    ["0.6*x", 13]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "points": [
+                    ["(x^2/13.72) - 6", 1.2],
+                    ["(x^2/13.72) + 6", 1.2],
+                    ["(x^2/13.72) + 6", 4],
+                    ["(x^2/13.72) + 3.6", 4.6],
+                    ["(x^2/13.72) + 1.8", 7.2],
+                    ["(x^2/13.72) - 3", 7.2],
+                    ["(x^2/13.72) - 4.8", 4.6],
+                    ["(x^2/13.72) - 6", 4]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(x^2/13.72) - 6", 1.2],
+                    ["(x^2/13.72) + 6", 1.2],
+                    ["(x^2/13.72) + 6", 4],
+                    ["(x^2/13.72) + 3.6", 4.6],
+                    ["(x^2/13.72) + 1.8", 7.2],
+                    ["(x^2/13.72) - 3", 7.2],
+                    ["(x^2/13.72) - 4.8", 4.6],
+                    ["(x^2/13.72) - 6", 4]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(x^2/13.72) - 3.4", 1.6],
+                  "radius": 1.6,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(x^2/13.72) - 3.4", 1.6],
+                  "radius": 1.6
+                },
+                {
+                  "center": ["(x^2/13.72) + 3.4", 1.6],
+                  "radius": 1.6,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(x^2/13.72) + 3.4", 1.6],
+                  "radius": 1.6
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -1.4],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [20, -1.4],
+                  "side": "below",
+                  "text": "20 m"
+                },
+                {
+                  "at": [40, -1.4],
+                  "side": "below",
+                  "text": "40 m"
+                },
+                {
+                  "at": [60, -1.4],
+                  "side": "below",
+                  "text": "60 m"
+                }
+              ]
+            },
+            "moves": "Speed",
+            "from": 5,
+            "to": 30,
+            "sizes": [
+              {
+                "name": "Speed",
+                "value": "x",
+                "unit": "m/s",
+                "decimals": 1
+              },
+              {
+                "name": "Energy",
+                "value": "0.6*x^2",
+                "unit": "kJ",
+                "decimals": 0
+              },
+              {
+                "name": "Way to stop",
+                "value": "x^2/13.72",
+                "unit": "m",
+                "decimals": 1
+              }
+            ],
+            "says": "From 10 to 20 m/s the way to stop grows from 7 m to 29 m."
+          },
+          {
+            "name": "Lorry of 12 t",
+            "math": "K = \\tfrac12 \\cdot 12\\,000 \\cdot v^2 \\qquad d = \\dfrac{v^2}{2 \\cdot 0.7 \\cdot 9.8}",
+            "figure": {
+              "from": -12,
+              "to": 86,
+              "bottom": -8,
+              "top": 15.5,
+              "pieces": [
+                {
+                  "points": [
+                    [-12, 0],
+                    [86, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -1.4]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -1.4]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [40, 0],
+                    [40, -1.4]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [60, 0],
+                    [60, -1.4]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["(x^2/13.72)", 0]
+                  ]
+                },
+                {
+                  "arrow": [
+                    [0, 13],
+                    ["0.6*x", 13]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "points": [
+                    ["(x^2/13.72) - 9.5", 1.2],
+                    ["(x^2/13.72) + 9.5", 1.2],
+                    ["(x^2/13.72) + 9.5", 5],
+                    ["(x^2/13.72) + 7", 8],
+                    ["(x^2/13.72) + 4.6", 8],
+                    ["(x^2/13.72) + 4.6", 9.5],
+                    ["(x^2/13.72) - 9.5", 9.5]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(x^2/13.72) - 9.5", 1.2],
+                    ["(x^2/13.72) + 9.5", 1.2],
+                    ["(x^2/13.72) + 9.5", 5],
+                    ["(x^2/13.72) + 7", 8],
+                    ["(x^2/13.72) + 4.6", 8],
+                    ["(x^2/13.72) + 4.6", 9.5],
+                    ["(x^2/13.72) - 9.5", 9.5]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(x^2/13.72) - 6", 1.6],
+                  "radius": 1.6,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(x^2/13.72) - 6", 1.6],
+                  "radius": 1.6
+                },
+                {
+                  "center": ["(x^2/13.72) + 6", 1.6],
+                  "radius": 1.6,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(x^2/13.72) + 6", 1.6],
+                  "radius": 1.6
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -1.4],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [20, -1.4],
+                  "side": "below",
+                  "text": "20 m"
+                },
+                {
+                  "at": [40, -1.4],
+                  "side": "below",
+                  "text": "40 m"
+                },
+                {
+                  "at": [60, -1.4],
+                  "side": "below",
+                  "text": "60 m"
+                }
+              ]
+            },
+            "moves": "Speed",
+            "from": 5,
+            "to": 30,
+            "sizes": [
+              {
+                "name": "Speed",
+                "value": "x",
+                "unit": "m/s",
+                "decimals": 1
+              },
+              {
+                "name": "Energy",
+                "value": "6*x^2",
+                "unit": "kJ",
+                "decimals": 0
+              },
+              {
+                "name": "Way to stop",
+                "value": "x^2/13.72",
+                "unit": "m",
+                "decimals": 1
+              }
+            ],
+            "says": "Ten times the energy, but its tyres also hold ten times as hard. The way is the same."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stored-energy",
+      "title": "Stored energy",
+      "terms": [
+        "Potential energy",
+        "Gravitational potential energy",
+        "Conservative force",
+        "Path independence"
+      ],
+      "text": "Lift a box, and your work is stored. It comes back when the box falls. A ramp makes the push smaller, but the way longer. The work stays the same, since only the height counts.",
+      "facts": [
+        {
+          "math": "U = mgh",
+          "means": "stored by lifting. You choose where $h = 0$"
+        },
+        {
+          "math": "\\Delta U = -W_{\\text{weight}}",
+          "means": "what the weight takes on the way up, it gives back on the way down"
+        },
+        {
+          "name": "Conservative",
+          "means": "a force whose work depends only on the two ends, not on the way. Friction is not one"
+        }
+      ],
+      "try": "Make the ramp steeper",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Ramp",
+            "math": "W = mg\\sin\\theta \\cdot \\dfrac{h}{\\sin\\theta} = mgh",
+            "figure": {
+              "from": -12,
+              "to": 2,
+              "bottom": -1,
+              "top": 4.2,
+              "pieces": [
+                {
+                  "points": [
+                    ["0 - 3*cos((x*0.01745329))/sin((x*0.01745329))", 0],
+                    [0, 0],
+                    [0, 3]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["0 - 3*cos((x*0.01745329))/sin((x*0.01745329))", 0],
+                    [0, 0],
+                    [0, 3]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [-12, 0],
+                    [2, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [
+                      "(0 - 1.5*cos((x*0.01745329))/sin((x*0.01745329)) - 0.35*sin((x*0.01745329))) + -0.35*cos((x*0.01745329)) - -0.35*sin((x*0.01745329))",
+                      "(1.5 + 0.35*cos((x*0.01745329))) + -0.35*sin((x*0.01745329)) + -0.35*cos((x*0.01745329))"
+                    ],
+                    [
+                      "(0 - 1.5*cos((x*0.01745329))/sin((x*0.01745329)) - 0.35*sin((x*0.01745329))) + 0.35*cos((x*0.01745329)) - -0.35*sin((x*0.01745329))",
+                      "(1.5 + 0.35*cos((x*0.01745329))) + 0.35*sin((x*0.01745329)) + -0.35*cos((x*0.01745329))"
+                    ],
+                    [
+                      "(0 - 1.5*cos((x*0.01745329))/sin((x*0.01745329)) - 0.35*sin((x*0.01745329))) + 0.35*cos((x*0.01745329)) - 0.35*sin((x*0.01745329))",
+                      "(1.5 + 0.35*cos((x*0.01745329))) + 0.35*sin((x*0.01745329)) + 0.35*cos((x*0.01745329))"
+                    ],
+                    [
+                      "(0 - 1.5*cos((x*0.01745329))/sin((x*0.01745329)) - 0.35*sin((x*0.01745329))) + -0.35*cos((x*0.01745329)) - 0.35*sin((x*0.01745329))",
+                      "(1.5 + 0.35*cos((x*0.01745329))) + -0.35*sin((x*0.01745329)) + 0.35*cos((x*0.01745329))"
+                    ]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [
+                      "(0 - 1.5*cos((x*0.01745329))/sin((x*0.01745329)) - 0.35*sin((x*0.01745329)))",
+                      "(1.5 + 0.35*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(0 - 1.5*cos((x*0.01745329))/sin((x*0.01745329)) - 0.35*sin((x*0.01745329))) + 1.96*sin((x*0.01745329))*cos((x*0.01745329))",
+                      "(1.5 + 0.35*cos((x*0.01745329))) + 1.96*sin((x*0.01745329))*sin((x*0.01745329))"
+                    ]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(0 - 1.5*cos((x*0.01745329))/sin((x*0.01745329)) - 0.35*sin((x*0.01745329)))",
+                      "(1.5 + 0.35*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(0 - 1.5*cos((x*0.01745329))/sin((x*0.01745329)) - 0.35*sin((x*0.01745329)))",
+                      "(1.5 + 0.35*cos((x*0.01745329))) - 1.96"
+                    ]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0.05, 1.5],
+                  "side": "right",
+                  "text": "3 m"
+                }
+              ]
+            },
+            "moves": "Angle",
+            "from": 15,
+            "to": 90,
+            "sizes": [
+              {
+                "name": "Way",
+                "value": "3/sin((x*0.01745329))",
+                "unit": "m",
+                "decimals": 1
+              },
+              {
+                "name": "Push",
+                "value": "98*sin((x*0.01745329))",
+                "unit": "N",
+                "decimals": 0
+              },
+              {
+                "name": "Work",
+                "value": "294",
+                "unit": "J",
+                "decimals": 0
+              }
+            ],
+            "says": "The ramp is smooth and the box weighs 98 N. Half the push takes twice the way, and the work is always 294 J."
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-is-kept",
+      "title": "What is kept",
+      "terms": ["Conservation of energy", "Mechanical energy", "Conservation of mechanical energy"],
+      "text": "On a smooth track, energy only changes its form. Low down it is motion, high up it is stored. The sum stays the same at every moment, so you can compare two places without knowing what happens between them.",
+      "facts": [
+        {
+          "math": "K_1 + U_1 = K_2 + U_2",
+          "means": "as long as nothing but weight and springs does work"
+        },
+        {
+          "math": "v = \\sqrt{2gh}",
+          "means": "after a drop by $h$ from rest without friction, whatever the shape of the way"
+        },
+        {
+          "name": "The push of the track",
+          "means": "does no work. It always points across the way"
+        }
+      ],
+      "try": "Follow the two curves: one takes what the other gives",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "In a bowl",
+            "math": "50 \\cdot 9.8 \\cdot 1.62 = 794\\ \\text{J}",
+            "time": {
+              "to": 6,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -3.6,
+              "to": 3.6,
+              "bottom": -0.35,
+              "top": 2.5,
+              "pieces": [
+                {
+                  "points": [
+                    [-3.0985, 1.8011],
+                    [-3.0687, 1.7203],
+                    [-3.0281, 1.6282],
+                    [-2.9753, 1.5263],
+                    [-2.9093, 1.4161],
+                    [-2.8291, 1.2995],
+                    [-2.734, 1.1782],
+                    [-2.6235, 1.0542],
+                    [-2.4975, 0.9293],
+                    [-2.3559, 0.8055],
+                    [-2.199, 0.6847],
+                    [-2.0273, 0.5688],
+                    [-1.8415, 0.4597],
+                    [-1.6425, 0.359],
+                    [-1.4316, 0.2683],
+                    [-1.2101, 0.189],
+                    [-0.9794, 0.1224],
+                    [-0.7413, 0.0695],
+                    [-0.4974, 0.0311],
+                    [-0.2497, 0.0078],
+                    [0.0, 0.0],
+                    [0.2497, 0.0078],
+                    [0.4974, 0.0311],
+                    [0.7413, 0.0695],
+                    [0.9794, 0.1224],
+                    [1.2101, 0.189],
+                    [1.4316, 0.2683],
+                    [1.6425, 0.359],
+                    [1.8415, 0.4597],
+                    [2.0273, 0.5688],
+                    [2.199, 0.6847],
+                    [2.3559, 0.8055],
+                    [2.4975, 0.9293],
+                    [2.6235, 1.0542],
+                    [2.734, 1.1782],
+                    [2.8291, 1.2995],
+                    [2.9093, 1.4161],
+                    [2.9753, 1.5263],
+                    [3.0281, 1.6282],
+                    [3.0687, 1.7203],
+                    [3.0985, 1.8011]
+                  ]
+                },
+                {
+                  "center": [
+                    "((2*atan((0.9*cos(1.565248*x))/sqrt(1 - (0.9*cos(1.565248*x))^2)) + 2*(0.9*cos(1.565248*x))*sqrt(1 - (0.9*cos(1.565248*x))^2)) - 0.15*(0.9*cos(1.565248*x)))",
+                    "((2*(0.9*cos(1.565248*x))^2) + 0.15*sqrt(1 - (0.9*cos(1.565248*x))^2))"
+                  ],
+                  "radius": 0.15,
+                  "look": "filled"
+                },
+                {
+                  "center": [
+                    "((2*atan((0.9*cos(1.565248*x))/sqrt(1 - (0.9*cos(1.565248*x))^2)) + 2*(0.9*cos(1.565248*x))*sqrt(1 - (0.9*cos(1.565248*x))^2)) - 0.15*(0.9*cos(1.565248*x)))",
+                    "((2*(0.9*cos(1.565248*x))^2) + 0.15*sqrt(1 - (0.9*cos(1.565248*x))^2))"
+                  ],
+                  "radius": 0.15
+                },
+                {
+                  "arrow": [
+                    [
+                      "((2*atan((0.9*cos(1.565248*x))/sqrt(1 - (0.9*cos(1.565248*x))^2)) + 2*(0.9*cos(1.565248*x))*sqrt(1 - (0.9*cos(1.565248*x))^2)) - 0.15*(0.9*cos(1.565248*x)))",
+                      "((2*(0.9*cos(1.565248*x))^2) + 0.15*sqrt(1 - (0.9*cos(1.565248*x))^2))"
+                    ],
+                    [
+                      "((2*atan((0.9*cos(1.565248*x))/sqrt(1 - (0.9*cos(1.565248*x))^2)) + 2*(0.9*cos(1.565248*x))*sqrt(1 - (0.9*cos(1.565248*x))^2)) - 0.15*(0.9*cos(1.565248*x))) + 0.16*(0 - 5.634893*sin(1.565248*x))*sqrt(1 - (0.9*cos(1.565248*x))^2)",
+                      "((2*(0.9*cos(1.565248*x))^2) + 0.15*sqrt(1 - (0.9*cos(1.565248*x))^2)) + 0.16*(0 - 5.634893*sin(1.565248*x))*(0.9*cos(1.565248*x))"
+                    ]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Motion",
+                "unit": "J",
+                "formula": "25*(0 - 5.634893*sin(1.565248*x))^2",
+                "bottom": 0,
+                "top": 880,
+                "line": "first"
+              },
+              {
+                "name": "Stored",
+                "unit": "J",
+                "formula": "980*(0.9*cos(1.565248*x))^2",
+                "bottom": 0,
+                "top": 880
+              }
+            ],
+            "says": [
+              {
+                "text": "A skater of 50 kg, taken as one point on the track. Motion and stored energy always add up to 794 J."
+              }
+            ],
+            "moments": [
+              {
+                "at": 1.0036,
+                "says": "The lowest place: all of it is motion."
+              },
+              {
+                "at": 2.0071,
+                "says": "Just as high as at the start: all of it is stored."
+              }
+            ]
+          },
+          {
+            "name": "Thrown up",
+            "math": "\\tfrac12 \\cdot 1 \\cdot 14.7^2 = 108\\ \\text{J}",
+            "time": {
+              "to": 3,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -4.6,
+              "to": 4.6,
+              "bottom": -1,
+              "top": 13,
+              "pieces": [
+                {
+                  "points": [
+                    [-4.6, 0],
+                    [4.6, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": [0, "(14.7*x - 4.9*x^2)"],
+                  "since": 0,
+                  "every": 0.25
+                },
+                {
+                  "center": [0, "(14.7*x - 4.9*x^2)"],
+                  "radius": 0.45,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, "(14.7*x - 4.9*x^2)"],
+                  "radius": 0.45
+                },
+                {
+                  "arrow": [
+                    [1.2, "(14.7*x - 4.9*x^2)"],
+                    [1.2, "(14.7*x - 4.9*x^2) + 0.12*(14.7 - 9.8*x)"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Motion",
+                "unit": "J",
+                "formula": "0.5*(14.7 - 9.8*x)^2",
+                "bottom": 0,
+                "top": 120,
+                "line": "first"
+              },
+              {
+                "name": "Stored",
+                "unit": "J",
+                "formula": "9.8*(14.7*x - 4.9*x^2)",
+                "bottom": 0,
+                "top": 120
+              }
+            ],
+            "says": [
+              {
+                "text": "A ball of 1 kg. Motion and stored energy always add up to 108 J."
+              }
+            ],
+            "moments": [
+              {
+                "at": 1.5,
+                "says": "At the top all of it is stored. The height is 108 / 9.8 = 11 m."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "springs",
+      "title": "Springs",
+      "terms": ["Elastic potential energy", "Hooke's law", "Spring constant"],
+      "text": "A squeezed spring stores the work that squeezed it. The force grows evenly from zero, so the work is the area of a triangle. Let go, and the ball on top turns all of it into height.",
+      "facts": [
+        {
+          "math": "F = -kx",
+          "means": "a spring pushes back, the harder the further. $k$ tells how stiff it is"
+        },
+        {
+          "math": "U = \\tfrac12 kx^2",
+          "means": "the energy in it, whether squeezed or stretched"
+        },
+        {
+          "math": "\\tfrac12 kx^2 = mgh",
+          "means": "all of it becomes height, counted from where the ball starts"
+        }
+      ],
+      "try": "Squeeze the spring and see how high a ball of 4 kg will fly",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "400 N/m",
+            "math": "h = \\dfrac{\\tfrac12 \\cdot 400\\,x^2}{4 \\cdot 9.8}",
+            "figure": {
+              "from": -2.2,
+              "to": 2.2,
+              "bottom": -0.2,
+              "top": 5,
+              "pieces": [
+                {
+                  "points": [
+                    [-1, 0],
+                    [1, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [-0.2, "(1.2 - x)*0.05"],
+                    [0.2, "(1.2 - x)*0.15"],
+                    [-0.2, "(1.2 - x)*0.25"],
+                    [0.2, "(1.2 - x)*0.35"],
+                    [-0.2, "(1.2 - x)*0.45"],
+                    [0.2, "(1.2 - x)*0.55"],
+                    [-0.2, "(1.2 - x)*0.65"],
+                    [0.2, "(1.2 - x)*0.75"],
+                    [-0.2, "(1.2 - x)*0.85"],
+                    [0.2, "(1.2 - x)*0.95"],
+                    [0, "(1.2 - x)"]
+                  ]
+                },
+                {
+                  "points": [
+                    [-0.3, "(1.2 - x)"],
+                    [0.3, "(1.2 - x)"]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, "((1.2 - x) + 0.16)"],
+                    [0, "((1.2 - x) + 0.16) + 5.10204*x^2"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "center": [0, "((1.2 - x) + 0.16) + 5.10204*x^2"],
+                  "radius": 0.16,
+                  "look": "dashed"
+                },
+                {
+                  "center": [0, "((1.2 - x) + 0.16)"],
+                  "radius": 0.16,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, "((1.2 - x) + 0.16)"],
+                  "radius": 0.16
+                },
+                {
+                  "points": [
+                    [-0.75, 1.2],
+                    [-0.45, 1.2]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-0.6, 1.2],
+                    [-0.6, "(1.2 - x)"]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-0.65, "1.2 - x/2"],
+                  "side": "left",
+                  "text": "x"
+                },
+                {
+                  "at": [0.1, "((1.2 - x) + 0.16) + 2.55102*x^2"],
+                  "side": "right",
+                  "text": "h"
+                }
+              ]
+            },
+            "moves": "Squeezed by",
+            "from": 0.2,
+            "to": 0.8,
+            "sizes": [
+              {
+                "name": "Squeezed by",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Energy",
+                "value": "200*x^2",
+                "unit": "J",
+                "decimals": 0
+              },
+              {
+                "name": "Height",
+                "value": "5.10204*x^2",
+                "unit": "m",
+                "decimals": 2
+              }
+            ],
+            "says": "Squeeze it twice as far, and the ball flies four times as high."
+          },
+          {
+            "name": "800 N/m",
+            "math": "h = \\dfrac{\\tfrac12 \\cdot 800\\,x^2}{4 \\cdot 9.8}",
+            "figure": {
+              "from": -2.2,
+              "to": 2.2,
+              "bottom": -0.2,
+              "top": 5,
+              "pieces": [
+                {
+                  "points": [
+                    [-1, 0],
+                    [1, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [-0.2, "(1.2 - x)*0.05"],
+                    [0.2, "(1.2 - x)*0.15"],
+                    [-0.2, "(1.2 - x)*0.25"],
+                    [0.2, "(1.2 - x)*0.35"],
+                    [-0.2, "(1.2 - x)*0.45"],
+                    [0.2, "(1.2 - x)*0.55"],
+                    [-0.2, "(1.2 - x)*0.65"],
+                    [0.2, "(1.2 - x)*0.75"],
+                    [-0.2, "(1.2 - x)*0.85"],
+                    [0.2, "(1.2 - x)*0.95"],
+                    [0, "(1.2 - x)"]
+                  ]
+                },
+                {
+                  "points": [
+                    [-0.3, "(1.2 - x)"],
+                    [0.3, "(1.2 - x)"]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, "((1.2 - x) + 0.16)"],
+                    [0, "((1.2 - x) + 0.16) + 10.20408*x^2"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "center": [0, "((1.2 - x) + 0.16) + 10.20408*x^2"],
+                  "radius": 0.16,
+                  "look": "dashed"
+                },
+                {
+                  "center": [0, "((1.2 - x) + 0.16)"],
+                  "radius": 0.16,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, "((1.2 - x) + 0.16)"],
+                  "radius": 0.16
+                },
+                {
+                  "points": [
+                    [-0.75, 1.2],
+                    [-0.45, 1.2]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-0.6, 1.2],
+                    [-0.6, "(1.2 - x)"]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-0.65, "1.2 - x/2"],
+                  "side": "left",
+                  "text": "x"
+                },
+                {
+                  "at": [0.1, "((1.2 - x) + 0.16) + 5.10204*x^2"],
+                  "side": "right",
+                  "text": "h"
+                }
+              ]
+            },
+            "moves": "Squeezed by",
+            "from": 0.2,
+            "to": 0.55,
+            "sizes": [
+              {
+                "name": "Squeezed by",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Energy",
+                "value": "400*x^2",
+                "unit": "J",
+                "decimals": 0
+              },
+              {
+                "name": "Height",
+                "value": "10.20408*x^2",
+                "unit": "m",
+                "decimals": 2
+              }
+            ],
+            "says": "A spring that is twice as stiff stores twice as much, squeezed by the same bit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-friction-takes",
+      "title": "What friction takes",
+      "terms": ["Work done by friction", "Thermal energy", "Nonconservative force", "Energy loss"],
+      "text": "Friction always works against the motion, so it takes energy of motion away. The energy is not lost. It warms the box and the floor, but it does not come back by itself. Count the heat too, and the sum is right again.",
+      "facts": [
+        {
+          "math": "Q = f_k\\,d",
+          "means": "the heat that friction makes. $d$ is the whole way, not only the distance between the ends"
+        },
+        {
+          "math": "K_1 + U_1 = K_2 + U_2 + Q",
+          "means": "before and after, with the heat"
+        },
+        {
+          "name": "A longer way",
+          "means": "means more heat. For friction the way does matter"
+        }
+      ],
+      "try": "Follow the energy along the way",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Sliding to a stop",
+            "math": "64 = 0.4 \\cdot 2 \\cdot 9.8 \\cdot d \\;\\Rightarrow\\; d = 8.2",
+            "time": {
+              "name": "Place",
+              "to": 8.16,
+              "unit": "m"
+            },
+            "figure": {
+              "from": -1.2,
+              "to": 11,
+              "bottom": -0.85,
+              "top": 1.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-1.2, 0],
+                    [11, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [4, 0],
+                    [4, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [8, 0],
+                    [8, -0.14]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["x - 0.4", 0],
+                    ["x + 0.4", 0],
+                    ["x + 0.4", 0.8],
+                    ["x - 0.4", 0.8]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["x - 0.4", 0],
+                    ["x + 0.4", 0],
+                    ["x + 0.4", 0.8],
+                    ["x - 0.4", 0.8]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["x", 1.2],
+                    ["x + 0.2*sqrt(64 - 7.84*x)", 1.2]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["x - 0.4", 0.2],
+                    ["x - 1.1", 0.2]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.14],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [4, -0.14],
+                  "side": "below",
+                  "text": "4 m"
+                },
+                {
+                  "at": [8, -0.14],
+                  "side": "below",
+                  "text": "8 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Motion",
+                "unit": "J",
+                "formula": "64 - 7.84*x",
+                "bottom": 0,
+                "top": 70,
+                "line": "first"
+              },
+              {
+                "name": "Heat",
+                "unit": "J",
+                "formula": "7.84*x",
+                "bottom": 0,
+                "top": 70,
+                "line": "third"
+              }
+            ],
+            "says": [
+              {
+                "text": "A box of 2 kg starts with 8 m/s. Every metre turns 7.8 J into heat."
+              }
+            ],
+            "moments": [
+              {
+                "at": 8.16,
+                "says": "All 64 J are heat now, and the box stands still."
+              }
+            ]
+          },
+          {
+            "name": "Down a rough ramp",
+            "math": "58.8 = K + Q \\qquad f_k = 0.2N = 3.4",
+            "time": {
+              "name": "Place",
+              "to": 6,
+              "unit": "m"
+            },
+            "figure": {
+              "from": -1.2,
+              "to": 7.6,
+              "bottom": -1.3,
+              "top": 4.3,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 3],
+                    [0, 0],
+                    [5.1962, 0]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 3],
+                    [0, 0],
+                    [5.1962, 0]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["0.866025*x - 0.3031", "3 - 0.5*x + 0.175"],
+                    ["0.866025*x + 0.3031", "3 - 0.5*x - 0.175"],
+                    ["0.866025*x + 0.6531", "3 - 0.5*x + 0.4312"],
+                    ["0.866025*x + 0.0469", "3 - 0.5*x + 0.7812"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["0.866025*x + 0.175", "3 - 0.5*x + 0.3031"],
+                    [
+                      "0.866025*x + 0.175 + 0.866025*(0.25*sqrt(6.4052*x))",
+                      "3 - 0.5*x + 0.3031 - 0.5*(0.25*sqrt(6.4052*x))"
+                    ]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["0.866025*x - 0.2531", "3 - 0.5*x + 0.2616"],
+                    ["0.866025*x - 0.9892", "3 - 0.5*x + 0.6866"]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-0.05, 1.5],
+                  "side": "left",
+                  "text": "3 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Stored",
+                "unit": "J",
+                "formula": "58.8 - 9.8*x",
+                "bottom": 0,
+                "top": 64
+              },
+              {
+                "name": "Motion",
+                "unit": "J",
+                "formula": "6.4052*x",
+                "bottom": 0,
+                "top": 64,
+                "line": "first"
+              },
+              {
+                "name": "Heat",
+                "unit": "J",
+                "formula": "3.3948*x",
+                "bottom": 0,
+                "top": 64,
+                "line": "third"
+              }
+            ],
+            "says": [
+              {
+                "text": "A box of 2 kg. The stored energy splits into motion and heat."
+              }
+            ],
+            "moments": [
+              {
+                "at": 6,
+                "says": "At the foot 38 of the 59 J are motion. The other 20 J are heat."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "force-from-stored-energy",
+      "title": "Force from stored energy",
+      "terms": [
+        "F = -dU/dx",
+        "Potential energy diagram",
+        "Stable equilibrium",
+        "Unstable equilibrium",
+        "Turning point"
+      ],
+      "text": "Draw the stored energy over the place, and it reads like a landscape. The force pushes downhill, and the steeper the slope, the harder. Where the graph is level, there is no force.",
+      "facts": [
+        {
+          "math": "F = -\\dfrac{dU}{dx}",
+          "means": "the force is the slope with the other sign"
+        },
+        {
+          "name": "Stable",
+          "means": "the bottom of a valley. Moved a little, it is pushed back"
+        },
+        {
+          "name": "Unstable",
+          "means": "the top of a hill. Moved a little, it is pushed further away"
+        }
+      ],
+      "try": "Move the ball over the landscape and watch the force",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Spring",
+            "math": "U = 2x^2 \\qquad F = -4x",
+            "figure": {
+              "from": -3,
+              "to": 3,
+              "bottom": -0.5,
+              "top": 4.9,
+              "pieces": [
+                {
+                  "points": [
+                    [-3, 0],
+                    [3, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.1, 3.528],
+                    [-1.995, 3.184],
+                    [-1.89, 2.8577],
+                    [-1.785, 2.549],
+                    [-1.68, 2.2579],
+                    [-1.575, 1.9845],
+                    [-1.47, 1.7287],
+                    [-1.365, 1.4906],
+                    [-1.26, 1.2701],
+                    [-1.155, 1.0672],
+                    [-1.05, 0.882],
+                    [-0.945, 0.7144],
+                    [-0.84, 0.5645],
+                    [-0.735, 0.4322],
+                    [-0.63, 0.3175],
+                    [-0.525, 0.2205],
+                    [-0.42, 0.1411],
+                    [-0.315, 0.0794],
+                    [-0.21, 0.0353],
+                    [-0.105, 0.0088],
+                    [0.0, 0.0],
+                    [0.105, 0.0088],
+                    [0.21, 0.0353],
+                    [0.315, 0.0794],
+                    [0.42, 0.1411],
+                    [0.525, 0.2205],
+                    [0.63, 0.3175],
+                    [0.735, 0.4322],
+                    [0.84, 0.5645],
+                    [0.945, 0.7144],
+                    [1.05, 0.882],
+                    [1.155, 1.0672],
+                    [1.26, 1.2701],
+                    [1.365, 1.4906],
+                    [1.47, 1.7287],
+                    [1.575, 1.9845],
+                    [1.68, 2.2579],
+                    [1.785, 2.549],
+                    [1.89, 2.8577],
+                    [1.995, 3.184],
+                    [2.1, 3.528]
+                  ]
+                },
+                {
+                  "center": ["x", "(0.4*(2*x^2)) + 0.17"],
+                  "radius": 0.17,
+                  "look": "filled"
+                },
+                {
+                  "center": ["x", "(0.4*(2*x^2)) + 0.17"],
+                  "radius": 0.17
+                },
+                {
+                  "arrow": [
+                    ["x", "(0.4*(2*x^2)) + 0.75"],
+                    ["x - 0.25*(4*x)", "(0.4*(2*x^2)) + 0.75"]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Place",
+            "from": -2,
+            "to": 2,
+            "sizes": [
+              {
+                "name": "Place",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Stored",
+                "value": "2*x^2",
+                "unit": "J",
+                "decimals": 1
+              },
+              {
+                "name": "Force",
+                "value": "0 - 4*x",
+                "unit": "N",
+                "decimals": 1
+              }
+            ],
+            "says": "The force always points to the middle, where the spring is relaxed."
+          },
+          {
+            "name": "Hill and valley",
+            "math": "U = x^3 - 3x + 3 \\qquad F = 3 - 3x^2",
+            "figure": {
+              "from": -3.2,
+              "to": 3.2,
+              "bottom": -0.9,
+              "top": 5.2,
+              "pieces": [
+                {
+                  "points": [
+                    [-3.2, 0],
+                    [3.2, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.05, 0.3209],
+                    [-1.9462, 0.8799],
+                    [-1.8425, 1.3635],
+                    [-1.7387, 1.7757],
+                    [-1.635, 2.1206],
+                    [-1.5312, 2.402],
+                    [-1.4275, 2.6242],
+                    [-1.3237, 2.791],
+                    [-1.22, 2.9065],
+                    [-1.1162, 2.9747],
+                    [-1.0125, 2.9997],
+                    [-0.9087, 2.9855],
+                    [-0.805, 2.936],
+                    [-0.7012, 2.8553],
+                    [-0.5975, 2.7475],
+                    [-0.4937, 2.6165],
+                    [-0.39, 2.4664],
+                    [-0.2862, 2.3012],
+                    [-0.1825, 2.1249],
+                    [-0.0787, 1.9415],
+                    [0.025, 1.755],
+                    [0.1288, 1.5695],
+                    [0.2325, 1.389],
+                    [0.3363, 1.2176],
+                    [0.44, 1.0591],
+                    [0.5438, 0.9177],
+                    [0.6475, 0.7974],
+                    [0.7513, 0.7021],
+                    [0.855, 0.636],
+                    [0.9588, 0.603],
+                    [1.0625, 0.6072],
+                    [1.1663, 0.6525],
+                    [1.27, 0.743],
+                    [1.3738, 0.8828],
+                    [1.4775, 1.0757],
+                    [1.5813, 1.326],
+                    [1.685, 1.6375],
+                    [1.7888, 2.0142],
+                    [1.8925, 2.4604],
+                    [1.9963, 2.9798],
+                    [2.1, 3.5766]
+                  ]
+                },
+                {
+                  "center": ["x", "(0.6*(x^3 - 3*x + 3)) + 0.17"],
+                  "radius": 0.17,
+                  "look": "filled"
+                },
+                {
+                  "center": ["x", "(0.6*(x^3 - 3*x + 3)) + 0.17"],
+                  "radius": 0.17
+                },
+                {
+                  "arrow": [
+                    ["x", "(0.6*(x^3 - 3*x + 3)) + 0.75"],
+                    ["x - 0.13*(3*x^2 - 3)", "(0.6*(x^3 - 3*x + 3)) + 0.75"]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-1, 4],
+                  "side": "above",
+                  "text": "Unstable"
+                },
+                {
+                  "at": [1, 0.55],
+                  "side": "below",
+                  "text": "Stable"
+                }
+              ]
+            },
+            "moves": "Place",
+            "from": -2,
+            "to": 2,
+            "sizes": [
+              {
+                "name": "Place",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Stored",
+                "value": "x^3 - 3*x + 3",
+                "unit": "J",
+                "decimals": 1
+              },
+              {
+                "name": "Force",
+                "value": "3 - 3*x^2",
+                "unit": "N",
+                "decimals": 1
+              }
+            ],
+            "says": "At −1 m and at 1 m the force is zero. Only in the valley is the ball pushed back when it moves away."
+          }
+        ]
+      }
+    },
+    {
+      "id": "power",
+      "title": "Power",
+      "terms": ["Watt", "Rate of doing work", "P = Fv", "Horsepower"],
+      "text": "Two cranes lift the same load to the same height, so they do the same work. The one that takes half the time needs twice the power. Power is how fast energy moves: the slope of the work over time.",
+      "facts": [
+        {
+          "math": "P = \\dfrac{dW}{dt}",
+          "means": "the work in each second. 1 W is 1 J in a second"
+        },
+        {
+          "math": "P = Fv",
+          "means": "for a force along the motion"
+        },
+        {
+          "name": "Kilowatt-hour",
+          "means": "1 kW for an hour, 3.6 million J. It is an energy, not a power"
+        }
+      ],
+      "try": "Compare the slope of the work",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "0.5 m/s",
+            "math": "P = Fv = 980 \\cdot 0.5 = 490",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -3.4,
+              "to": 3.4,
+              "bottom": -1.1,
+              "top": 8.4,
+              "pieces": [
+                {
+                  "points": [
+                    [-3.4, 0],
+                    [3.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-1.4, 8],
+                    [1.4, 8]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 8],
+                    [0, "(0.5*x + 0.5) + 0.5"]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-0.6, "(0.5*x + 0.5) - 0.5"],
+                    [0.6, "(0.5*x + 0.5) - 0.5"],
+                    [0.6, "(0.5*x + 0.5) + 0.5"],
+                    [-0.6, "(0.5*x + 0.5) + 0.5"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-0.6, "(0.5*x + 0.5) - 0.5"],
+                    [0.6, "(0.5*x + 0.5) - 0.5"],
+                    [0.6, "(0.5*x + 0.5) + 0.5"],
+                    [-0.6, "(0.5*x + 0.5) + 0.5"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [0, "(0.5*x + 0.5) + 0.5"],
+                    [0, "(0.5*x + 0.5) + 1.7"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [1.3, "(0.5*x + 0.5)"],
+                    [1.3, "(0.5*x + 0.5) + 1.2*0.5"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-0.7, "(0.5*x + 0.5)"],
+                  "side": "left",
+                  "text": "100 kg"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Work",
+                "unit": "J",
+                "formula": "490*x",
+                "bottom": 0,
+                "top": 5400
+              },
+              {
+                "name": "Power",
+                "unit": "W",
+                "formula": "490",
+                "bottom": 0,
+                "top": 1150,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "Each second adds 490 J. After 5 s the load is 2.5 m higher."
+              }
+            ]
+          },
+          {
+            "name": "1 m/s",
+            "math": "P = Fv = 980 \\cdot 1 = 980",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -3.4,
+              "to": 3.4,
+              "bottom": -1.1,
+              "top": 8.4,
+              "pieces": [
+                {
+                  "points": [
+                    [-3.4, 0],
+                    [3.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-1.4, 8],
+                    [1.4, 8]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 8],
+                    [0, "(1*x + 0.5) + 0.5"]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-0.6, "(1*x + 0.5) - 0.5"],
+                    [0.6, "(1*x + 0.5) - 0.5"],
+                    [0.6, "(1*x + 0.5) + 0.5"],
+                    [-0.6, "(1*x + 0.5) + 0.5"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-0.6, "(1*x + 0.5) - 0.5"],
+                    [0.6, "(1*x + 0.5) - 0.5"],
+                    [0.6, "(1*x + 0.5) + 0.5"],
+                    [-0.6, "(1*x + 0.5) + 0.5"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [0, "(1*x + 0.5) + 0.5"],
+                    [0, "(1*x + 0.5) + 1.7"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [1.3, "(1*x + 0.5)"],
+                    [1.3, "(1*x + 0.5) + 1.2*1"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-0.7, "(1*x + 0.5)"],
+                  "side": "left",
+                  "text": "100 kg"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Work",
+                "unit": "J",
+                "formula": "980*x",
+                "bottom": 0,
+                "top": 5400
+              },
+              {
+                "name": "Power",
+                "unit": "W",
+                "formula": "980",
+                "bottom": 0,
+                "top": 1150,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "Twice as fast: each second adds 980 J."
+              }
+            ]
+          },
+          {
+            "name": "A car",
+            "math": "40\\,000\\,t = \\tfrac12 \\cdot 1000 \\cdot v^2",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -9,
+              "to": 92,
+              "bottom": -7,
+              "top": 14,
+              "pieces": [
+                {
+                  "points": [
+                    [-9, 0],
+                    [92, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -1.2]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -1.2]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [40, 0],
+                    [40, -1.2]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [60, 0],
+                    [60, -1.2]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(5.962848*x^1.5)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(5.962848*x^1.5) - 5", 1],
+                    ["(5.962848*x^1.5) + 5", 1],
+                    ["(5.962848*x^1.5) + 5", 3.4],
+                    ["(5.962848*x^1.5) + 3", 4],
+                    ["(5.962848*x^1.5) + 1.5", 6.2],
+                    ["(5.962848*x^1.5) - 2.5", 6.2],
+                    ["(5.962848*x^1.5) - 4", 4],
+                    ["(5.962848*x^1.5) - 5", 3.4]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(5.962848*x^1.5) - 5", 1],
+                    ["(5.962848*x^1.5) + 5", 1],
+                    ["(5.962848*x^1.5) + 5", 3.4],
+                    ["(5.962848*x^1.5) + 3", 4],
+                    ["(5.962848*x^1.5) + 1.5", 6.2],
+                    ["(5.962848*x^1.5) - 2.5", 6.2],
+                    ["(5.962848*x^1.5) - 4", 4],
+                    ["(5.962848*x^1.5) - 5", 3.4]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(5.962848*x^1.5) - 2.8", 1.4],
+                  "radius": 1.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(5.962848*x^1.5) - 2.8", 1.4],
+                  "radius": 1.4
+                },
+                {
+                  "center": ["(5.962848*x^1.5) + 2.8", 1.4],
+                  "radius": 1.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(5.962848*x^1.5) + 2.8", 1.4],
+                  "radius": 1.4
+                },
+                {
+                  "arrow": [
+                    ["(5.962848*x^1.5)", 9.5],
+                    ["(5.962848*x^1.5) + 0.9*sqrt(80*x)", 9.5]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -1.2],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [20, -1.2],
+                  "side": "below",
+                  "text": "20 m"
+                },
+                {
+                  "at": [40, -1.2],
+                  "side": "below",
+                  "text": "40 m"
+                },
+                {
+                  "at": [60, -1.2],
+                  "side": "below",
+                  "text": "60 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "sqrt(80*x)",
+                "bottom": 0,
+                "top": 22,
+                "line": "first"
+              },
+              {
+                "name": "Work",
+                "unit": "kJ",
+                "formula": "40*x",
+                "bottom": 0,
+                "top": 220
+              },
+              {
+                "name": "Power",
+                "unit": "kW",
+                "formula": "40",
+                "bottom": 0,
+                "top": 55,
+                "line": "third"
+              }
+            ],
+            "says": [
+              {
+                "text": "The engine gives the same 40 kJ in every second, but the speed grows less and less."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Choose two moments, write down all energy at each, and count the heat between them. Open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "You carry a bag of $10$ kg over $20$ m of level floor at a steady speed. How much work does the force do that holds the bag up?",
+        "options": [
+          {
+            "text": "$1960$ J",
+            "says": "That is 98 N times 20 m. But the force points up and the way goes across."
+          },
+          {
+            "text": "$0$ J",
+            "isRight": true,
+            "says": "Right. The force stands straight across the way."
+          },
+          {
+            "text": "$98$ J",
+            "says": "That is the size of the force in newtons, or the work to lift the bag by one metre."
+          }
+        ],
+        "steps": [
+          "The force on the bag points up, the way goes across.",
+          "$\\theta = 90°$ and $\\cos 90° = 0$.",
+          "$W = 98 \\cdot 20 \\cdot 0 = 0$ J."
+        ]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "A force grows as $F = 3x^2$, in newtons, with $x$ in metres. How much work does it do from $x = 0$ to $x = 2$ m?",
+        "options": [
+          {
+            "text": "$24$ J",
+            "says": "That is the last force, 12 N, times the whole way. The force was smaller before."
+          },
+          {
+            "text": "$12$ J",
+            "says": "That is half of 12 N times 2 m. It fits a force that grows on a straight line."
+          },
+          {
+            "text": "$8$ J",
+            "isRight": true,
+            "says": "Right. It is the area under the curve."
+          }
+        ],
+        "steps": [
+          "The force changes, so the work is an area.",
+          "$W = \\int_0^2 3x^2\\,dx = \\big[x^3\\big]_0^2$.",
+          "$W = 8$ J."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "3*x^2",
+            "math": "F = 3x^2",
+            "from": 0,
+            "to": 2.2,
+            "bottom": 0,
+            "top": 15
+          },
+          "marks": [2],
+          "area": [0, 2]
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "A car speeds up from rest to $10$ m/s, and then from $10$ to $20$ m/s. How much more energy does the second part take than the first?",
+        "options": [
+          {
+            "text": "As much",
+            "says": "The change of the speed is as large, but the energy goes with its square."
+          },
+          {
+            "text": "Twice as much",
+            "says": "Twice the speed gives four times the energy. One share is there already, so three are added."
+          },
+          {
+            "text": "Three times as much",
+            "isRight": true,
+            "says": "Right. It has to go from one share to four."
+          }
+        ],
+        "steps": [
+          "At $10$ m/s: $K = \\tfrac12 m \\cdot 100 = 50m$.",
+          "At $20$ m/s: $K = \\tfrac12 m \\cdot 400 = 200m$.",
+          "The second part takes $200m - 50m = 150m$, three times $50m$."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A small block starts from rest on a smooth track that leads into a loop with a radius of $2$ m. How high above the bottom must it start at least, to stay on the track at the top?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -9.5,
+            "to": 4,
+            "bottom": -1,
+            "top": 6.4,
+            "pieces": [
+              {
+                "points": [
+                  [-8.6, 5.0],
+                  [-8.17, 4.5125],
+                  [-7.74, 4.05],
+                  [-7.31, 3.6125],
+                  [-6.88, 3.2],
+                  [-6.45, 2.8125],
+                  [-6.02, 2.45],
+                  [-5.59, 2.1125],
+                  [-5.16, 1.8],
+                  [-4.73, 1.5125],
+                  [-4.3, 1.25],
+                  [-3.87, 1.0125],
+                  [-3.44, 0.8],
+                  [-3.01, 0.6125],
+                  [-2.58, 0.45],
+                  [-2.15, 0.3125],
+                  [-1.72, 0.2],
+                  [-1.29, 0.1125],
+                  [-0.86, 0.05],
+                  [-0.43, 0.0125],
+                  [0.0, 0.0],
+                  [0.0, 0.0],
+                  [0.3902, 0.0384],
+                  [0.7654, 0.1522],
+                  [1.1111, 0.3371],
+                  [1.4142, 0.5858],
+                  [1.6629, 0.8889],
+                  [1.8478, 1.2346],
+                  [1.9616, 1.6098],
+                  [2.0, 2.0],
+                  [1.9616, 2.3902],
+                  [1.8478, 2.7654],
+                  [1.6629, 3.1111],
+                  [1.4142, 3.4142],
+                  [1.1111, 3.6629],
+                  [0.7654, 3.8478],
+                  [0.3902, 3.9616],
+                  [0.0, 4.0],
+                  [-0.3902, 3.9616],
+                  [-0.7654, 3.8478],
+                  [-1.1111, 3.6629],
+                  [-1.4142, 3.4142],
+                  [-1.6629, 3.1111],
+                  [-1.8478, 2.7654],
+                  [-1.9616, 2.3902],
+                  [-2.0, 2.0],
+                  [-1.9616, 1.6098],
+                  [-1.8478, 1.2346],
+                  [-1.6629, 0.8889],
+                  [-1.4142, 0.5858],
+                  [-1.1111, 0.3371],
+                  [-0.7654, 0.1522],
+                  [-0.3902, 0.0384],
+                  [-0.0, 0.0],
+                  [4, 0]
+                ]
+              },
+              {
+                "center": [-8.4, 5.15],
+                "radius": 0.25,
+                "look": "filled"
+              },
+              {
+                "center": [-8.4, 5.15],
+                "radius": 0.25
+              },
+              {
+                "points": [
+                  [-8.6, 0],
+                  [-8.6, 4.6]
+                ],
+                "look": "dashed"
+              }
+            ],
+            "labels": [
+              {
+                "at": [-8.5, 2],
+                "side": "right",
+                "text": "h = ?"
+              },
+              {
+                "at": [0, 2],
+                "side": "middle",
+                "text": "r = 2 m"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$4$ m",
+            "says": "That is as high as the top of the loop. The block would have no speed left there."
+          },
+          {
+            "text": "$5$ m",
+            "isRight": true,
+            "says": "Right. It needs one metre more than the top, for its speed."
+          },
+          {
+            "text": "$1$ m",
+            "says": "That is only the part for the speed. It also has to get up to the top."
+          }
+        ],
+        "steps": [
+          "At the top the weight alone just makes the bend: $mg = \\dfrac{mv^2}{r}$, so $v^2 = gr$.",
+          "Energy: $mgh = mg \\cdot 2r + \\tfrac12 mv^2$.",
+          "$h = 2r + \\tfrac12 r = 2.5r$.",
+          "$h = 2.5 \\cdot 2 = 5$ m."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A spring with $k = 800$ N/m is squeezed by $0.1$ m and shoots a block of $0.5$ kg over a smooth floor. How fast does the block leave?",
+        "options": [
+          {
+            "text": "$4$ m/s",
+            "isRight": true,
+            "says": "Right. All 4 J of the spring become motion."
+          },
+          {
+            "text": "$16$ m/s",
+            "says": "That is $v^2$. A root is missing."
+          },
+          {
+            "text": "$12.6$ m/s",
+            "says": "The 0.1 was not squared, so the energy came out as 40 J."
+          }
+        ],
+        "steps": [
+          "In the spring: $\\tfrac12 \\cdot 800 \\cdot 0.1^2 = 4$ J.",
+          "In the block: $\\tfrac12 \\cdot 0.5 \\cdot v^2 = 4$.",
+          "$v^2 = 16$, so $v = 4$ m/s."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A box of $2$ kg slides from rest down a ramp that is $3$ m high and $6$ m long. At the foot it has $6$ m/s. How large was the friction? Take $g = 10$ m/s².",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -1.6,
+            "to": 7.6,
+            "bottom": -1,
+            "top": 4.2,
+            "pieces": [
+              {
+                "points": [
+                  [0, 3],
+                  [0, 0],
+                  [5.1962, 0]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [0, 3],
+                  [0, 0],
+                  [5.1962, 0]
+                ],
+                "isClosed": true
+              },
+              {
+                "points": [
+                  [0, 3],
+                  [0.6062, 2.65],
+                  [0.9562, 3.2562],
+                  [0.35, 3.6062]
+                ],
+                "isClosed": true
+              }
+            ],
+            "labels": [
+              {
+                "at": [0, 1.5],
+                "side": "left",
+                "text": "3 m"
+              },
+              {
+                "at": [2.75, 1.6],
+                "side": "right",
+                "text": "6 m"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$4$ N",
+            "isRight": true,
+            "says": "Right. The missing 24 J are spread over 6 m."
+          },
+          {
+            "text": "$8$ N",
+            "says": "The heat was divided by the height. Friction works along the whole way."
+          },
+          {
+            "text": "$6$ N",
+            "says": "That spreads the energy of motion over the way, not the energy that is missing."
+          }
+        ],
+        "steps": [
+          "Stored at the top: $2 \\cdot 10 \\cdot 3 = 60$ J.",
+          "Motion at the foot: $\\tfrac12 \\cdot 2 \\cdot 6^2 = 36$ J.",
+          "Heat: $60 - 36 = 24$ J.",
+          "$f \\cdot 6 = 24$, so $f = 4$ N."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A body of $2$ kg falls from rest onto an upright spring with $k = 400$ N/m and squeezes it by $0.3$ m at most. How high above the spring did it start? Take $g = 10$ m/s².",
+        "options": [
+          {
+            "text": "$0.9$ m",
+            "says": "That is the whole drop. The last 0.3 m of it are the squeeze."
+          },
+          {
+            "text": "$0.6$ m",
+            "isRight": true,
+            "says": "Right. It drops 0.9 m in all, and 0.3 m of that squeeze the spring."
+          },
+          {
+            "text": "$1.2$ m",
+            "says": "The 0.3 m were added. They belong to the drop, so take them off."
+          }
+        ],
+        "steps": [
+          "At the lowest place the body stands still, so all energy is in the spring.",
+          "In the spring: $\\tfrac12 \\cdot 400 \\cdot 0.3^2 = 18$ J.",
+          "From the drop: $20\\,(h + 0.3) = 18$.",
+          "$h + 0.3 = 0.9$, so $h = 0.6$ m."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "The graph shows a stored energy $U$ in joules over $x$ in metres. Where can a body rest so that it comes back when it is moved a little?",
+        "options": [
+          {
+            "text": "$x = 2$ m",
+            "isRight": true,
+            "says": "Right. It is the bottom of a valley."
+          },
+          {
+            "text": "$x = -2$ m",
+            "says": "The force is zero there too, but it is the top of a hill."
+          },
+          {
+            "text": "$x = 0$",
+            "says": "$U$ is zero there, but its slope is not, so there is a force."
+          }
+        ],
+        "steps": [
+          "No force where the slope is zero: $U' = 3x^2 - 12 = 0$, so $x = \\pm 2$.",
+          "$U'' = 6x$ is above zero at $x = 2$: a valley.",
+          "At $x = -2$ it is below zero: a hill."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x^3 - 12*x",
+            "math": "U = x^3 - 12x",
+            "from": -4,
+            "to": 4,
+            "bottom": -22,
+            "top": 22
+          },
+          "marks": [-2, 0, 2],
+          "isGiven": true
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "A car of $1000$ kg drives at a steady $20$ m/s up a road that rises $1$ m on every $10$ m of road. The air holds it back with $500$ N. What power does it need? Take $g = 10$ m/s².",
+        "options": [
+          {
+            "text": "$20$ kW",
+            "says": "That is only for the climb. The air is missing."
+          },
+          {
+            "text": "$10$ kW",
+            "says": "That is only for the air. The climb is missing."
+          },
+          {
+            "text": "$30$ kW",
+            "isRight": true,
+            "says": "Right. It pushes with 1500 N, at 20 m in each second."
+          }
+        ],
+        "steps": [
+          "Along the road the weight pulls back with $10\\,000 \\cdot \\tfrac{1}{10} = 1000$ N.",
+          "The speed is steady, so the push is $1000 + 500 = 1500$ N.",
+          "$P = Fv = 1500 \\cdot 20 = 30\\,000$ W."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A force has the parts $F_x = 2y$ and $F_y = x$, in newtons. It moves a body from $(0, 0)$ along the x-axis to $(2, 0)$, and then straight up to $(2, 1)$. How much work does it do?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -0.7,
+            "to": 3,
+            "bottom": -0.55,
+            "top": 1.6,
+            "pieces": [
+              {
+                "points": [
+                  [-0.4, 0],
+                  [2.8, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [0, -0.3],
+                  [0, 1.5]
+                ],
+                "look": "faint"
+              },
+              {
+                "arrow": [
+                  [0, 0],
+                  [2, 0]
+                ],
+                "line": "second"
+              },
+              {
+                "arrow": [
+                  [2, 0],
+                  [2, 1]
+                ],
+                "line": "second"
+              }
+            ],
+            "labels": [
+              {
+                "at": [2.05, 0],
+                "side": "below",
+                "text": "(2, 0)"
+              },
+              {
+                "at": [2.05, 1],
+                "side": "right",
+                "text": "(2, 1)"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$4$ J",
+            "says": "That is for the other way round: first up, then across. So this force is not a conservative one."
+          },
+          {
+            "text": "$0$ J",
+            "says": "That leaves out the way up. There $F_y = x = 2$, so the force does work."
+          },
+          {
+            "text": "$2$ J",
+            "isRight": true,
+            "says": "Right. Only the second piece adds something."
+          }
+        ],
+        "steps": [
+          "Along the x-axis only $F_x$ counts, and there $y = 0$. So $W_1 = 0$.",
+          "Going up only $F_y$ counts, and there $x = 2$.",
+          "$W_2 = \\int_0^1 2\\,dy = 2$ J.",
+          "Together: $2$ J."
+        ]
+      }
+    ]
+  }
+}

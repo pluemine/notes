@@ -79,6 +79,10 @@
   background: var(--color-blue);
 }
 
+.figures dt[data-line='third']::before {
+  background: var(--color-red);
+}
+
 .figures dt[data-line='rest']::before {
   background: var(--color-line-strong);
 }

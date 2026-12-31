@@ -48,7 +48,7 @@
   stroke-width: 2.5;
 }
 
-/* Two curves in one plot: the first is in colour and the second is plain. */
+/* More than one curve: the first is in colour, the second is plain and the third is red. */
 .first {
   stroke: var(--color-blue);
   stroke-linecap: round;
@@ -58,6 +58,13 @@
 
 .second {
   stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.third {
+  stroke: var(--color-red);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2.5;

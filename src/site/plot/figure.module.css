@@ -25,6 +25,40 @@
   stroke-width: 1.5;
 }
 
+.figure path[data-look='dot'] {
+  stroke: var(--color-ink-muted);
+  stroke-width: 5;
+}
+
+.figure :is(path, i)[data-look='first'] {
+  stroke: var(--color-blue);
+  border-color: var(--color-blue);
+  stroke-width: 2.5;
+}
+
+.figure :is(path, i)[data-look='second'] {
+  border-color: var(--color-ink);
+  stroke-width: 2.5;
+}
+
+.figure :is(path, i)[data-look='third'] {
+  stroke: var(--color-red);
+  border-color: var(--color-red);
+  stroke-width: 2.5;
+}
+
+/* It turns about its corner, which is where the arrow ends. */
+.figure i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin-left: -9px;
+  border: solid;
+  border-width: 2.5px 2.5px 0 0;
+  border-radius: 1px;
+  transform-origin: 100% 0;
+}
+
 .figure path[data-look='dashed'] {
   stroke: var(--color-ink-muted);
   stroke-dasharray: 3 5;

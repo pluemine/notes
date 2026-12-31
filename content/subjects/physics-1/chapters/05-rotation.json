@@ -1,0 +1,2516 @@
+{
+  "name": "Rotation",
+  "question": "What makes a body turn, and what keeps it turning?",
+  "parts": [
+    {
+      "id": "turning-speed",
+      "title": "How fast it turns",
+      "terms": [
+        "Angular position",
+        "Angular velocity",
+        "Angular acceleration",
+        "Radian",
+        "Tangential speed"
+      ],
+      "text": "On a turning wheel, every point goes through the same angle in the same time. So one turning speed is enough for the whole wheel. But a point further out has a longer way to go, so it moves faster.",
+      "facts": [
+        {
+          "math": "\\omega = \\dfrac{d\\theta}{dt} \\quad \\alpha = \\dfrac{d\\omega}{dt}",
+          "means": "angle, turning speed and its change follow the same rules as place, velocity and acceleration"
+        },
+        {
+          "math": "v = \\omega r",
+          "means": "the speed of a point at the distance $r$ from the axis"
+        },
+        {
+          "math": "1\\ \\text{turn} = 2\\pi\\ \\text{rad}",
+          "means": "an angle in radians is the arc divided by the radius"
+        }
+      ],
+      "try": "Compare the inner and the outer point",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Steady",
+            "math": "\\theta = 1.5t \\qquad \\omega = 1.5",
+            "time": {
+              "to": 4,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -3.4,
+              "to": 3.4,
+              "bottom": -3.4,
+              "top": 3.4,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 2,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 2
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["2*cos((1.5*x))", "2*sin((1.5*x))"]
+                  ]
+                },
+                {
+                  "arrow": [
+                    ["1*cos((1.5*x))", "1*sin((1.5*x))"],
+                    [
+                      "1*cos((1.5*x)) - 0.4*1.5*sin((1.5*x))",
+                      "1*sin((1.5*x)) + 0.4*1.5*cos((1.5*x))"
+                    ]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["2*cos((1.5*x))", "2*sin((1.5*x))"],
+                    [
+                      "2*cos((1.5*x)) - 0.8*1.5*sin((1.5*x))",
+                      "2*sin((1.5*x)) + 0.8*1.5*cos((1.5*x))"
+                    ]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.07,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.07
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Angle",
+                "unit": "rad",
+                "formula": "1.5*x",
+                "bottom": 0,
+                "top": 6.8
+              },
+              {
+                "name": "Turning speed",
+                "unit": "rad/s",
+                "formula": "1.5",
+                "bottom": 0,
+                "top": 3.5,
+                "line": "first"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "The outer point is twice as far from the axis, so it is twice as fast."
+              }
+            ]
+          },
+          {
+            "name": "Speeding up",
+            "math": "\\theta = 0.4t^2 \\qquad \\omega = 0.8t",
+            "time": {
+              "to": 4,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -3.4,
+              "to": 3.4,
+              "bottom": -3.4,
+              "top": 3.4,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 2,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 2
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["2*cos((0.4*x^2))", "2*sin((0.4*x^2))"]
+                  ]
+                },
+                {
+                  "arrow": [
+                    ["1*cos((0.4*x^2))", "1*sin((0.4*x^2))"],
+                    [
+                      "1*cos((0.4*x^2)) - 0.4*(0.8*x)*sin((0.4*x^2))",
+                      "1*sin((0.4*x^2)) + 0.4*(0.8*x)*cos((0.4*x^2))"
+                    ]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["2*cos((0.4*x^2))", "2*sin((0.4*x^2))"],
+                    [
+                      "2*cos((0.4*x^2)) - 0.8*(0.8*x)*sin((0.4*x^2))",
+                      "2*sin((0.4*x^2)) + 0.8*(0.8*x)*cos((0.4*x^2))"
+                    ]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.07,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.07
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Angle",
+                "unit": "rad",
+                "formula": "0.4*x^2",
+                "bottom": 0,
+                "top": 6.8
+              },
+              {
+                "name": "Turning speed",
+                "unit": "rad/s",
+                "formula": "0.8*x",
+                "bottom": 0,
+                "top": 3.5,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "rad/s²",
+                "formula": "0.8",
+                "bottom": 0,
+                "top": 1.2,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "The turning speed grows by 0.8 rad/s in every second, for all points alike."
+              }
+            ],
+            "moments": [
+              {
+                "at": 4,
+                "says": "6.4 rad: a little more than one turn, which is 2π = 6.28 rad."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "torque",
+      "title": "The push that turns",
+      "terms": ["Torque", "Moment of a force", "Lever arm", "Right-hand rule"],
+      "text": "To turn a nut, it matters how hard you push, how far from the axis, and in which direction. Together they make the torque. Only the distance from the axis to the line of the force counts. A push straight at the axis turns nothing.",
+      "facts": [
+        {
+          "math": "\\tau = rF\\sin\\theta",
+          "means": "$\\theta$ is the angle between the arm and the force. The unit is N·m"
+        },
+        {
+          "name": "Lever arm",
+          "means": "$r\\sin\\theta$, the shortest distance from the axis to the line of the force"
+        },
+        {
+          "name": "Sign",
+          "means": "turning to the left counts as positive, turning to the right as negative"
+        }
+      ],
+      "try": "Turn the force, or move the hand",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Direction",
+            "math": "\\tau = 0.3 \\cdot 20 \\cdot \\sin\\theta",
+            "figure": {
+              "from": -2.6,
+              "to": 5.6,
+              "bottom": -2,
+              "top": 3,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0.22],
+                    [3.1, 0.22],
+                    [3.1, -0.22],
+                    [0, -0.22]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0.22],
+                    [3.1, 0.22],
+                    [3.1, -0.22],
+                    [0, -0.22]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0.45, 0.0],
+                    [0.225, 0.3897],
+                    [-0.225, 0.3897],
+                    [-0.45, 0.0],
+                    [-0.225, -0.3897],
+                    [0.225, -0.3897]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0.45, 0.0],
+                    [0.225, 0.3897],
+                    [-0.225, 0.3897],
+                    [-0.45, 0.0],
+                    [-0.225, -0.3897],
+                    [0.225, -0.3897]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [3, 0],
+                    ["3*sin((x*0.01745329))^2", "0 - 3*cos((x*0.01745329))*sin((x*0.01745329))"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [3, 0],
+                    ["3 + 2.2*cos((x*0.01745329))", "2.2*sin((x*0.01745329))"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["3*sin((x*0.01745329))^2", "0 - 3*cos((x*0.01745329))*sin((x*0.01745329))"]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "arrow": [
+                    [0, 0],
+                    ["3*sin((x*0.01745329))^2", "0 - 3*cos((x*0.01745329))*sin((x*0.01745329))"]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["3 + 2.5*cos((x*0.01745329))", "2.5*sin((x*0.01745329)) + 0.1"],
+                  "side": "middle",
+                  "text": "F"
+                }
+              ]
+            },
+            "moves": "Angle",
+            "from": 0,
+            "to": 180,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Lever arm",
+                "value": "0.3*sin((x*0.01745329))",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Torque",
+                "value": "6*sin((x*0.01745329))",
+                "unit": "N·m",
+                "decimals": 1
+              }
+            ],
+            "says": "The red line is the lever arm. It is longest when you push at a right angle."
+          },
+          {
+            "name": "Distance",
+            "math": "\\tau = r \\cdot 20",
+            "figure": {
+              "from": -1,
+              "to": 6.6,
+              "bottom": -1,
+              "top": 3,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0.22],
+                    [5.2, 0.22],
+                    [5.2, -0.22],
+                    [0, -0.22]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0.22],
+                    [5.2, 0.22],
+                    [5.2, -0.22],
+                    [0, -0.22]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0.45, 0.0],
+                    [0.225, 0.3897],
+                    [-0.225, 0.3897],
+                    [-0.45, 0.0],
+                    [-0.225, -0.3897],
+                    [0.225, -0.3897]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0.45, 0.0],
+                    [0.225, 0.3897],
+                    [-0.225, 0.3897],
+                    [-0.45, 0.0],
+                    [-0.225, -0.3897],
+                    [0.225, -0.3897]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [0, 0],
+                    ["10*x", 0]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "arrow": [
+                    ["10*x", 0],
+                    ["10*x", 2.2]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["10*x + 0.15", 1.6],
+                  "side": "right",
+                  "text": "20 N"
+                }
+              ]
+            },
+            "moves": "Distance",
+            "from": 0.1,
+            "to": 0.5,
+            "sizes": [
+              {
+                "name": "Distance",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Torque",
+                "value": "20*x",
+                "unit": "N·m",
+                "decimals": 1
+              }
+            ],
+            "says": "Twice as far out, the same hand turns twice as hard."
+          }
+        ]
+      }
+    },
+    {
+      "id": "moment-of-inertia",
+      "title": "Hard to turn",
+      "terms": [
+        "Moment of inertia",
+        "Rotational inertia",
+        "Moment of inertia of a rod, disk, ring and sphere"
+      ],
+      "text": "A heavy body is hard to speed up. For turning, it also matters where the mass is. Mass far from the axis has to move faster, so it holds back more. At twice the distance, the same mass counts four times as much.",
+      "facts": [
+        {
+          "math": "I = \\sum m r^2 = \\int r^2\\,dm",
+          "means": "the moment of inertia, always for one axis"
+        },
+        {
+          "name": "Ring and disc",
+          "means": "$MR^2$ and $\\tfrac12 MR^2$, turning about the middle"
+        },
+        {
+          "name": "Ball and rod",
+          "means": "$\\tfrac25 MR^2$ through the middle, and $\\tfrac{1}{12} ML^2$ for a rod turned across its middle"
+        }
+      ],
+      "try": "Move the mass outwards",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Two balls",
+            "math": "I = 2 \\cdot 1\\ \\text{kg} \\cdot r^2 \\qquad \\alpha = \\dfrac{2}{I}",
+            "figure": {
+              "from": -4.6,
+              "to": 4.6,
+              "bottom": -1.6,
+              "top": 1.9,
+              "pieces": [
+                {
+                  "points": [
+                    ["0 - 3.5*x", 0],
+                    ["3.5*x", 0]
+                  ]
+                },
+                {
+                  "center": ["0 - 3.5*x", 0],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["0 - 3.5*x", 0],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["3.5*x", 0],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["3.5*x", 0],
+                  "radius": 0.42
+                },
+                {
+                  "points": [
+                    [0, -1.2],
+                    [0, 1.4]
+                  ],
+                  "look": "dashed"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, 1.4],
+                  "side": "above",
+                  "text": "axis"
+                }
+              ]
+            },
+            "moves": "Distance",
+            "from": 0.25,
+            "to": 1,
+            "sizes": [
+              {
+                "name": "Distance",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Inertia",
+                "value": "2*x^2",
+                "unit": "kg·m²",
+                "decimals": 2
+              },
+              {
+                "name": "Speeds up by",
+                "value": "1/x^2",
+                "unit": "rad/s²",
+                "decimals": 1
+              }
+            ],
+            "says": "The same torque of 2 N·m turns the balls 16 times as easily when they are four times as close."
+          },
+          {
+            "name": "Wheel",
+            "math": "I = \\tfrac12 \\cdot 4\\,(1^2 + r^2)",
+            "figure": {
+              "from": -3.6,
+              "to": 3.6,
+              "bottom": -3.3,
+              "top": 3.3,
+              "pieces": [
+                {
+                  "points": [
+                    ["3*cos(0)", "3*sin(0)"],
+                    ["3*cos(0.1309)", "3*sin(0.1309)"],
+                    ["3*cos(0.261799)", "3*sin(0.261799)"],
+                    ["3*cos(0.392699)", "3*sin(0.392699)"],
+                    ["3*cos(0.523599)", "3*sin(0.523599)"],
+                    ["3*cos(0.654498)", "3*sin(0.654498)"],
+                    ["3*cos(0.785398)", "3*sin(0.785398)"],
+                    ["3*cos(0.916298)", "3*sin(0.916298)"],
+                    ["3*cos(1.047198)", "3*sin(1.047198)"],
+                    ["3*cos(1.178097)", "3*sin(1.178097)"],
+                    ["3*cos(1.308997)", "3*sin(1.308997)"],
+                    ["3*cos(1.439897)", "3*sin(1.439897)"],
+                    ["3*cos(1.570796)", "3*sin(1.570796)"],
+                    ["3*cos(1.701696)", "3*sin(1.701696)"],
+                    ["3*cos(1.832596)", "3*sin(1.832596)"],
+                    ["3*cos(1.963495)", "3*sin(1.963495)"],
+                    ["3*cos(2.094395)", "3*sin(2.094395)"],
+                    ["3*cos(2.225295)", "3*sin(2.225295)"],
+                    ["3*cos(2.356194)", "3*sin(2.356194)"],
+                    ["3*cos(2.487094)", "3*sin(2.487094)"],
+                    ["3*cos(2.617994)", "3*sin(2.617994)"],
+                    ["3*cos(2.748894)", "3*sin(2.748894)"],
+                    ["3*cos(2.879793)", "3*sin(2.879793)"],
+                    ["3*cos(3.010693)", "3*sin(3.010693)"],
+                    ["3*cos(3.141593)", "3*sin(3.141593)"],
+                    ["3*cos(3.272492)", "3*sin(3.272492)"],
+                    ["3*cos(3.403392)", "3*sin(3.403392)"],
+                    ["3*cos(3.534292)", "3*sin(3.534292)"],
+                    ["3*cos(3.665191)", "3*sin(3.665191)"],
+                    ["3*cos(3.796091)", "3*sin(3.796091)"],
+                    ["3*cos(3.926991)", "3*sin(3.926991)"],
+                    ["3*cos(4.057891)", "3*sin(4.057891)"],
+                    ["3*cos(4.18879)", "3*sin(4.18879)"],
+                    ["3*cos(4.31969)", "3*sin(4.31969)"],
+                    ["3*cos(4.45059)", "3*sin(4.45059)"],
+                    ["3*cos(4.581489)", "3*sin(4.581489)"],
+                    ["3*cos(4.712389)", "3*sin(4.712389)"],
+                    ["3*cos(4.843289)", "3*sin(4.843289)"],
+                    ["3*cos(4.974188)", "3*sin(4.974188)"],
+                    ["3*cos(5.105088)", "3*sin(5.105088)"],
+                    ["3*cos(5.235988)", "3*sin(5.235988)"],
+                    ["3*cos(5.366887)", "3*sin(5.366887)"],
+                    ["3*cos(5.497787)", "3*sin(5.497787)"],
+                    ["3*cos(5.628687)", "3*sin(5.628687)"],
+                    ["3*cos(5.759587)", "3*sin(5.759587)"],
+                    ["3*cos(5.890486)", "3*sin(5.890486)"],
+                    ["3*cos(6.021386)", "3*sin(6.021386)"],
+                    ["3*cos(6.152286)", "3*sin(6.152286)"],
+                    ["3*cos(6.283185)", "3*sin(6.283185)"],
+                    ["3*x*cos(6.283185)", "3*x*sin(6.283185)"],
+                    ["3*x*cos(6.152286)", "3*x*sin(6.152286)"],
+                    ["3*x*cos(6.021386)", "3*x*sin(6.021386)"],
+                    ["3*x*cos(5.890486)", "3*x*sin(5.890486)"],
+                    ["3*x*cos(5.759587)", "3*x*sin(5.759587)"],
+                    ["3*x*cos(5.628687)", "3*x*sin(5.628687)"],
+                    ["3*x*cos(5.497787)", "3*x*sin(5.497787)"],
+                    ["3*x*cos(5.366887)", "3*x*sin(5.366887)"],
+                    ["3*x*cos(5.235988)", "3*x*sin(5.235988)"],
+                    ["3*x*cos(5.105088)", "3*x*sin(5.105088)"],
+                    ["3*x*cos(4.974188)", "3*x*sin(4.974188)"],
+                    ["3*x*cos(4.843289)", "3*x*sin(4.843289)"],
+                    ["3*x*cos(4.712389)", "3*x*sin(4.712389)"],
+                    ["3*x*cos(4.581489)", "3*x*sin(4.581489)"],
+                    ["3*x*cos(4.45059)", "3*x*sin(4.45059)"],
+                    ["3*x*cos(4.31969)", "3*x*sin(4.31969)"],
+                    ["3*x*cos(4.18879)", "3*x*sin(4.18879)"],
+                    ["3*x*cos(4.057891)", "3*x*sin(4.057891)"],
+                    ["3*x*cos(3.926991)", "3*x*sin(3.926991)"],
+                    ["3*x*cos(3.796091)", "3*x*sin(3.796091)"],
+                    ["3*x*cos(3.665191)", "3*x*sin(3.665191)"],
+                    ["3*x*cos(3.534292)", "3*x*sin(3.534292)"],
+                    ["3*x*cos(3.403392)", "3*x*sin(3.403392)"],
+                    ["3*x*cos(3.272492)", "3*x*sin(3.272492)"],
+                    ["3*x*cos(3.141593)", "3*x*sin(3.141593)"],
+                    ["3*x*cos(3.010693)", "3*x*sin(3.010693)"],
+                    ["3*x*cos(2.879793)", "3*x*sin(2.879793)"],
+                    ["3*x*cos(2.748894)", "3*x*sin(2.748894)"],
+                    ["3*x*cos(2.617994)", "3*x*sin(2.617994)"],
+                    ["3*x*cos(2.487094)", "3*x*sin(2.487094)"],
+                    ["3*x*cos(2.356194)", "3*x*sin(2.356194)"],
+                    ["3*x*cos(2.225295)", "3*x*sin(2.225295)"],
+                    ["3*x*cos(2.094395)", "3*x*sin(2.094395)"],
+                    ["3*x*cos(1.963495)", "3*x*sin(1.963495)"],
+                    ["3*x*cos(1.832596)", "3*x*sin(1.832596)"],
+                    ["3*x*cos(1.701696)", "3*x*sin(1.701696)"],
+                    ["3*x*cos(1.570796)", "3*x*sin(1.570796)"],
+                    ["3*x*cos(1.439897)", "3*x*sin(1.439897)"],
+                    ["3*x*cos(1.308997)", "3*x*sin(1.308997)"],
+                    ["3*x*cos(1.178097)", "3*x*sin(1.178097)"],
+                    ["3*x*cos(1.047198)", "3*x*sin(1.047198)"],
+                    ["3*x*cos(0.916298)", "3*x*sin(0.916298)"],
+                    ["3*x*cos(0.785398)", "3*x*sin(0.785398)"],
+                    ["3*x*cos(0.654498)", "3*x*sin(0.654498)"],
+                    ["3*x*cos(0.523599)", "3*x*sin(0.523599)"],
+                    ["3*x*cos(0.392699)", "3*x*sin(0.392699)"],
+                    ["3*x*cos(0.261799)", "3*x*sin(0.261799)"],
+                    ["3*x*cos(0.1309)", "3*x*sin(0.1309)"],
+                    ["3*x*cos(0)", "3*x*sin(0)"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 3
+                },
+                {
+                  "center": [0, 0],
+                  "radius": "3*x"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.07,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.07
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Hole",
+            "from": 0.02,
+            "to": 0.95,
+            "sizes": [
+              {
+                "name": "Radius of the hole",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Inertia",
+                "value": "2*(1 + x^2)",
+                "unit": "kg·m²",
+                "decimals": 2
+              }
+            ],
+            "says": "The wheel always has 4 kg and a radius of 1 m. With its mass at the rim it is twice as hard to turn as a full disc."
+          }
+        ]
+      }
+    },
+    {
+      "id": "torque-and-turning",
+      "title": "What a torque does",
+      "terms": ["Newton's second law for rotation", "Net torque", "Massive pulley"],
+      "text": "Force changes a velocity, and torque changes a turning speed. The rule is the same with new letters. A weight on a rope shows both at once: the weight falls, and the rope turns the wheel.",
+      "facts": [
+        {
+          "math": "\\sum \\tau = I\\alpha",
+          "means": "for an axis that stays in place. Compare $\\sum F = ma$"
+        },
+        {
+          "math": "a = \\alpha R",
+          "means": "the rope does not slip, so it moves like the rim"
+        },
+        {
+          "math": "a = \\dfrac{mg}{m + \\tfrac12 M}",
+          "means": "a weight $m$ on a full disc of mass $M$: the wheel counts with half its mass"
+        }
+      ],
+      "try": "Let a weight of 2 kg turn the wheel",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Wheel of 4 kg",
+            "math": "a = \\dfrac{2 \\cdot 9.8}{2 + \\tfrac12 \\cdot 4} = 4.9",
+            "time": {
+              "to": 1.2,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -1.8,
+              "to": 2.2,
+              "bottom": -6.3,
+              "top": 0.8,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 0.5,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.5
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["0.5*sin((4.9*x^2) + 1.5708)", "0.5*cos((4.9*x^2) + 1.5708)"]
+                  ]
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.05,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.05
+                },
+                {
+                  "points": [
+                    [0.5, 0],
+                    [0.5, "0 - 1 - (2.45*x^2)"]
+                  ]
+                },
+                {
+                  "points": [
+                    [0.2, "0 - 1 - (2.45*x^2)"],
+                    [0.8, "0 - 1 - (2.45*x^2)"],
+                    [0.8, "0 - 1.6 - (2.45*x^2)"],
+                    [0.2, "0 - 1.6 - (2.45*x^2)"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0.2, "0 - 1 - (2.45*x^2)"],
+                    [0.8, "0 - 1 - (2.45*x^2)"],
+                    [0.8, "0 - 1.6 - (2.45*x^2)"],
+                    [0.2, "0 - 1.6 - (2.45*x^2)"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [1.1, "0 - 1.3 - (2.45*x^2)"],
+                    [1.1, "0 - 1.3 - (2.45*x^2) - 0.882*x"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Falling speed",
+                "unit": "m/s",
+                "formula": "4.9*x",
+                "bottom": 0,
+                "top": 8.5,
+                "line": "first"
+              },
+              {
+                "name": "Turning speed",
+                "unit": "rad/s",
+                "formula": "9.8*x",
+                "bottom": 0,
+                "top": 17
+              }
+            ],
+            "says": [
+              {
+                "text": "The rope pulls with 9.8 N, only half of the weight. The rest speeds up the weight itself."
+              }
+            ]
+          },
+          {
+            "name": "Wheel of 12 kg",
+            "math": "a = \\dfrac{2 \\cdot 9.8}{2 + \\tfrac12 \\cdot 12} = 2.45",
+            "time": {
+              "to": 1.2,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -1.8,
+              "to": 2.2,
+              "bottom": -6.3,
+              "top": 0.8,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 0.5,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.5
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["0.5*sin((2.45*x^2) + 1.5708)", "0.5*cos((2.45*x^2) + 1.5708)"]
+                  ]
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.05,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.05
+                },
+                {
+                  "points": [
+                    [0.5, 0],
+                    [0.5, "0 - 1 - (1.225*x^2)"]
+                  ]
+                },
+                {
+                  "points": [
+                    [0.2, "0 - 1 - (1.225*x^2)"],
+                    [0.8, "0 - 1 - (1.225*x^2)"],
+                    [0.8, "0 - 1.6 - (1.225*x^2)"],
+                    [0.2, "0 - 1.6 - (1.225*x^2)"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0.2, "0 - 1 - (1.225*x^2)"],
+                    [0.8, "0 - 1 - (1.225*x^2)"],
+                    [0.8, "0 - 1.6 - (1.225*x^2)"],
+                    [0.2, "0 - 1.6 - (1.225*x^2)"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [1.1, "0 - 1.3 - (1.225*x^2)"],
+                    [1.1, "0 - 1.3 - (1.225*x^2) - 0.441*x"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Falling speed",
+                "unit": "m/s",
+                "formula": "2.45*x",
+                "bottom": 0,
+                "top": 8.5,
+                "line": "first"
+              },
+              {
+                "name": "Turning speed",
+                "unit": "rad/s",
+                "formula": "4.9*x",
+                "bottom": 0,
+                "top": 17
+              }
+            ],
+            "says": [
+              {
+                "text": "The heavy wheel holds back more. The rope now pulls with 14.7 N of the 19.6 N."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "another-axis",
+      "title": "Another axis",
+      "terms": ["Parallel-axis theorem", "Steiner's theorem"],
+      "text": "A body has a different moment of inertia for every axis. It is smallest when the axis goes through the centre of mass. For any other axis with the same direction, you only add one term.",
+      "facts": [
+        {
+          "math": "I = I_c + Md^2",
+          "means": "$d$ is the distance between the two axes. One of them has to go through the centre of mass"
+        },
+        {
+          "math": "\\tfrac{1}{12} ML^2 + M\\left(\\tfrac{L}{2}\\right)^2 = \\tfrac13 ML^2",
+          "means": "a rod turned about its end"
+        },
+        {
+          "name": "Parts",
+          "means": "for a body made of parts, bring each part to the same axis, then add"
+        }
+      ],
+      "try": "Move the axis away from the centre",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Rod",
+            "math": "I = \\tfrac{1}{12} \\cdot 3 \\cdot 2^2 + 3d^2",
+            "figure": {
+              "from": -3.8,
+              "to": 3.8,
+              "bottom": -1.7,
+              "top": 1.9,
+              "pieces": [
+                {
+                  "points": [
+                    [-3, -0.18],
+                    [3, -0.18],
+                    [3, 0.18],
+                    [-3, 0.18]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-3, -0.18],
+                    [3, -0.18],
+                    [3, 0.18],
+                    [-3, 0.18]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0, -0.8],
+                    [0, 0.8]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["3*x", -1.2],
+                    ["3*x", 1.3]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [0, -1],
+                    ["3*x", -1]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "center": ["3*x", 0],
+                  "radius": 0.1,
+                  "look": "filled"
+                },
+                {
+                  "center": ["3*x", 0],
+                  "radius": 0.1
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["3*x", 1.3],
+                  "side": "above",
+                  "text": "axis"
+                }
+              ]
+            },
+            "moves": "Distance",
+            "from": 0,
+            "to": 1,
+            "sizes": [
+              {
+                "name": "Distance",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Inertia",
+                "value": "1 + 3*x^2",
+                "unit": "kg·m²",
+                "decimals": 2
+              }
+            ],
+            "says": "A rod of 3 kg and 2 m. Held at its end, it is four times as hard to turn as in the middle."
+          },
+          {
+            "name": "Disc",
+            "math": "I = \\tfrac12 \\cdot 2 \\cdot 1^2 + 2d^2",
+            "figure": {
+              "from": -3.6,
+              "to": 3.6,
+              "bottom": -3.3,
+              "top": 3.3,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 3,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 3
+                },
+                {
+                  "arrow": [
+                    [0, 0],
+                    ["3*x", 0]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.06,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.06
+                },
+                {
+                  "center": ["3*x", 0],
+                  "radius": 0.12,
+                  "look": "filled"
+                },
+                {
+                  "center": ["3*x", 0],
+                  "radius": 0.12
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["3*x", 0.2],
+                  "side": "above",
+                  "text": "axis"
+                }
+              ]
+            },
+            "moves": "Distance",
+            "from": 0,
+            "to": 1,
+            "sizes": [
+              {
+                "name": "Distance",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Inertia",
+                "value": "1 + 2*x^2",
+                "unit": "kg·m²",
+                "decimals": 2
+              }
+            ],
+            "says": "A disc of 2 kg with a radius of 1 m. About a point on its rim, it is three times as hard to turn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "energy-of-turning",
+      "title": "Energy of turning",
+      "terms": ["Rotational kinetic energy", "Work by a torque"],
+      "text": "A turning body carries energy, even when its centre stays in place. Every small piece moves, and together they give one short formula. Use it like the energy of motion: what is stored at the top becomes turning on the way down.",
+      "facts": [
+        {
+          "math": "K = \\tfrac12 I\\omega^2",
+          "means": "compare $\\tfrac12 mv^2$"
+        },
+        {
+          "math": "W = \\int \\tau\\,d\\theta",
+          "means": "the work of a torque. For a steady one it is $\\tau\\theta$"
+        },
+        {
+          "math": "Mg\\,\\Delta h = \\tfrac12 I\\omega^2",
+          "means": "for a body that swings down from rest about a fixed axis, without friction. $\\Delta h$ is the drop of its centre of mass"
+        }
+      ],
+      "try": "Let it tip over from upright. Both are 2 m long",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Pole",
+            "math": "Mg \\cdot 1\\,(1 - \\cos\\theta) = \\tfrac12 \\cdot \\tfrac13 M 2^2\\,\\omega^2",
+            "figure": {
+              "from": -1.6,
+              "to": 3.2,
+              "bottom": -1.4,
+              "top": 2.5,
+              "pieces": [
+                {
+                  "points": [
+                    [-1.4, 0],
+                    [0, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, 2]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    ["0 - 0.06*cos((x*0.01745329))", "0.06*sin((x*0.01745329))"],
+                    [
+                      "2*sin((x*0.01745329)) - 0.06*cos((x*0.01745329))",
+                      "2*cos((x*0.01745329)) + 0.06*sin((x*0.01745329))"
+                    ],
+                    [
+                      "2*sin((x*0.01745329)) + 0.06*cos((x*0.01745329))",
+                      "2*cos((x*0.01745329)) - 0.06*sin((x*0.01745329))"
+                    ],
+                    ["0.06*cos((x*0.01745329))", "0 - 0.06*sin((x*0.01745329))"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["0 - 0.06*cos((x*0.01745329))", "0.06*sin((x*0.01745329))"],
+                    [
+                      "2*sin((x*0.01745329)) - 0.06*cos((x*0.01745329))",
+                      "2*cos((x*0.01745329)) + 0.06*sin((x*0.01745329))"
+                    ],
+                    [
+                      "2*sin((x*0.01745329)) + 0.06*cos((x*0.01745329))",
+                      "2*cos((x*0.01745329)) - 0.06*sin((x*0.01745329))"
+                    ],
+                    ["0.06*cos((x*0.01745329))", "0 - 0.06*sin((x*0.01745329))"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["2*sin((x*0.01745329))", "2*cos((x*0.01745329))"],
+                    [
+                      "2*sin((x*0.01745329)) + 0.15*sqrt(58.8*(1 - cos((x*0.01745329))))*cos((x*0.01745329))",
+                      "2*cos((x*0.01745329)) - 0.15*sqrt(58.8*(1 - cos((x*0.01745329))))*sin((x*0.01745329))"
+                    ]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.06,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.06
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Angle",
+            "from": 0,
+            "to": 90,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Turning speed",
+                "value": "sqrt(58.8*(1 - cos((x*0.01745329))))/2",
+                "unit": "rad/s",
+                "decimals": 1
+              },
+              {
+                "name": "Speed of the tip",
+                "value": "sqrt(58.8*(1 - cos((x*0.01745329))))",
+                "unit": "m/s",
+                "decimals": 1
+              }
+            ],
+            "says": "At the end the tip has 7.7 m/s. That is faster than a stone that falls from 2 m, which gets 6.3 m/s."
+          },
+          {
+            "name": "Ball on a light rod",
+            "math": "Mg \\cdot 2\\,(1 - \\cos\\theta) = \\tfrac12 \\cdot M 2^2\\,\\omega^2",
+            "figure": {
+              "from": -1.6,
+              "to": 3.2,
+              "bottom": -1.4,
+              "top": 2.5,
+              "pieces": [
+                {
+                  "points": [
+                    [-1.4, 0],
+                    [0, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, 2]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["2*sin((x*0.01745329))", "2*cos((x*0.01745329))"]
+                  ]
+                },
+                {
+                  "center": ["2*sin((x*0.01745329))", "2*cos((x*0.01745329))"],
+                  "radius": 0.16,
+                  "look": "filled"
+                },
+                {
+                  "center": ["2*sin((x*0.01745329))", "2*cos((x*0.01745329))"],
+                  "radius": 0.16
+                },
+                {
+                  "arrow": [
+                    ["2*sin((x*0.01745329))", "2*cos((x*0.01745329))"],
+                    [
+                      "2*sin((x*0.01745329)) + 0.15*sqrt(39.2*(1 - cos((x*0.01745329))))*cos((x*0.01745329))",
+                      "2*cos((x*0.01745329)) - 0.15*sqrt(39.2*(1 - cos((x*0.01745329))))*sin((x*0.01745329))"
+                    ]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.06,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.06
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Angle",
+            "from": 0,
+            "to": 90,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Turning speed",
+                "value": "sqrt(39.2*(1 - cos((x*0.01745329))))/2",
+                "unit": "rad/s",
+                "decimals": 1
+              },
+              {
+                "name": "Speed of the ball",
+                "value": "sqrt(39.2*(1 - cos((x*0.01745329))))",
+                "unit": "m/s",
+                "decimals": 1
+              }
+            ],
+            "says": "All mass is at the end. At 90° the ball has 6.3 m/s, just like a falling stone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rolling",
+      "title": "Rolling",
+      "terms": [
+        "Rolling without slipping",
+        "Instantaneous axis",
+        "Cycloid",
+        "Race down an incline"
+      ],
+      "text": "A rolling wheel moves and turns at once. In one turn it goes forward by the length of its rim. Where it touches the ground it stands still for a moment, so the grip of the road takes no energy away. The energy is shared between moving and turning.",
+      "facts": [
+        {
+          "math": "v_c = \\omega R",
+          "means": "rolling without slipping"
+        },
+        {
+          "math": "K = \\tfrac12 Mv_c^2 + \\tfrac12 I\\omega^2",
+          "means": "moving and turning"
+        },
+        {
+          "math": "a = \\dfrac{g\\sin\\theta}{1 + I/(MR^2)}",
+          "means": "rolling down a ramp without slipping. Neither the mass nor the size matters, only the shape"
+        }
+      ],
+      "try": "Follow one point of the rim, or start the race",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "A point on the rim",
+            "math": "v = 1.5\\ \\text{m/s} \\qquad R = 1\\ \\text{m}",
+            "time": {
+              "to": 8.3,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -1.6,
+              "to": 14.4,
+              "bottom": -0.8,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-1.6, 0],
+                    [14.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["1.5*x - sin(1.5*x)", "1 - cos(1.5*x)"],
+                  "since": 0,
+                  "every": 0.3
+                },
+                {
+                  "center": ["1.5*x", 1],
+                  "radius": 1,
+                  "look": "filled"
+                },
+                {
+                  "center": ["1.5*x", 1],
+                  "radius": 1
+                },
+                {
+                  "points": [
+                    ["1.5*x", 1],
+                    ["1.5*x - sin(1.5*x)", "1 - cos(1.5*x)"]
+                  ]
+                },
+                {
+                  "arrow": [
+                    ["1.5*x", 1],
+                    ["1.5*x + 1", 1]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["1.5*x - sin(1.5*x)", "1 - cos(1.5*x)"],
+                    ["1.5*x - sin(1.5*x) + 1 - cos(1.5*x)", "1 - cos(1.5*x) + sin(1.5*x)"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Speed of the point",
+                "unit": "m/s",
+                "formula": "3*abs(sin(0.75*x))",
+                "bottom": 0,
+                "top": 3.3,
+                "line": "first"
+              },
+              {
+                "name": "Speed of the centre",
+                "unit": "m/s",
+                "formula": "1.5",
+                "bottom": 0,
+                "top": 3.3
+              }
+            ],
+            "says": [
+              {
+                "text": "The centre has 1.5 m/s all the time. The point changes between 0 and 3 m/s."
+              }
+            ],
+            "moments": [
+              {
+                "at": 2.0944,
+                "says": "At the top it is twice as fast as the centre."
+              },
+              {
+                "at": 4.1888,
+                "says": "On the ground it stands still for a moment."
+              }
+            ]
+          },
+          {
+            "name": "Race down a ramp",
+            "math": "a = \\dfrac{4.9}{1 + \\tfrac25},\\ \\dfrac{4.9}{1 + \\tfrac12},\\ \\dfrac{4.9}{1 + 1}",
+            "time": {
+              "to": 2,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -2.4,
+              "to": 8,
+              "bottom": -0.1,
+              "top": 3.5,
+              "pieces": [
+                {
+                  "points": [
+                    [-0.4, 2.44],
+                    [8, 2.44]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-0.4, 1.34],
+                    [8, 1.34]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-0.4, 0.24],
+                    [8, 0.24]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [7, 0],
+                    [7, 3.4]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "center": ["(1.75*x^2)", 2.8],
+                  "radius": 0.36,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(1.75*x^2)", 2.8],
+                  "radius": 0.36
+                },
+                {
+                  "points": [
+                    ["(1.75*x^2) + 0.18*cos((1.75*x^2)/0.36)", "2.8 - 0.18*sin((1.75*x^2)/0.36)"],
+                    ["(1.75*x^2) + 0.29*cos((1.75*x^2)/0.36)", "2.8 - 0.29*sin((1.75*x^2)/0.36)"]
+                  ]
+                },
+                {
+                  "center": ["(1.633335*x^2)", 1.7],
+                  "radius": 0.36,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(1.633335*x^2)", 1.7],
+                  "radius": 0.36
+                },
+                {
+                  "points": [
+                    [
+                      "(1.633335*x^2) - 0.36*cos((1.633335*x^2)/0.36)",
+                      "1.7 + 0.36*sin((1.633335*x^2)/0.36)"
+                    ],
+                    [
+                      "(1.633335*x^2) + 0.36*cos((1.633335*x^2)/0.36)",
+                      "1.7 - 0.36*sin((1.633335*x^2)/0.36)"
+                    ]
+                  ]
+                },
+                {
+                  "center": ["(1.225*x^2)", 0.6],
+                  "radius": 0.36
+                },
+                {
+                  "center": ["(1.225*x^2)", 0.6],
+                  "radius": 0.29
+                },
+                {
+                  "points": [
+                    [
+                      "(1.225*x^2) + 0.18*cos((1.225*x^2)/0.36)",
+                      "0.6 - 0.18*sin((1.225*x^2)/0.36)"
+                    ],
+                    ["(1.225*x^2) + 0.29*cos((1.225*x^2)/0.36)", "0.6 - 0.29*sin((1.225*x^2)/0.36)"]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-0.6, 2.8],
+                  "side": "left",
+                  "text": "Ball"
+                },
+                {
+                  "at": [-0.6, 1.7],
+                  "side": "left",
+                  "text": "Disc"
+                },
+                {
+                  "at": [-0.6, 0.6],
+                  "side": "left",
+                  "text": "Ring"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Ball",
+                "unit": "m/s",
+                "formula": "3.5*x",
+                "bottom": 0,
+                "top": 7.4,
+                "line": "first"
+              },
+              {
+                "name": "Disc",
+                "unit": "m/s",
+                "formula": "3.26667*x",
+                "bottom": 0,
+                "top": 7.4
+              },
+              {
+                "name": "Ring",
+                "unit": "m/s",
+                "formula": "2.45*x",
+                "bottom": 0,
+                "top": 7.4,
+                "line": "third"
+              }
+            ],
+            "says": [
+              {
+                "text": "Three lanes on one ramp of 30°. The ball needs the least energy for turning, so more is left for moving."
+              }
+            ],
+            "moments": [
+              {
+                "at": 2,
+                "says": "The ball is first after 7 m. The ring puts half of its energy into turning."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "angular-momentum",
+      "title": "Spin that is kept",
+      "terms": ["Angular momentum", "Conservation of angular momentum", "L = Iω"],
+      "text": "A turning body keeps its spin until a torque from outside changes it. A skater who pulls in the arms makes the moment of inertia smaller, so the turning speed has to grow. The product of the two stays the same.",
+      "facts": [
+        {
+          "math": "L = I\\omega",
+          "means": "the angular momentum of a turning body"
+        },
+        {
+          "math": "L = rmv\\sin\\theta",
+          "means": "of a small body that passes an axis. It does not have to go round"
+        },
+        {
+          "math": "\\sum \\tau_{\\text{outside}} = \\dfrac{dL}{dt}",
+          "means": "no torque from outside: $I_1\\omega_1 = I_2\\omega_2$"
+        }
+      ],
+      "try": "Pull the arms in, or drop a second disc on top",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Arms with weights",
+            "math": "(1 + 2 \\cdot 4r^2)\\,\\omega = 18",
+            "figure": {
+              "from": -3.8,
+              "to": 3.8,
+              "bottom": -2.9,
+              "top": 2.9,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": "3*x",
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["0 - 3*x", 0],
+                    ["3*x", 0]
+                  ]
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.45,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.45
+                },
+                {
+                  "center": ["3*x", 0],
+                  "radius": 0.22,
+                  "look": "filled"
+                },
+                {
+                  "center": ["3*x", 0],
+                  "radius": 0.22
+                },
+                {
+                  "center": ["0 - 3*x", 0],
+                  "radius": 0.22,
+                  "look": "filled"
+                },
+                {
+                  "center": ["0 - 3*x", 0],
+                  "radius": 0.22
+                },
+                {
+                  "arrow": [
+                    ["3*x", 0],
+                    ["3*x", "0.8*x*(18/(1 + 8*x^2))"]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["0 - 3*x", 0],
+                    ["0 - 3*x", "0 - 0.8*x*(18/(1 + 8*x^2))"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Arms",
+            "from": 0.2,
+            "to": 1,
+            "sizes": [
+              {
+                "name": "Distance",
+                "value": "x",
+                "unit": "m",
+                "decimals": 2
+              },
+              {
+                "name": "Turning speed",
+                "value": "(18/(1 + 8*x^2))",
+                "unit": "rad/s",
+                "decimals": 1
+              },
+              {
+                "name": "Energy",
+                "value": "162/(1 + 8*x^2)",
+                "unit": "J",
+                "decimals": 0
+              }
+            ],
+            "says": "Seen from above, with 4 kg in each hand. The body alone has 1 kg·m². The energy grows too: pulling the weights in is work."
+          },
+          {
+            "name": "A second disc",
+            "math": "2 \\cdot 6 = (2 + I)\\,\\omega",
+            "figure": {
+              "from": -3.6,
+              "to": 3.6,
+              "bottom": -0.9,
+              "top": 3.4,
+              "pieces": [
+                {
+                  "solid": "cylinder",
+                  "base": [0, 0],
+                  "radius": 2.2,
+                  "height": 0.5
+                },
+                {
+                  "solid": "cylinder",
+                  "base": [0, 0.5],
+                  "radius": 2.2,
+                  "height": "0.25*x"
+                },
+                {
+                  "points": [
+                    [0, "0.5 + 0.25*x"],
+                    [0, 3]
+                  ],
+                  "look": "dashed"
+                }
+              ],
+              "labels": []
+            },
+            "moves": "Second disc",
+            "from": 0.5,
+            "to": 6,
+            "sizes": [
+              {
+                "name": "Its inertia",
+                "value": "x",
+                "unit": "kg·m²",
+                "decimals": 1
+              },
+              {
+                "name": "Turning speed",
+                "value": "(12/(2 + x))",
+                "unit": "rad/s",
+                "decimals": 1
+              },
+              {
+                "name": "Energy",
+                "value": "72/(2 + x)",
+                "unit": "J",
+                "decimals": 0
+              }
+            ],
+            "says": "The lower disc of 2 kg·m² had 6 rad/s and 36 J. The discs rub until they turn together. The spin is kept, but not the energy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "balance",
+      "title": "A body in balance",
+      "terms": ["Static equilibrium", "Conditions for equilibrium", "Ladder problem", "Tipping"],
+      "text": "A body stays at rest when nothing pushes it away and nothing turns it. So there are two conditions: the forces cancel, and the torques cancel. You may choose any axis. Take one where an unknown force acts, and that force drops out.",
+      "facts": [
+        {
+          "math": "\\sum \\vec F = 0",
+          "means": "up and down cancel, and left and right cancel"
+        },
+        {
+          "math": "\\sum \\tau = 0",
+          "means": "about any axis you like"
+        },
+        {
+          "name": "Weight",
+          "means": "acts as if all of it pulled at the centre of mass"
+        }
+      ],
+      "try": "Move the foot of the ladder, or walk along the plank",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Ladder",
+            "math": "N_{\\text{wall}} = \\dfrac{200}{2\\tan\\theta} \\qquad f \\le 0.5 \\cdot 200",
+            "figure": {
+              "from": -1.8,
+              "to": 5.6,
+              "bottom": -2.3,
+              "top": 4.9,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [5.4, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, 4.7]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, "(4*sin((x*0.01745329)))"],
+                    ["(4*cos((x*0.01745329)))", 0]
+                  ]
+                },
+                {
+                  "arrow": [
+                    ["2*cos((x*0.01745329))", "2*sin((x*0.01745329))"],
+                    ["2*cos((x*0.01745329))", "2*sin((x*0.01745329)) - 1.8"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["(4*cos((x*0.01745329)))", 0],
+                    ["(4*cos((x*0.01745329)))", 1.8]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, "(4*sin((x*0.01745329)))"],
+                    ["0.9*(cos((x*0.01745329))/sin((x*0.01745329)))", "(4*sin((x*0.01745329)))"]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["(4*cos((x*0.01745329)))", 0],
+                    ["(4*cos((x*0.01745329))) - 0.9*(cos((x*0.01745329))/sin((x*0.01745329)))", 0]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["2*cos((x*0.01745329)) + 0.15", "2*sin((x*0.01745329)) + 0.2"],
+                  "side": "right",
+                  "text": "200 N"
+                }
+              ]
+            },
+            "moves": "Angle",
+            "from": 35,
+            "to": 80,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Push of the wall",
+                "value": "100*(cos((x*0.01745329))/sin((x*0.01745329)))",
+                "unit": "N",
+                "decimals": 0
+              },
+              {
+                "name": "Friction needed",
+                "value": "100*(cos((x*0.01745329))/sin((x*0.01745329)))",
+                "unit": "N",
+                "decimals": 0
+              }
+            ],
+            "says": "The wall is smooth, so only the floor can hold the foot. With a friction coefficient of 0.5 it gives up to 100 N. Below 45° the ladder slides."
+          },
+          {
+            "name": "Plank",
+            "math": "F_R = \\dfrac{200 \\cdot 3 + 600x}{4} \\qquad F_L = 800 - F_R",
+            "figure": {
+              "from": -1.2,
+              "to": 7.2,
+              "bottom": -3.4,
+              "top": 3,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [6, 0],
+                    [6, 0.16],
+                    [0, 0.16]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [6, 0],
+                    [6, 0.16],
+                    [0, 0.16]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [-0.3, -0.7],
+                    [0.3, -0.7]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [-0.3, -0.7],
+                    [0.3, -0.7]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [4, 0],
+                    [3.7, -0.7],
+                    [4.3, -0.7]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [4, 0],
+                    [3.7, -0.7],
+                    [4.3, -0.7]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["x", 0.8],
+                    ["x", 1.5]
+                  ]
+                },
+                {
+                  "points": [
+                    ["x - 0.18", 0.16],
+                    ["x", 0.8],
+                    ["x + 0.18", 0.16]
+                  ]
+                },
+                {
+                  "points": [
+                    ["x - 0.25", 1.05],
+                    ["x", 1.35],
+                    ["x + 0.25", 1.05]
+                  ]
+                },
+                {
+                  "center": ["x", 1.7],
+                  "radius": 0.2,
+                  "look": "filled"
+                },
+                {
+                  "center": ["x", 1.7],
+                  "radius": 0.2
+                },
+                {
+                  "arrow": [
+                    [0, -3.2],
+                    [0, "0 - 3.2 + 0.003*(650 - 150*x)"]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    [4, -3.2],
+                    [4, "0 - 3.2 + 0.003*(150 + 150*x)"]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["x", 2],
+                  "side": "above",
+                  "text": "600 N"
+                }
+              ]
+            },
+            "moves": "Place",
+            "from": 0,
+            "to": 4.3,
+            "sizes": [
+              {
+                "name": "Place",
+                "value": "x",
+                "unit": "m",
+                "decimals": 1
+              },
+              {
+                "name": "Left support",
+                "value": "650 - 150*x",
+                "unit": "N",
+                "decimals": 0
+              },
+              {
+                "name": "Right support",
+                "value": "150 + 150*x",
+                "unit": "N",
+                "decimals": 0
+              }
+            ],
+            "says": "A plank of 6 m and 200 N. At 4.3 m the left support has almost nothing to hold. One small step more, and the plank tips."
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Choose the axis first. Then every rule for moving has a twin for turning. Open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "A grinding wheel with a radius of $0.3$ m turns with $20$ rad/s. How fast does its rim move?",
+        "options": [
+          {
+            "text": "$6$ m/s",
+            "isRight": true,
+            "says": "Right. Turning speed times radius."
+          },
+          {
+            "text": "$67$ m/s",
+            "says": "That is 20 divided by 0.3. A larger wheel has a faster rim, so multiply."
+          },
+          {
+            "text": "$120$ m/s",
+            "says": "That is $\\omega^2 r$, the acceleration towards the middle, in m/s²."
+          }
+        ],
+        "steps": ["$v = \\omega r$.", "$v = 20 \\cdot 0.3 = 6$ m/s."]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "You push a door with $30$ N, $0.8$ m from its hinges. The push makes an angle of $30°$ with the door. How large is the torque?",
+        "options": [
+          {
+            "text": "$24$ N·m",
+            "says": "That is for a push at a right angle to the door."
+          },
+          {
+            "text": "$12$ N·m",
+            "isRight": true,
+            "says": "Right. Only half of the push turns the door."
+          },
+          {
+            "text": "$20.8$ N·m",
+            "says": "That takes the part along the door, with the cosine. This part only pushes at the hinges."
+          }
+        ],
+        "steps": [
+          "Only the part across the door turns it: $30 \\cdot \\sin 30° = 15$ N.",
+          "$\\tau = 0.8 \\cdot 15 = 12$ N·m."
+        ]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "A disc starts from rest and speeds up by $2$ rad/s in every second. About how many turns has it made after $5$ s?",
+        "options": [
+          {
+            "text": "$25$ turns",
+            "says": "That is the angle in radians. One turn has 6.28 of them."
+          },
+          {
+            "text": "$1.6$ turns",
+            "says": "That divides the last turning speed, 10 rad/s, by $2\\pi$. It gives turns per second."
+          },
+          {
+            "text": "$4$ turns",
+            "isRight": true,
+            "says": "Right. 25 rad are 3.98 turns."
+          }
+        ],
+        "steps": [
+          "$\\theta = \\tfrac12 \\alpha t^2$, just like a distance.",
+          "$\\theta = \\tfrac12 \\cdot 2 \\cdot 5^2 = 25$ rad.",
+          "$25 / (2\\pi) = 3.98$ turns."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A rope is wound round a full disc of $4$ kg with a radius of $0.5$ m. The disc can turn about its middle. You pull the rope with $10$ N. How large is the angular acceleration?",
+        "options": [
+          {
+            "text": "$10$ rad/s²",
+            "isRight": true,
+            "says": "Right. A torque of 5 N·m on 0.5 kg·m²."
+          },
+          {
+            "text": "$5$ rad/s²",
+            "says": "That is for a ring, with $I = MR^2$. A full disc has half of it."
+          },
+          {
+            "text": "$2.5$ rad/s²",
+            "says": "That is 10 N divided by 4 kg, as if the disc moved along without turning."
+          }
+        ],
+        "steps": [
+          "$\\tau = 0.5 \\cdot 10 = 5$ N·m.",
+          "$I = \\tfrac12 \\cdot 4 \\cdot 0.5^2 = 0.5$ kg·m².",
+          "$\\alpha = 5 / 0.5 = 10$ rad/s²."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A thin rod of $3$ kg is $2$ m long. It turns about an axis across it, $0.5$ m from one end. How large is its moment of inertia?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -3.8,
+            "to": 3.8,
+            "bottom": -1.5,
+            "top": 1.8,
+            "pieces": [
+              {
+                "points": [
+                  [-3, -0.18],
+                  [3, -0.18],
+                  [3, 0.18],
+                  [-3, 0.18]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-3, -0.18],
+                  [3, -0.18],
+                  [3, 0.18],
+                  [-3, 0.18]
+                ],
+                "isClosed": true
+              },
+              {
+                "points": [
+                  [-1.5, -1],
+                  [-1.5, 1.2]
+                ],
+                "look": "dashed"
+              },
+              {
+                "points": [
+                  [-3, -0.7],
+                  [-1.5, -0.7]
+                ]
+              },
+              {
+                "points": [
+                  [-3, -0.55],
+                  [-3, -0.85]
+                ]
+              },
+              {
+                "center": [-1.5, 0],
+                "radius": 0.1,
+                "look": "filled"
+              },
+              {
+                "center": [-1.5, 0],
+                "radius": 0.1
+              }
+            ],
+            "labels": [
+              {
+                "at": [-1.5, 1.2],
+                "side": "above",
+                "text": "axis"
+              },
+              {
+                "at": [-2.25, -0.75],
+                "side": "below",
+                "text": "0.5 m"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$1$ kg·m²",
+            "says": "That is for an axis through the middle."
+          },
+          {
+            "text": "$1.75$ kg·m²",
+            "isRight": true,
+            "says": "Right. The axis is 0.5 m away from the middle, too."
+          },
+          {
+            "text": "$4$ kg·m²",
+            "says": "That is for an axis at the end."
+          }
+        ],
+        "steps": [
+          "About the middle: $\\tfrac{1}{12} \\cdot 3 \\cdot 2^2 = 1$ kg·m².",
+          "The middle is $1$ m from the end, so the axis is $d = 1 - 0.5 = 0.5$ m from it.",
+          "$I = 1 + 3 \\cdot 0.5^2 = 1.75$ kg·m²."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A full ball rolls from rest down a ramp that is $1.12$ m high, without slipping. How fast is it at the foot? Take $g = 10$ m/s².",
+        "options": [
+          {
+            "text": "$4.7$ m/s",
+            "says": "That is for sliding without friction. A rolling ball also puts energy into turning."
+          },
+          {
+            "text": "$4$ m/s",
+            "isRight": true,
+            "says": "Right. Five sevenths of the energy go into moving."
+          },
+          {
+            "text": "$3.3$ m/s",
+            "says": "That is for a ring, which puts half of its energy into turning."
+          }
+        ],
+        "steps": [
+          "Energy: $Mgh = \\tfrac12 Mv^2 + \\tfrac12 \\cdot \\tfrac25 MR^2 \\cdot \\omega^2$.",
+          "With $\\omega = v/R$: $gh = \\tfrac{7}{10} v^2$.",
+          "$v^2 = \\tfrac{10}{7} \\cdot 10 \\cdot 1.12 = 16$, so $v = 4$ m/s."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A roundabout with a radius of $2$ m and $I = 120$ kg·m² stands still. A child of $30$ kg runs with $4$ m/s along its edge, jumps on at the rim and holds on. How fast does it turn then?",
+        "options": [
+          {
+            "text": "$2$ rad/s",
+            "says": "That leaves the child out of the moment of inertia after the jump."
+          },
+          {
+            "text": "$0.5$ rad/s",
+            "says": "The radius is missing in the angular momentum: it is 30 · 4 · 2."
+          },
+          {
+            "text": "$1$ rad/s",
+            "isRight": true,
+            "says": "Right. 240 of angular momentum, for 240 kg·m²."
+          }
+        ],
+        "steps": [
+          "The child brings $L = mvr = 30 \\cdot 4 \\cdot 2 = 240$ kg·m²/s.",
+          "After the jump: $I = 120 + 30 \\cdot 2^2 = 240$ kg·m².",
+          "$\\omega = 240 / 240 = 1$ rad/s."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "An even beam of $4$ m and $100$ N is fixed to a wall by a hinge. A cable from its free end goes up to the wall at $30°$ to the beam. A lamp of $50$ N hangs at the free end. How hard does the cable pull?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -0.9,
+            "to": 5.6,
+            "bottom": -1.6,
+            "top": 3,
+            "pieces": [
+              {
+                "points": [
+                  [0, -1.2],
+                  [0, 2.8]
+                ]
+              },
+              {
+                "points": [
+                  [0, -0.12],
+                  [4, -0.12],
+                  [4, 0.12],
+                  [0, 0.12]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [0, -0.12],
+                  [4, -0.12],
+                  [4, 0.12],
+                  [0, 0.12]
+                ],
+                "isClosed": true
+              },
+              {
+                "points": [
+                  [4, 0.12],
+                  [0, 2.4294]
+                ]
+              },
+              {
+                "points": [
+                  [4, -0.12],
+                  [4, -0.7]
+                ]
+              },
+              {
+                "center": [4, -0.95],
+                "radius": 0.25,
+                "look": "filled"
+              },
+              {
+                "center": [4, -0.95],
+                "radius": 0.25
+              }
+            ],
+            "labels": [
+              {
+                "at": [2.9, 0.42],
+                "side": "middle",
+                "text": "30°"
+              },
+              {
+                "at": [4.35, -0.95],
+                "side": "right",
+                "text": "50 N"
+              },
+              {
+                "at": [2, -0.2],
+                "side": "below",
+                "text": "100 N"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$200$ N",
+            "isRight": true,
+            "says": "Right. The pull has a short lever arm, so it has to be large."
+          },
+          {
+            "text": "$100$ N",
+            "says": "That is for a cable straight up. This one pulls at 30°, and only half of the pull lifts."
+          },
+          {
+            "text": "$300$ N",
+            "says": "That takes the weight of the beam at its free end. It acts in the middle."
+          }
+        ],
+        "steps": [
+          "Take the hinge as the axis, so its force drops out.",
+          "The weights turn it down: $100 \\cdot 2 + 50 \\cdot 4 = 400$ N·m.",
+          "The cable holds it: $T \\cdot 4 \\cdot \\sin 30° = 2T$.",
+          "$2T = 400$, so $T = 200$ N."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A rope runs over a full disc of $2$ kg without slipping. Weights of $3$ kg and $1$ kg hang from its ends. How large is their acceleration? Take $g = 10$ m/s².",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -2.4,
+            "to": 2.4,
+            "bottom": -3.2,
+            "top": 1.2,
+            "pieces": [
+              {
+                "center": [0, 0],
+                "radius": 0.8,
+                "look": "filled"
+              },
+              {
+                "center": [0, 0],
+                "radius": 0.8
+              },
+              {
+                "center": [0, 0],
+                "radius": 0.05,
+                "look": "filled"
+              },
+              {
+                "center": [0, 0],
+                "radius": 0.05
+              },
+              {
+                "points": [
+                  [-0.8, 0],
+                  [-0.8, -2]
+                ]
+              },
+              {
+                "points": [
+                  [0.8, 0],
+                  [0.8, -1.1]
+                ]
+              },
+              {
+                "points": [
+                  [-1.25, -2],
+                  [-0.35, -2],
+                  [-0.35, -2.9],
+                  [-1.25, -2.9]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-1.25, -2],
+                  [-0.35, -2],
+                  [-0.35, -2.9],
+                  [-1.25, -2.9]
+                ],
+                "isClosed": true
+              },
+              {
+                "points": [
+                  [0.5, -1.1],
+                  [1.1, -1.1],
+                  [1.1, -1.7],
+                  [0.5, -1.7]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [0.5, -1.1],
+                  [1.1, -1.1],
+                  [1.1, -1.7],
+                  [0.5, -1.7]
+                ],
+                "isClosed": true
+              }
+            ],
+            "labels": [
+              {
+                "at": [-1.3, -2.45],
+                "side": "left",
+                "text": "3 kg"
+              },
+              {
+                "at": [1.15, -1.4],
+                "side": "right",
+                "text": "1 kg"
+              },
+              {
+                "at": [0.85, 0.35],
+                "side": "right",
+                "text": "2 kg"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$5$ m/s²",
+            "says": "That is for a wheel without mass."
+          },
+          {
+            "text": "$4$ m/s²",
+            "isRight": true,
+            "says": "Right. The disc counts with half of its mass."
+          },
+          {
+            "text": "$3.3$ m/s²",
+            "says": "That counts the disc with its whole mass. This would be right for a ring."
+          }
+        ],
+        "steps": [
+          "The net pull along the rope: $(3 - 1) \\cdot 10 = 20$ N.",
+          "It speeds up both weights and turns the disc, which counts with $\\tfrac{I}{R^2} = \\tfrac12 \\cdot 2 = 1$ kg.",
+          "$a = \\dfrac{20}{3 + 1 + 1} = 4$ m/s²."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A skater pulls in the arms, and the moment of inertia falls to half. What happens to the energy of turning?",
+        "options": [
+          {
+            "text": "It stays the same",
+            "says": "The angular momentum stays the same. The energy does not."
+          },
+          {
+            "text": "It doubles",
+            "isRight": true,
+            "says": "Right. The skater does this work by pulling the arms in."
+          },
+          {
+            "text": "It becomes four times as large",
+            "says": "The turning speed doubles, so its square is four times as large. But I is only half."
+          }
+        ],
+        "steps": [
+          "No torque from outside: $I\\omega$ stays the same, so $\\omega$ doubles.",
+          "$K = \\tfrac12 I\\omega^2$: half of $I$, four times $\\omega^2$.",
+          "Together: twice the energy."
+        ]
+      }
+    ]
+  }
+}

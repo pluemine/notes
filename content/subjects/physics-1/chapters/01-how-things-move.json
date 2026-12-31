@@ -1,0 +1,3455 @@
+{
+  "name": "How things move",
+  "question": "Where is it, how fast is it, and how does that change?",
+  "parts": [
+    {
+      "id": "position-and-velocity",
+      "title": "Position and velocity",
+      "terms": ["Speed", "Average velocity", "Instantaneous velocity", "Displacement"],
+      "text": "A car leaves a dot on the road every second. Where the dots are far apart, it was fast. On the graph of its position, fast means steep: the velocity is the slope.",
+      "facts": [
+        {
+          "math": "v = \\dfrac{dx}{dt}",
+          "means": "the velocity now, the slope of the position"
+        },
+        {
+          "math": "\\bar v = \\dfrac{\\Delta x}{\\Delta t}",
+          "means": "the average velocity over a stretch of time"
+        },
+        {
+          "name": "Speed",
+          "means": "the size of the velocity. The sign only tells the direction"
+        }
+      ],
+      "try": "Choose a drive, then move the time",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Steady",
+            "math": "x = 2 + 2.5t \\qquad v = 2.5",
+            "time": {
+              "to": 7,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(2 + 2.5*x)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(2 + 2.5*x) - 1.6", 0.45],
+                    ["(2 + 2.5*x) + 1.6", 0.45],
+                    ["(2 + 2.5*x) + 1.6", 1.15],
+                    ["(2 + 2.5*x) + 0.95", 1.3],
+                    ["(2 + 2.5*x) + 0.5", 2],
+                    ["(2 + 2.5*x) - 0.8", 2],
+                    ["(2 + 2.5*x) - 1.25", 1.3],
+                    ["(2 + 2.5*x) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(2 + 2.5*x) - 1.6", 0.45],
+                    ["(2 + 2.5*x) + 1.6", 0.45],
+                    ["(2 + 2.5*x) + 1.6", 1.15],
+                    ["(2 + 2.5*x) + 0.95", 1.3],
+                    ["(2 + 2.5*x) + 0.5", 2],
+                    ["(2 + 2.5*x) - 0.8", 2],
+                    ["(2 + 2.5*x) - 1.25", 1.3],
+                    ["(2 + 2.5*x) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(2 + 2.5*x) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(2 + 2.5*x) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(2 + 2.5*x) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(2 + 2.5*x) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(2 + 2.5*x)", 2.9],
+                    ["(2 + 2.5*x) + 0.7*(2.5)", 2.9]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "2 + 2.5*x",
+                "bottom": 0,
+                "top": 22
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "2.5",
+                "bottom": 0,
+                "top": 6.5,
+                "line": "first"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "The dots are evenly spaced, and the slope stays the same."
+              }
+            ]
+          },
+          {
+            "name": "Speeding up",
+            "math": "x = 0.4t^2 \\qquad v = 0.8t",
+            "time": {
+              "to": 7,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(0.4*x^2)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(0.4*x^2) - 1.6", 0.45],
+                    ["(0.4*x^2) + 1.6", 0.45],
+                    ["(0.4*x^2) + 1.6", 1.15],
+                    ["(0.4*x^2) + 0.95", 1.3],
+                    ["(0.4*x^2) + 0.5", 2],
+                    ["(0.4*x^2) - 0.8", 2],
+                    ["(0.4*x^2) - 1.25", 1.3],
+                    ["(0.4*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.4*x^2) - 1.6", 0.45],
+                    ["(0.4*x^2) + 1.6", 0.45],
+                    ["(0.4*x^2) + 1.6", 1.15],
+                    ["(0.4*x^2) + 0.95", 1.3],
+                    ["(0.4*x^2) + 0.5", 2],
+                    ["(0.4*x^2) - 0.8", 2],
+                    ["(0.4*x^2) - 1.25", 1.3],
+                    ["(0.4*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(0.4*x^2) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.4*x^2) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(0.4*x^2) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.4*x^2) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(0.4*x^2)", 2.9],
+                    ["(0.4*x^2) + 0.7*(0.8*x)", 2.9]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "0.4*x^2",
+                "bottom": 0,
+                "top": 22
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "0.8*x",
+                "bottom": 0,
+                "top": 6.5,
+                "line": "first"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "The dots spread out, and the graph gets steeper."
+              }
+            ]
+          },
+          {
+            "name": "Turning back",
+            "math": "x = 6t - 0.75t^2 \\qquad v = 6 - 1.5t",
+            "time": {
+              "to": 8,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(6*x - 0.75*x^2)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(6*x - 0.75*x^2) - 1.6", 0.45],
+                    ["(6*x - 0.75*x^2) + 1.6", 0.45],
+                    ["(6*x - 0.75*x^2) + 1.6", 1.15],
+                    ["(6*x - 0.75*x^2) + 0.95", 1.3],
+                    ["(6*x - 0.75*x^2) + 0.5", 2],
+                    ["(6*x - 0.75*x^2) - 0.8", 2],
+                    ["(6*x - 0.75*x^2) - 1.25", 1.3],
+                    ["(6*x - 0.75*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(6*x - 0.75*x^2) - 1.6", 0.45],
+                    ["(6*x - 0.75*x^2) + 1.6", 0.45],
+                    ["(6*x - 0.75*x^2) + 1.6", 1.15],
+                    ["(6*x - 0.75*x^2) + 0.95", 1.3],
+                    ["(6*x - 0.75*x^2) + 0.5", 2],
+                    ["(6*x - 0.75*x^2) - 0.8", 2],
+                    ["(6*x - 0.75*x^2) - 1.25", 1.3],
+                    ["(6*x - 0.75*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(6*x - 0.75*x^2) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(6*x - 0.75*x^2) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(6*x - 0.75*x^2) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(6*x - 0.75*x^2) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(6*x - 0.75*x^2)", 2.9],
+                    ["(6*x - 0.75*x^2) + 0.7*(6 - 1.5*x)", 2.9]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "6*x - 0.75*x^2",
+                "bottom": 0,
+                "top": 14
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "6 - 1.5*x",
+                "bottom": -7,
+                "top": 7,
+                "line": "first"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "until": 4,
+                "text": "The velocity is above zero: the car goes to the right."
+              },
+              {
+                "text": "The velocity is below zero: the car comes back."
+              }
+            ],
+            "moments": [
+              {
+                "at": 4,
+                "says": "The slope is zero. For a moment the car stands still."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "distance-is-an-area",
+      "title": "Distance is an area",
+      "terms": ["Displacement", "Velocity-time graph", "Distance travelled"],
+      "text": "At 2.5 m/s, each second adds 2.5 m. On the graph of the velocity that is a strip, 2.5 high and 1 s wide. Add up all strips and you have the displacement, also when the velocity changes.",
+      "facts": [
+        {
+          "math": "\\Delta x = \\int v\\,dt",
+          "means": "the displacement: area below zero counts as going back"
+        },
+        {
+          "math": "d = \\int |v|\\,dt",
+          "means": "the distance on the road: every area counts as more"
+        }
+      ],
+      "try": "Choose a drive and watch the area fill",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Steady",
+            "math": "\\Delta x = 2.5 \\cdot t",
+            "time": {
+              "to": 8,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(2.5*x)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(2.5*x) - 1.6", 0.45],
+                    ["(2.5*x) + 1.6", 0.45],
+                    ["(2.5*x) + 1.6", 1.15],
+                    ["(2.5*x) + 0.95", 1.3],
+                    ["(2.5*x) + 0.5", 2],
+                    ["(2.5*x) - 0.8", 2],
+                    ["(2.5*x) - 1.25", 1.3],
+                    ["(2.5*x) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(2.5*x) - 1.6", 0.45],
+                    ["(2.5*x) + 1.6", 0.45],
+                    ["(2.5*x) + 1.6", 1.15],
+                    ["(2.5*x) + 0.95", 1.3],
+                    ["(2.5*x) + 0.5", 2],
+                    ["(2.5*x) - 0.8", 2],
+                    ["(2.5*x) - 1.25", 1.3],
+                    ["(2.5*x) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(2.5*x) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(2.5*x) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(2.5*x) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(2.5*x) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(2.5*x)", 2.9],
+                    ["(2.5*x) + 0.7*(2.5)", 2.9]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "2.5*x",
+                "bottom": 0,
+                "top": 22
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "2.5",
+                "bottom": 0,
+                "top": 6.5,
+                "line": "first"
+              }
+            ],
+            "shows": "area",
+            "says": [
+              {
+                "text": "The area is a rectangle: the velocity times the time."
+              }
+            ]
+          },
+          {
+            "name": "Braking",
+            "math": "\\Delta x = \\dfrac{8 \\cdot 5}{2} = 20",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(8*x - 0.8*x^2)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(8*x - 0.8*x^2) - 1.6", 0.45],
+                    ["(8*x - 0.8*x^2) + 1.6", 0.45],
+                    ["(8*x - 0.8*x^2) + 1.6", 1.15],
+                    ["(8*x - 0.8*x^2) + 0.95", 1.3],
+                    ["(8*x - 0.8*x^2) + 0.5", 2],
+                    ["(8*x - 0.8*x^2) - 0.8", 2],
+                    ["(8*x - 0.8*x^2) - 1.25", 1.3],
+                    ["(8*x - 0.8*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(8*x - 0.8*x^2) - 1.6", 0.45],
+                    ["(8*x - 0.8*x^2) + 1.6", 0.45],
+                    ["(8*x - 0.8*x^2) + 1.6", 1.15],
+                    ["(8*x - 0.8*x^2) + 0.95", 1.3],
+                    ["(8*x - 0.8*x^2) + 0.5", 2],
+                    ["(8*x - 0.8*x^2) - 0.8", 2],
+                    ["(8*x - 0.8*x^2) - 1.25", 1.3],
+                    ["(8*x - 0.8*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(8*x - 0.8*x^2) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(8*x - 0.8*x^2) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(8*x - 0.8*x^2) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(8*x - 0.8*x^2) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(8*x - 0.8*x^2)", 2.9],
+                    ["(8*x - 0.8*x^2) + 0.45*(8 - 1.6*x)", 2.9]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "8*x - 0.8*x^2",
+                "bottom": 0,
+                "top": 22
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "8 - 1.6*x",
+                "bottom": 0,
+                "top": 9,
+                "line": "first"
+              }
+            ],
+            "shows": "area",
+            "says": [
+              {
+                "text": "The strips get lower, so each second adds less."
+              }
+            ],
+            "moments": [
+              {
+                "at": 5,
+                "says": "The whole triangle is 8 × 5 / 2 = 20 m."
+              }
+            ]
+          },
+          {
+            "name": "There and back",
+            "math": "\\Delta x = 12 - 3 = 9 \\qquad d = 12 + 3 = 15",
+            "time": {
+              "to": 6,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(6*x - 0.75*x^2)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(6*x - 0.75*x^2) - 1.6", 0.45],
+                    ["(6*x - 0.75*x^2) + 1.6", 0.45],
+                    ["(6*x - 0.75*x^2) + 1.6", 1.15],
+                    ["(6*x - 0.75*x^2) + 0.95", 1.3],
+                    ["(6*x - 0.75*x^2) + 0.5", 2],
+                    ["(6*x - 0.75*x^2) - 0.8", 2],
+                    ["(6*x - 0.75*x^2) - 1.25", 1.3],
+                    ["(6*x - 0.75*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(6*x - 0.75*x^2) - 1.6", 0.45],
+                    ["(6*x - 0.75*x^2) + 1.6", 0.45],
+                    ["(6*x - 0.75*x^2) + 1.6", 1.15],
+                    ["(6*x - 0.75*x^2) + 0.95", 1.3],
+                    ["(6*x - 0.75*x^2) + 0.5", 2],
+                    ["(6*x - 0.75*x^2) - 0.8", 2],
+                    ["(6*x - 0.75*x^2) - 1.25", 1.3],
+                    ["(6*x - 0.75*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(6*x - 0.75*x^2) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(6*x - 0.75*x^2) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(6*x - 0.75*x^2) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(6*x - 0.75*x^2) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(6*x - 0.75*x^2)", 2.9],
+                    ["(6*x - 0.75*x^2) + 0.7*(6 - 1.5*x)", 2.9]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "6*x - 0.75*x^2",
+                "bottom": 0,
+                "top": 14
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "6 - 1.5*x",
+                "bottom": -4,
+                "top": 7,
+                "line": "first"
+              }
+            ],
+            "shows": "area",
+            "says": [
+              {
+                "until": 4,
+                "text": "The area above zero carries the car away."
+              },
+              {
+                "text": "The area below zero brings it back."
+              }
+            ],
+            "moments": [
+              {
+                "at": 4,
+                "says": "12 m to the right so far."
+              },
+              {
+                "at": 6,
+                "says": "It is 9 m from the start, but it has driven 15 m."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "steady-acceleration",
+      "title": "Steady acceleration",
+      "terms": ["Constant acceleration", "SUVAT", "Free fall", "Equations of motion"],
+      "text": "The acceleration is the slope of the velocity: how much it changes in each second. When it stays the same, the velocity is a straight line, and three equations answer every question. A falling ball is one of these, as long as air hardly matters.",
+      "facts": [
+        {
+          "math": "v = v_0 + at",
+          "means": "the velocity after a time"
+        },
+        {
+          "math": "x = x_0 + v_0 t + \\tfrac12 a t^2",
+          "means": "the position after a time"
+        },
+        {
+          "math": "v^2 = v_0^2 + 2a\\,\\Delta x",
+          "means": "for when the time is not known"
+        }
+      ],
+      "try": "Compare the signs of the velocity and the acceleration",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Speeding up",
+            "math": "v = 1 + 1.2t \\qquad a = 1.2",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 5.2,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(x + 0.6*x^2)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(x + 0.6*x^2) - 1.6", 0.45],
+                    ["(x + 0.6*x^2) + 1.6", 0.45],
+                    ["(x + 0.6*x^2) + 1.6", 1.15],
+                    ["(x + 0.6*x^2) + 0.95", 1.3],
+                    ["(x + 0.6*x^2) + 0.5", 2],
+                    ["(x + 0.6*x^2) - 0.8", 2],
+                    ["(x + 0.6*x^2) - 1.25", 1.3],
+                    ["(x + 0.6*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(x + 0.6*x^2) - 1.6", 0.45],
+                    ["(x + 0.6*x^2) + 1.6", 0.45],
+                    ["(x + 0.6*x^2) + 1.6", 1.15],
+                    ["(x + 0.6*x^2) + 0.95", 1.3],
+                    ["(x + 0.6*x^2) + 0.5", 2],
+                    ["(x + 0.6*x^2) - 0.8", 2],
+                    ["(x + 0.6*x^2) - 1.25", 1.3],
+                    ["(x + 0.6*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(x + 0.6*x^2) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(x + 0.6*x^2) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(x + 0.6*x^2) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(x + 0.6*x^2) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(x + 0.6*x^2)", 2.9],
+                    ["(x + 0.6*x^2) + 0.5*(1 + 1.2*x)", 2.9]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["(x + 0.6*x^2)", 4],
+                    ["(x + 0.6*x^2) + 2*(1.2)", 4]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "x + 0.6*x^2",
+                "bottom": 0,
+                "top": 22
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "1 + 1.2*x",
+                "bottom": 0,
+                "top": 8,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "1.2",
+                "bottom": -2.4,
+                "top": 2.4,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "Each second adds 1.2 m/s to the velocity."
+              }
+            ]
+          },
+          {
+            "name": "Braking",
+            "math": "v = 8 - 1.6t \\qquad a = -1.6",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 5.2,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(8*x - 0.8*x^2)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(8*x - 0.8*x^2) - 1.6", 0.45],
+                    ["(8*x - 0.8*x^2) + 1.6", 0.45],
+                    ["(8*x - 0.8*x^2) + 1.6", 1.15],
+                    ["(8*x - 0.8*x^2) + 0.95", 1.3],
+                    ["(8*x - 0.8*x^2) + 0.5", 2],
+                    ["(8*x - 0.8*x^2) - 0.8", 2],
+                    ["(8*x - 0.8*x^2) - 1.25", 1.3],
+                    ["(8*x - 0.8*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(8*x - 0.8*x^2) - 1.6", 0.45],
+                    ["(8*x - 0.8*x^2) + 1.6", 0.45],
+                    ["(8*x - 0.8*x^2) + 1.6", 1.15],
+                    ["(8*x - 0.8*x^2) + 0.95", 1.3],
+                    ["(8*x - 0.8*x^2) + 0.5", 2],
+                    ["(8*x - 0.8*x^2) - 0.8", 2],
+                    ["(8*x - 0.8*x^2) - 1.25", 1.3],
+                    ["(8*x - 0.8*x^2) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(8*x - 0.8*x^2) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(8*x - 0.8*x^2) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(8*x - 0.8*x^2) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(8*x - 0.8*x^2) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(8*x - 0.8*x^2)", 2.9],
+                    ["(8*x - 0.8*x^2) + 0.45*(8 - 1.6*x)", 2.9]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["(8*x - 0.8*x^2)", 4],
+                    ["(8*x - 0.8*x^2) + 2*(-1.6)", 4]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "8*x - 0.8*x^2",
+                "bottom": 0,
+                "top": 22
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "8 - 1.6*x",
+                "bottom": 0,
+                "top": 9,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "-1.6",
+                "bottom": -2.4,
+                "top": 2.4,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "The acceleration points back, so the velocity shrinks."
+              }
+            ]
+          },
+          {
+            "name": "Thrown up",
+            "math": "v = 14.7 - 9.8t \\qquad a = -9.8",
+            "time": {
+              "to": 3,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -4.6,
+              "to": 4.6,
+              "bottom": -2.6,
+              "top": 13.4,
+              "pieces": [
+                {
+                  "points": [
+                    [-4.6, 0],
+                    [4.6, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.4, 11.025],
+                    [2.4, 11.025]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "trail": [0, "14.7*x - 4.9*x^2"],
+                  "since": 0,
+                  "every": 0.25
+                },
+                {
+                  "center": [0, "14.7*x - 4.9*x^2"],
+                  "radius": 0.45,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, "14.7*x - 4.9*x^2"],
+                  "radius": 0.45
+                },
+                {
+                  "arrow": [
+                    [1.3, "14.7*x - 4.9*x^2"],
+                    [1.3, "14.7*x - 4.9*x^2 + 0.12*(14.7 - 9.8*x)"]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    [-1.3, "14.7*x - 4.9*x^2"],
+                    [-1.3, "14.7*x - 4.9*x^2 - 0.16*9.8"]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, 11.45],
+                  "side": "above",
+                  "text": "11 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Height",
+                "unit": "m",
+                "formula": "14.7*x - 4.9*x^2",
+                "bottom": 0,
+                "top": 13
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "14.7 - 9.8*x",
+                "bottom": -17,
+                "top": 17,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "-9.8",
+                "bottom": -13,
+                "top": 13,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "until": 1.5,
+                "text": "It rises, and loses 9.8 m/s in every second."
+              },
+              {
+                "text": "It falls, and still goes 9.8 m/s further down in every second."
+              }
+            ],
+            "moments": [
+              {
+                "at": 1.5,
+                "says": "At the top the velocity is zero, but the acceleration is still −9.8 m/s²."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "changing-acceleration",
+      "title": "Changing acceleration",
+      "terms": ["Variable acceleration", "Integrate acceleration", "Drag", "v dv = a dx"],
+      "text": "The three equations fail as soon as the acceleration changes. Then add it up strip by strip, as an integral. What you know about $a$ tells how to begin.",
+      "facts": [
+        {
+          "math": "a(t):\\quad v = v_0 + \\int a\\,dt",
+          "means": "it is given by the time"
+        },
+        {
+          "math": "a(v):\\quad dt = \\dfrac{dv}{a(v)}",
+          "means": "it is given by the velocity, as with drag"
+        },
+        {
+          "math": "a(x):\\quad v\\,dv = a\\,dx",
+          "means": "it is given by the place, as with a spring"
+        }
+      ],
+      "try": "Choose what the acceleration depends on",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Time",
+            "math": "a = 0.9t \\;\\Rightarrow\\; v = 0.45t^2 \\;\\Rightarrow\\; x = 0.15t^3",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 5.2,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(0.15*x^3)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(0.15*x^3) - 1.6", 0.45],
+                    ["(0.15*x^3) + 1.6", 0.45],
+                    ["(0.15*x^3) + 1.6", 1.15],
+                    ["(0.15*x^3) + 0.95", 1.3],
+                    ["(0.15*x^3) + 0.5", 2],
+                    ["(0.15*x^3) - 0.8", 2],
+                    ["(0.15*x^3) - 1.25", 1.3],
+                    ["(0.15*x^3) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.15*x^3) - 1.6", 0.45],
+                    ["(0.15*x^3) + 1.6", 0.45],
+                    ["(0.15*x^3) + 1.6", 1.15],
+                    ["(0.15*x^3) + 0.95", 1.3],
+                    ["(0.15*x^3) + 0.5", 2],
+                    ["(0.15*x^3) - 0.8", 2],
+                    ["(0.15*x^3) - 1.25", 1.3],
+                    ["(0.15*x^3) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(0.15*x^3) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.15*x^3) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(0.15*x^3) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.15*x^3) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(0.15*x^3)", 2.9],
+                    ["(0.15*x^3) + 0.32*(0.45*x^2)", 2.9]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["(0.15*x^3)", 4],
+                    ["(0.15*x^3) + 0.8*(0.9*x)", 4]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "0.15*x^3",
+                "bottom": 0,
+                "top": 21
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "0.45*x^2",
+                "bottom": 0,
+                "top": 13,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "0.9*x",
+                "bottom": 0,
+                "top": 5.5,
+                "line": "third"
+              }
+            ],
+            "shows": "area",
+            "says": [
+              {
+                "text": "It starts from rest at 0 m. The area under a is the velocity, and the area under v is the position."
+              }
+            ]
+          },
+          {
+            "name": "Velocity",
+            "math": "a = -0.5v \\;\\Rightarrow\\; v = 8e^{-0.5t}",
+            "time": {
+              "to": 8,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 5.2,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(16 - 16*exp(-0.5*x))", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(16 - 16*exp(-0.5*x)) - 1.6", 0.45],
+                    ["(16 - 16*exp(-0.5*x)) + 1.6", 0.45],
+                    ["(16 - 16*exp(-0.5*x)) + 1.6", 1.15],
+                    ["(16 - 16*exp(-0.5*x)) + 0.95", 1.3],
+                    ["(16 - 16*exp(-0.5*x)) + 0.5", 2],
+                    ["(16 - 16*exp(-0.5*x)) - 0.8", 2],
+                    ["(16 - 16*exp(-0.5*x)) - 1.25", 1.3],
+                    ["(16 - 16*exp(-0.5*x)) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(16 - 16*exp(-0.5*x)) - 1.6", 0.45],
+                    ["(16 - 16*exp(-0.5*x)) + 1.6", 0.45],
+                    ["(16 - 16*exp(-0.5*x)) + 1.6", 1.15],
+                    ["(16 - 16*exp(-0.5*x)) + 0.95", 1.3],
+                    ["(16 - 16*exp(-0.5*x)) + 0.5", 2],
+                    ["(16 - 16*exp(-0.5*x)) - 0.8", 2],
+                    ["(16 - 16*exp(-0.5*x)) - 1.25", 1.3],
+                    ["(16 - 16*exp(-0.5*x)) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(16 - 16*exp(-0.5*x)) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(16 - 16*exp(-0.5*x)) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(16 - 16*exp(-0.5*x)) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(16 - 16*exp(-0.5*x)) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(16 - 16*exp(-0.5*x))", 2.9],
+                    ["(16 - 16*exp(-0.5*x)) + 0.45*(8*exp(-0.5*x))", 2.9]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["(16 - 16*exp(-0.5*x))", 4],
+                    ["(16 - 16*exp(-0.5*x)) + 0.8*(-4*exp(-0.5*x))", 4]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "16 - 16*exp(-0.5*x)",
+                "bottom": 0,
+                "top": 18
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "8*exp(-0.5*x)",
+                "bottom": 0,
+                "top": 9,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "-4*exp(-0.5*x)",
+                "bottom": -4.8,
+                "top": 1,
+                "line": "third"
+              }
+            ],
+            "shows": "area",
+            "says": [
+              {
+                "until": 3,
+                "text": "It starts at 8 m/s. The faster it goes, the more it is held back."
+              },
+              {
+                "text": "The acceleration fades with the velocity. It comes close to 16 m and never passes it."
+              }
+            ]
+          },
+          {
+            "name": "Place",
+            "math": "a = -0.64x \\;\\Rightarrow\\; v^2 = 0.64\\,(8^2 - x^2)",
+            "time": {
+              "to": 7.8,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -14,
+              "to": 14,
+              "bottom": -1.9,
+              "top": 5.2,
+              "pieces": [
+                {
+                  "points": [
+                    [-14, 0],
+                    [14, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-8, 0],
+                    [-8, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [8, 0],
+                    [8, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(8*cos(0.8*x))", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(8*cos(0.8*x)) - 1.6", 0.45],
+                    ["(8*cos(0.8*x)) + 1.6", 0.45],
+                    ["(8*cos(0.8*x)) + 1.6", 1.15],
+                    ["(8*cos(0.8*x)) + 0.95", 1.3],
+                    ["(8*cos(0.8*x)) + 0.5", 2],
+                    ["(8*cos(0.8*x)) - 0.8", 2],
+                    ["(8*cos(0.8*x)) - 1.25", 1.3],
+                    ["(8*cos(0.8*x)) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(8*cos(0.8*x)) - 1.6", 0.45],
+                    ["(8*cos(0.8*x)) + 1.6", 0.45],
+                    ["(8*cos(0.8*x)) + 1.6", 1.15],
+                    ["(8*cos(0.8*x)) + 0.95", 1.3],
+                    ["(8*cos(0.8*x)) + 0.5", 2],
+                    ["(8*cos(0.8*x)) - 0.8", 2],
+                    ["(8*cos(0.8*x)) - 1.25", 1.3],
+                    ["(8*cos(0.8*x)) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(8*cos(0.8*x)) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(8*cos(0.8*x)) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(8*cos(0.8*x)) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(8*cos(0.8*x)) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(8*cos(0.8*x))", 2.9],
+                    ["(8*cos(0.8*x)) + 0.45*(-6.4*sin(0.8*x))", 2.9]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["(8*cos(0.8*x))", 4],
+                    ["(8*cos(0.8*x)) + 0.5*(-5.12*cos(0.8*x))", 4]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-8, -0.35],
+                  "side": "below",
+                  "text": "−8 m"
+                },
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [8, -0.35],
+                  "side": "below",
+                  "text": "8 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "8*cos(0.8*x)",
+                "bottom": -9.5,
+                "top": 9.5
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "-6.4*sin(0.8*x)",
+                "bottom": -8,
+                "top": 8,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "-5.12*cos(0.8*x)",
+                "bottom": -6.4,
+                "top": 6.4,
+                "line": "third"
+              }
+            ],
+            "shows": "area",
+            "says": [
+              {
+                "text": "Let go at 8 m, it is always pulled to the middle, and most at the ends."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "reading-the-graphs",
+      "title": "Reading the graphs",
+      "terms": ["Motion graphs", "Slowing down", "Deceleration"],
+      "text": "A negative acceleration does not always mean slowing down. Look at both signs: when the velocity and the acceleration point the same way, the car speeds up. When they point against each other, it slows down.",
+      "facts": [
+        {
+          "name": "Same signs",
+          "means": "speeding up, in either direction"
+        },
+        {
+          "name": "Opposite signs",
+          "means": "slowing down"
+        },
+        {
+          "name": "A graph that crosses zero",
+          "means": "the graph above it has a highest or a lowest place there"
+        }
+      ],
+      "try": "Compare the two arrows over the car",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "A drive",
+            "math": "v = 2.4\\,(t - 1)(t - 4) \\qquad a = 2.4\\,(2t - 5)",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 25,
+              "bottom": -1.9,
+              "top": 5.2,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [25, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 1.6", 0.45],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 1.6", 0.45],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 1.6", 1.15],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 0.95", 1.3],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 0.5", 2],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 0.8", 2],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 1.25", 1.3],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 1.6", 1.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 1.6", 0.45],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 1.6", 0.45],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 1.6", 1.15],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 0.95", 1.3],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 0.5", 2],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 0.8", 2],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 1.25", 1.3],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 1.6", 1.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) - 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "center": ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 0.9", 0.45],
+                  "radius": 0.42,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 0.9", 0.45],
+                  "radius": 0.42
+                },
+                {
+                  "arrow": [
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x)", 2.9],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 0.36*(2.4*x^2 - 12*x + 9.6)", 2.9]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x)", 4],
+                    ["(10 + 0.8*x^3 - 6*x^2 + 9.6*x) + 0.3*(4.8*x - 12)", 4]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Position",
+                "unit": "m",
+                "formula": "10 + 0.8*x^3 - 6*x^2 + 9.6*x",
+                "bottom": 0,
+                "top": 17
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "2.4*x^2 - 12*x + 9.6",
+                "bottom": -11.5,
+                "top": 11.5,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "4.8*x - 12",
+                "bottom": -14.5,
+                "top": 14.5,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "until": 1,
+                "text": "The arrows point against each other: it slows down."
+              },
+              {
+                "until": 2.5,
+                "text": "Both arrows point to the left: it speeds up, going back."
+              },
+              {
+                "until": 4,
+                "text": "The arrows point against each other: it slows down."
+              },
+              {
+                "text": "Both arrows point to the right: it speeds up."
+              }
+            ],
+            "moments": [
+              {
+                "at": 1,
+                "says": "The velocity is zero: it turns back, and the position is at its highest."
+              },
+              {
+                "at": 2.5,
+                "says": "The acceleration is zero: the velocity is at its lowest."
+              },
+              {
+                "at": 4,
+                "says": "The velocity is zero again: the position is at its lowest."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-throw",
+      "title": "A throw",
+      "terms": ["Projectile motion", "Parabola", "Trajectory", "Horizontal and vertical motion"],
+      "text": "Without air, a throw is two motions at once, and neither knows of the other. Across, nothing pushes, so the velocity stays the same. Up and down, the ball falls like any other. Only the time ties them together.",
+      "facts": [
+        {
+          "math": "x = v_0\\cos\\theta\\; t",
+          "means": "across, at a steady velocity. $\\theta$ is the angle of the throw"
+        },
+        {
+          "math": "y = v_0\\sin\\theta\\; t - \\tfrac12 g t^2",
+          "means": "up, with $a = -g$"
+        },
+        {
+          "math": "t = \\dfrac{2 v_0\\sin\\theta}{g}",
+          "means": "the time in the air, when it lands as high as it began"
+        }
+      ],
+      "try": "Follow the two dashed sides of the arrow",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "From the ground",
+            "math": "v_x = 8 \\qquad v_y = 9.8 - 9.8t",
+            "time": {
+              "to": 2,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -1.5,
+              "to": 20.5,
+              "bottom": -2.6,
+              "top": 6.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-1.5, 0],
+                    [20.5, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["8*x", "(9.8*x - 4.9*x^2)"],
+                  "since": 0,
+                  "every": 0.2
+                },
+                {
+                  "points": [
+                    ["8*x + 1.6", "(9.8*x - 4.9*x^2)"],
+                    ["8*x + 1.6", "(9.8*x - 4.9*x^2) + 0.2*(9.8 - 9.8*x)"],
+                    ["8*x", "(9.8*x - 4.9*x^2) + 0.2*(9.8 - 9.8*x)"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    ["8*x", "(9.8*x - 4.9*x^2)"],
+                    ["8*x + 1.6", "(9.8*x - 4.9*x^2) + 0.2*(9.8 - 9.8*x)"]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": ["8*x", "(9.8*x - 4.9*x^2)"],
+                  "radius": 0.32,
+                  "look": "filled"
+                },
+                {
+                  "center": ["8*x", "(9.8*x - 4.9*x^2)"],
+                  "radius": 0.32
+                }
+              ],
+              "labels": [
+                {
+                  "at": [8, 5.2],
+                  "side": "above",
+                  "text": "4.9 m"
+                },
+                {
+                  "at": [16, 0.7],
+                  "side": "right",
+                  "text": "16 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Velocity across",
+                "unit": "m/s",
+                "formula": "8",
+                "bottom": 0,
+                "top": 12,
+                "line": "first"
+              },
+              {
+                "name": "Velocity up",
+                "unit": "m/s",
+                "formula": "9.8 - 9.8*x",
+                "bottom": -12,
+                "top": 12,
+                "line": "first"
+              }
+            ],
+            "says": [
+              {
+                "until": 1,
+                "text": "It goes up slower and slower, but across at the same 8 m/s."
+              },
+              {
+                "text": "It comes down faster and faster, and still 8 m/s across."
+              }
+            ],
+            "moments": [
+              {
+                "at": 1,
+                "says": "At the top only the velocity up is zero. The ball still goes 8 m/s across."
+              }
+            ]
+          },
+          {
+            "name": "From a cliff",
+            "math": "v_x = 8 \\qquad v_y = -9.8t",
+            "time": {
+              "to": 2,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5.5,
+              "to": 21,
+              "bottom": -4.6,
+              "top": 21.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5.5, 0],
+                    [0, 0],
+                    [0, 19.6],
+                    [-5.5, 19.6]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-5.5, 0],
+                    [0, 0],
+                    [0, 19.6],
+                    [-5.5, 19.6]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [21, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["8*x", "(19.6 - 4.9*x^2)"],
+                  "since": 0,
+                  "every": 0.2
+                },
+                {
+                  "points": [
+                    ["8*x + 1.6", "(19.6 - 4.9*x^2)"],
+                    ["8*x + 1.6", "(19.6 - 4.9*x^2) + 0.2*(-9.8*x)"],
+                    ["8*x", "(19.6 - 4.9*x^2) + 0.2*(-9.8*x)"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    ["8*x", "(19.6 - 4.9*x^2)"],
+                    ["8*x + 1.6", "(19.6 - 4.9*x^2) + 0.2*(-9.8*x)"]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": ["8*x", "(19.6 - 4.9*x^2)"],
+                  "radius": 0.32,
+                  "look": "filled"
+                },
+                {
+                  "center": ["8*x", "(19.6 - 4.9*x^2)"],
+                  "radius": 0.32
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-2.75, 9.8],
+                  "side": "middle",
+                  "text": "19.6 m"
+                },
+                {
+                  "at": [16, 0.9],
+                  "side": "right",
+                  "text": "16 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Velocity across",
+                "unit": "m/s",
+                "formula": "8",
+                "bottom": 0,
+                "top": 12,
+                "line": "first"
+              },
+              {
+                "name": "Velocity up",
+                "unit": "m/s",
+                "formula": "-9.8*x",
+                "bottom": -22,
+                "top": 4,
+                "line": "first"
+              }
+            ],
+            "says": [
+              {
+                "text": "A ball that is only let go from the same height also lands after 2 s."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-best-angle",
+      "title": "The best angle",
+      "terms": ["Range of a projectile", "Maximum range", "45 degrees"],
+      "text": "The same throw at another angle. Low, the ball lands too soon. Steep, it hardly moves across. In between lies the angle that carries it furthest.",
+      "facts": [
+        {
+          "math": "R = \\dfrac{v_0^2 \\sin 2\\theta}{g}",
+          "means": "how far it lands, on level ground"
+        },
+        {
+          "name": "45°",
+          "means": "the furthest, since $\\sin 2\\theta$ is then 1"
+        },
+        {
+          "name": "Pairs",
+          "means": "30° and 60° land at the same place, and so do any two that add up to 90°"
+        }
+      ],
+      "try": "Turn the angle and look for the furthest landing",
+      "drawing": {
+        "kind": "choice",
+        "curves": [
+          {
+            "name": "14 m/s",
+            "curve": {
+              "formula": "20*sin(0.03490659*x)",
+              "math": "R = \\dfrac{14^2 \\sin 2\\theta}{9.8} = 20 \\sin 2\\theta",
+              "from": 5,
+              "to": 85,
+              "bottom": 0,
+              "top": 23
+            },
+            "start": 15,
+            "choice": {
+              "name": "Angle",
+              "unit": "°"
+            },
+            "result": {
+              "name": "Range",
+              "unit": "m"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -1.2,
+              "to": 22,
+              "bottom": -1.6,
+              "top": 11,
+              "pieces": [
+                {
+                  "points": [
+                    [-1.2, 0],
+                    [22, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["20*sin(2*(x*0.01745329))*0.0", "0.0*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.05", "1.9*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.1", "3.6*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.15", "5.1*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.2", "6.4*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.25", "7.5*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.3", "8.4*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.35", "9.1*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.4", "9.6*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.45", "9.9*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.5", "10.0*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.55", "9.9*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.6", "9.6*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.65", "9.1*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.7", "8.4*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.75", "7.5*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.8", "6.4*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.85", "5.1*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.9", "3.6*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*0.95", "1.9*sin((x*0.01745329))^2"],
+                    ["20*sin(2*(x*0.01745329))*1.0", "0.0*sin((x*0.01745329))^2"]
+                  ]
+                },
+                {
+                  "arrow": [
+                    [0, 0],
+                    ["3.6*cos((x*0.01745329))", "3.6*sin((x*0.01745329))"]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "center": ["20*sin(2*(x*0.01745329))", 0],
+                  "radius": 0.3,
+                  "look": "filled"
+                },
+                {
+                  "center": ["20*sin(2*(x*0.01745329))", 0],
+                  "radius": 0.3
+                }
+              ],
+              "labels": [
+                {
+                  "at": [20, 0],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "best": "At 45° it lands 20 m away, further than at any other angle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "motion-in-a-circle",
+      "title": "Motion in a circle",
+      "terms": [
+        "Centripetal acceleration",
+        "Circular motion",
+        "Tangential acceleration",
+        "Angular velocity"
+      ],
+      "text": "At a steady speed round a circle, the arrow of the velocity keeps its length but turns. A velocity that turns is changing, so there is an acceleration. It points to the centre.",
+      "facts": [
+        {
+          "math": "a_c = \\dfrac{v^2}{r}",
+          "means": "to the centre. It turns the velocity"
+        },
+        {
+          "math": "a_t = \\dfrac{dv}{dt}",
+          "means": "along the circle. It changes the speed"
+        },
+        {
+          "math": "v = \\omega r",
+          "means": "the speed, from the angle turned in each second"
+        }
+      ],
+      "try": "Compare where the red arrow points",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Steady speed",
+            "math": "a = \\dfrac{v^2}{r} = \\dfrac{3^2}{3} = 3",
+            "time": {
+              "to": 6.28,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -4,
+              "to": 4,
+              "bottom": -4.6,
+              "top": 4,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 3,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["3*cos(x)", "3*sin(x)"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "trail": ["3*cos(x)", "3*sin(x)"],
+                  "since": 0,
+                  "every": 0.5
+                },
+                {
+                  "arrow": [
+                    ["3*cos(x)", "3*sin(x)"],
+                    ["3*cos(x) - 0.55*(3)*sin(x)", "3*sin(x) + 0.55*(3)*cos(x)"]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["3*cos(x)", "3*sin(x)"],
+                    [
+                      "3*cos(x) - 0.5*(3)*cos(x) - 0.5*0*sin(x)",
+                      "3*sin(x) - 0.5*(3)*sin(x) + 0.5*0*cos(x)"
+                    ]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "center": ["3*cos(x)", "3*sin(x)"],
+                  "radius": 0.24,
+                  "look": "filled"
+                },
+                {
+                  "center": ["3*cos(x)", "3*sin(x)"],
+                  "radius": 0.24
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -4.1],
+                  "side": "middle",
+                  "text": "r = 3 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Speed",
+                "unit": "m/s",
+                "formula": "3",
+                "bottom": 0,
+                "top": 6,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "3",
+                "bottom": 0,
+                "top": 9.5,
+                "line": "third"
+              }
+            ],
+            "says": [
+              {
+                "text": "The acceleration points straight to the centre and only turns the velocity."
+              }
+            ]
+          },
+          {
+            "name": "Speeding up",
+            "math": "a = \\sqrt{a_c^2 + a_t^2} \\qquad a_t = 0.8",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -4,
+              "to": 4,
+              "bottom": -4.6,
+              "top": 4,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 3,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["3*cos(((x + 0.4*x^2)/3))", "3*sin(((x + 0.4*x^2)/3))"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "trail": ["3*cos(((x + 0.4*x^2)/3))", "3*sin(((x + 0.4*x^2)/3))"],
+                  "since": 0,
+                  "every": 0.5
+                },
+                {
+                  "arrow": [
+                    ["3*cos(((x + 0.4*x^2)/3))", "3*sin(((x + 0.4*x^2)/3))"],
+                    [
+                      "3*cos(((x + 0.4*x^2)/3)) - 0.4*(1 + 0.8*x)*sin(((x + 0.4*x^2)/3))",
+                      "3*sin(((x + 0.4*x^2)/3)) + 0.4*(1 + 0.8*x)*cos(((x + 0.4*x^2)/3))"
+                    ]
+                  ],
+                  "line": "first"
+                },
+                {
+                  "arrow": [
+                    ["3*cos(((x + 0.4*x^2)/3))", "3*sin(((x + 0.4*x^2)/3))"],
+                    [
+                      "3*cos(((x + 0.4*x^2)/3)) - 0.27*((1 + 0.8*x)^2/3)*cos(((x + 0.4*x^2)/3)) - 0.27*0.8*sin(((x + 0.4*x^2)/3))",
+                      "3*sin(((x + 0.4*x^2)/3)) - 0.27*((1 + 0.8*x)^2/3)*sin(((x + 0.4*x^2)/3)) + 0.27*0.8*cos(((x + 0.4*x^2)/3))"
+                    ]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "center": ["3*cos(((x + 0.4*x^2)/3))", "3*sin(((x + 0.4*x^2)/3))"],
+                  "radius": 0.24,
+                  "look": "filled"
+                },
+                {
+                  "center": ["3*cos(((x + 0.4*x^2)/3))", "3*sin(((x + 0.4*x^2)/3))"],
+                  "radius": 0.24
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -4.1],
+                  "side": "middle",
+                  "text": "r = 3 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Speed",
+                "unit": "m/s",
+                "formula": "1 + 0.8*x",
+                "bottom": 0,
+                "top": 6,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "sqrt(0.64 + ((1 + 0.8*x)^2/3)^2)",
+                "bottom": 0,
+                "top": 9.5,
+                "line": "third"
+              }
+            ],
+            "says": [
+              {
+                "until": 0.69,
+                "text": "At first most of the acceleration goes along the circle."
+              },
+              {
+                "text": "Soon turning needs far more than speeding up: it grows with the square of the speed."
+              }
+            ],
+            "moments": [
+              {
+                "at": 0.69,
+                "says": "Both parts are equally large, so the arrow points halfway between them."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-watchers",
+      "title": "Two watchers",
+      "terms": ["Relative velocity", "Reference frame", "Boat and river"],
+      "text": "The boat goes 2 m/s through the water, and the water goes 1.5 m/s past the bank. Someone on the bank sees both at once. Someone who drifts with the water sees only the boat.",
+      "facts": [
+        {
+          "math": "\\vec v = \\vec v_b + \\vec v_f",
+          "means": "seen from the bank: the boat through the water, and the flow, added as arrows"
+        },
+        {
+          "name": "Straight across",
+          "means": "aim against the flow, so that the two cancel along the river"
+        },
+        {
+          "name": "Shortest time",
+          "means": "aim straight over. The flow only carries the boat along"
+        }
+      ],
+      "try": "Choose who is watching",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "From the bank",
+            "math": "\\vec v = (0,\\,2) + (1.5,\\,0) = (1.5,\\,2)",
+            "time": {
+              "to": 6,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 14.5,
+              "bottom": -2,
+              "top": 16.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [14.5, 0],
+                    [14.5, 12],
+                    [-5, 12]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-5, 0],
+                    [14.5, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    [-5, 12],
+                    [14.5, 12]
+                  ]
+                },
+                {
+                  "points": [
+                    [-4, 0],
+                    [-4, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [-4, 12],
+                    [-4, 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 12],
+                    [0, 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [4, 0],
+                    [4, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [4, 12],
+                    [4, 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [8, 0],
+                    [8, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [8, 12],
+                    [8, 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [12, 0],
+                    [12, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [12, 12],
+                    [12, 12.9]
+                  ]
+                },
+                {
+                  "trail": ["1.5*x", "2*x"],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["1.5*x - 0.55", "2*x - 0.9"],
+                    ["1.5*x + 0.55", "2*x - 0.9"],
+                    ["1.5*x + 0.55", "2*x + 0.35"],
+                    ["1.5*x + 0.0", "2*x + 1.2"],
+                    ["1.5*x - 0.55", "2*x + 0.35"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["1.5*x + 0.0", "2*x + 2.5"],
+                    ["1.5*x + 1.875", "2*x + 2.5"],
+                    ["1.5*x + 1.875", "2*x + 0.0"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    ["1.5*x", "2*x"],
+                    ["1.5*x + 0.0", "2*x + 2.5"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["1.5*x", "2*x"],
+                    ["1.5*x + 1.875", "2*x + 0.0"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["1.5*x", "2*x"],
+                    ["1.5*x + 1.875", "2*x + 2.5"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Along the river",
+                "unit": "m",
+                "formula": "1.5*x",
+                "bottom": 0,
+                "top": 10.5
+              },
+              {
+                "name": "Across it",
+                "unit": "m",
+                "formula": "2*x",
+                "bottom": 0,
+                "top": 13.5
+              }
+            ],
+            "says": [
+              {
+                "text": "The two plain arrows add up to the blue one. The boat drifts 9 m on its way."
+              }
+            ]
+          },
+          {
+            "name": "From the water",
+            "math": "\\vec v = (0,\\,2)",
+            "time": {
+              "to": 6,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 14.5,
+              "bottom": -2,
+              "top": 16.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [14.5, 0],
+                    [14.5, 12],
+                    [-5, 12]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-5, 0],
+                    [14.5, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    [-5, 12],
+                    [14.5, 12]
+                  ]
+                },
+                {
+                  "points": [
+                    ["4.5 - 1.5*x", 0],
+                    ["4.5 - 1.5*x", -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    ["4.5 - 1.5*x", 12],
+                    ["4.5 - 1.5*x", 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    ["9 - 1.5*x", 0],
+                    ["9 - 1.5*x", -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    ["9 - 1.5*x", 12],
+                    ["9 - 1.5*x", 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    ["13.5 - 1.5*x", 0],
+                    ["13.5 - 1.5*x", -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    ["13.5 - 1.5*x", 12],
+                    ["13.5 - 1.5*x", 12.9]
+                  ]
+                },
+                {
+                  "trail": ["0", "2*x"],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["0 - 0.55", "2*x - 0.9"],
+                    ["0 + 0.55", "2*x - 0.9"],
+                    ["0 + 0.55", "2*x + 0.35"],
+                    ["0 + 0.0", "2*x + 1.2"],
+                    ["0 - 0.55", "2*x + 0.35"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["0", "2*x"],
+                    ["0 + 0.0", "2*x + 2.5"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Along the river",
+                "unit": "m",
+                "formula": "0",
+                "bottom": 0,
+                "top": 10.5
+              },
+              {
+                "name": "Across it",
+                "unit": "m",
+                "formula": "2*x",
+                "bottom": 0,
+                "top": 13.5
+              }
+            ],
+            "says": [
+              {
+                "text": "The boat goes straight over, and the banks glide back at 1.5 m/s."
+              }
+            ]
+          },
+          {
+            "name": "Aimed upstream",
+            "math": "\\vec v = (-1.5,\\,2) + (1.5,\\,0) = (0,\\,2)",
+            "time": {
+              "to": 6,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 14.5,
+              "bottom": -2,
+              "top": 16.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-5, 0],
+                    [14.5, 0],
+                    [14.5, 12],
+                    [-5, 12]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-5, 0],
+                    [14.5, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    [-5, 12],
+                    [14.5, 12]
+                  ]
+                },
+                {
+                  "points": [
+                    [-4, 0],
+                    [-4, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [-4, 12],
+                    [-4, 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, 12],
+                    [0, 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [4, 0],
+                    [4, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [4, 12],
+                    [4, 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [8, 0],
+                    [8, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [8, 12],
+                    [8, 12.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [12, 0],
+                    [12, -0.9]
+                  ]
+                },
+                {
+                  "points": [
+                    [12, 12],
+                    [12, 12.9]
+                  ]
+                },
+                {
+                  "trail": ["0", "2*x"],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["0 + 0.1", "2*x - 1.05"],
+                    ["0 + 0.98", "2*x - 0.39"],
+                    ["0 + 0.23", "2*x + 0.61"],
+                    ["0 - 0.72", "2*x + 0.96"],
+                    ["0 - 0.65", "2*x - 0.05"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["0 - 1.875", "2*x + 2.5"],
+                    ["0 + 0.0", "2*x + 2.5"],
+                    ["0 + 1.875", "2*x + 0.0"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    ["0", "2*x"],
+                    ["0 - 1.875", "2*x + 2.5"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["0", "2*x"],
+                    ["0 + 1.875", "2*x + 0.0"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["0", "2*x"],
+                    ["0 + 0.0", "2*x + 2.5"]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": []
+            },
+            "rows": [
+              {
+                "name": "Along the river",
+                "unit": "m",
+                "formula": "0",
+                "bottom": 0,
+                "top": 10.5
+              },
+              {
+                "name": "Across it",
+                "unit": "m",
+                "formula": "2*x",
+                "bottom": 0,
+                "top": 13.5
+              }
+            ],
+            "says": [
+              {
+                "text": "It points against the flow at 2.5 m/s through the water, and lands straight across."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Choose the graph or the equation that has what you know and what you look for. Open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "The graph shows the velocity of a cart in m/s over the time in s. How far from its start is it after $5$ s?",
+        "options": [
+          {
+            "text": "$5$ m",
+            "isRight": true,
+            "says": "Right. It goes 9 m forward and 4 m back."
+          },
+          {
+            "text": "$13$ m",
+            "says": "That is the distance on the road. The area below zero brings the cart back."
+          },
+          {
+            "text": "$30$ m",
+            "says": "That is the first velocity times the time, but the velocity changes all the way."
+          }
+        ],
+        "steps": [
+          "The velocity is zero at $t = 3$.",
+          "Up to there the area is $\\dfrac{6 \\cdot 3}{2} = 9$ m.",
+          "After it the area is $\\dfrac{4 \\cdot 2}{2} = 4$ m, below zero.",
+          "Together: $9 - 4 = 5$ m."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "6 - 2*x",
+            "math": "v = 6 - 2t",
+            "from": 0,
+            "to": 5,
+            "bottom": -5,
+            "top": 7
+          },
+          "marks": [3],
+          "isGiven": true
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "A ball is thrown straight up, and air hardly matters. What is its acceleration at the highest place?",
+        "options": [
+          {
+            "text": "Zero",
+            "says": "Only the velocity is zero there. If the acceleration were zero too, the ball would stay up."
+          },
+          {
+            "text": "$9.8$ m/s² down",
+            "isRight": true,
+            "says": "Right. Gravity does not take a break at the top."
+          },
+          {
+            "text": "$9.8$ m/s² up",
+            "says": "The ball is about to fall, so its velocity changes downwards."
+          }
+        ],
+        "steps": [
+          "The velocity is above zero before the top and below zero after it.",
+          "So it still changes while it passes zero, by $-9.8$ m/s in each second.",
+          "The acceleration is $9.8$ m/s² down, all the way."
+        ]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "Air holds a skydiver back with $a = -k v^2$. What is the unit of $k$?",
+        "options": [
+          {
+            "text": "$1/\\text{m}$",
+            "isRight": true,
+            "says": "Right. Both sides are then m/s²."
+          },
+          {
+            "text": "$1/\\text{s}$",
+            "says": "That fits $a = -kv$. Here the velocity is squared."
+          },
+          {
+            "text": "$\\text{m}$",
+            "says": "That is upside down. Divide the unit of $a$ by the unit of $v^2$."
+          }
+        ],
+        "steps": [
+          "Both sides of an equation have the same unit.",
+          "$k = \\dfrac{a}{v^2}$ has the unit $\\dfrac{\\text{m}/\\text{s}^2}{\\text{m}^2/\\text{s}^2}$.",
+          "The seconds cancel, and $\\dfrac{1}{\\text{m}}$ is left."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A car at $15$ m/s needs $20$ m to brake to a stop. How far does it need at $30$ m/s, with the same brakes?",
+        "options": [
+          {
+            "text": "$40$ m",
+            "says": "That only counts that braking takes twice as long. The car is also twice as fast in that time."
+          },
+          {
+            "text": "$80$ m",
+            "isRight": true,
+            "says": "Right. The distance goes with the square of the velocity."
+          },
+          {
+            "text": "$60$ m",
+            "says": "The velocity doubles, so its square is four times as large, not three."
+          }
+        ],
+        "steps": [
+          "The time is not known, so use $v^2 = v_0^2 + 2a\\,\\Delta x$ with $v = 0$.",
+          "The distance is $\\Delta x = \\dfrac{v_0^2}{2|a|}$.",
+          "$v_0$ is twice as large, so $v_0^2$ is four times as large.",
+          "$4 \\cdot 20 = 80$ m."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A cart starts at $x = 0$ with $v = 2$ m/s, and its acceleration is $a = 6t - 4$ in m/s². Where is it at $t = 2$ s?",
+        "options": [
+          {
+            "text": "$4$ m",
+            "isRight": true,
+            "says": "Right. Two integrals, and each brings its own start."
+          },
+          {
+            "text": "$0$ m",
+            "says": "The start velocity of 2 m/s is missing after the first integral."
+          },
+          {
+            "text": "$6$ m",
+            "says": "6 is the velocity at that time. One more integral gives the place."
+          }
+        ],
+        "steps": [
+          "$v = 2 + \\int_0^t (6s - 4)\\,ds = 3t^2 - 4t + 2$.",
+          "$x = \\int_0^t v\\,ds = t^3 - 2t^2 + 2t$.",
+          "At $t = 2$: $8 - 8 + 4 = 4$ m."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A boat turns off its engine at $10$ m/s, and the water slows it with $a = -0.2v$. How far does it drift?",
+        "options": [
+          {
+            "text": "$50$ m",
+            "isRight": true,
+            "says": "Right. The velocity never quite reaches zero, but the way still has an end."
+          },
+          {
+            "text": "$25$ m",
+            "says": "That uses the average of 10 and 0, which only holds for a steady acceleration."
+          },
+          {
+            "text": "Without end",
+            "says": "It never quite stops, but it goes slower and slower so quickly that the way adds up to a number."
+          }
+        ],
+        "steps": [
+          "The acceleration depends on the velocity, and a distance is asked for: use $v\\,dv = a\\,dx$.",
+          "$v\\,dv = -0.2v\\,dx$, so $dx = -5\\,dv$.",
+          "From $v = 10$ to $v = 0$: $\\Delta x = 5 \\cdot 10 = 50$ m."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A stone is thrown level at $12$ m/s from a cliff that is $45$ m high. How far from its foot does it land? Take $g = 10$ m/s².",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -9,
+            "to": 43,
+            "bottom": -6,
+            "top": 52,
+            "pieces": [
+              {
+                "points": [
+                  [-9, 0],
+                  [0, 0],
+                  [0, 45],
+                  [-9, 45]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-9, 0],
+                  [0, 0],
+                  [0, 45],
+                  [-9, 45]
+                ],
+                "isClosed": true
+              },
+              {
+                "points": [
+                  [0, 0],
+                  [43, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [0.0, 45.0],
+                  [2.4, 44.8],
+                  [4.8, 44.2],
+                  [7.2, 43.2],
+                  [9.6, 41.8],
+                  [12.0, 40.0],
+                  [14.4, 37.8],
+                  [16.8, 35.2],
+                  [19.2, 32.2],
+                  [21.6, 28.8],
+                  [24.0, 25.0],
+                  [26.4, 20.8],
+                  [28.8, 16.2],
+                  [31.2, 11.2],
+                  [33.6, 5.8],
+                  [36.0, 0.0]
+                ],
+                "look": "dashed"
+              },
+              {
+                "arrow": [
+                  [0, 45],
+                  [10, 45]
+                ],
+                "line": "first"
+              }
+            ],
+            "labels": [
+              {
+                "at": [0, 22],
+                "side": "right",
+                "text": "45 m"
+              },
+              {
+                "at": [10, 45],
+                "side": "right",
+                "text": "12 m/s"
+              },
+              {
+                "at": [18, 0],
+                "side": "below",
+                "text": "?"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$36$ m",
+            "isRight": true,
+            "says": "Right. The fall takes 3 s, and the stone goes 12 m across in each."
+          },
+          {
+            "text": "$54$ m",
+            "says": "The fall was timed with $h/g$. The height grows with the square of the time."
+          },
+          {
+            "text": "$108$ m",
+            "says": "The time is 3 s, not 9 s. A root is missing."
+          }
+        ],
+        "steps": [
+          "Up and down first: $45 = \\tfrac12 \\cdot 10 \\cdot t^2$.",
+          "$t^2 = 9$, so $t = 3$ s.",
+          "Across: $x = 12 \\cdot 3 = 36$ m."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A ball leaves the ground with $16$ m/s across and $12$ m/s up. A wall stands $24$ m away. How high is the ball when it gets there? Take $g = 10$ m/s².",
+        "options": [
+          {
+            "text": "$7.2$ m",
+            "says": "That is its highest place. The ball has passed it, and is on its way down."
+          },
+          {
+            "text": "$6.75$ m",
+            "isRight": true,
+            "says": "Right. It is at the wall after 1.5 s."
+          },
+          {
+            "text": "$18$ m",
+            "says": "That is without gravity. Take off $\\tfrac12 g t^2$."
+          }
+        ],
+        "steps": [
+          "Across: $24 = 16t$, so $t = 1.5$ s.",
+          "Up: $y = 12 \\cdot 1.5 - \\tfrac12 \\cdot 10 \\cdot 1.5^2$.",
+          "$y = 18 - 11.25 = 6.75$ m."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A car goes round a bend with a radius of $50$ m. Its speed is $10$ m/s and grows by $1.5$ m/s in each second. How large is its acceleration?",
+        "options": [
+          {
+            "text": "$2.5$ m/s²",
+            "isRight": true,
+            "says": "Right. The two parts stand at a right angle."
+          },
+          {
+            "text": "$3.5$ m/s²",
+            "says": "The two parts point in different directions, so they do not simply add up."
+          },
+          {
+            "text": "$2$ m/s²",
+            "says": "That is only the part to the centre. The speed grows too."
+          }
+        ],
+        "steps": [
+          "To the centre: $a_c = \\dfrac{v^2}{r} = \\dfrac{100}{50} = 2$ m/s².",
+          "Along the bend: $a_t = 1.5$ m/s².",
+          "They stand at a right angle: $a = \\sqrt{2^2 + 1.5^2} = 2.5$ m/s²."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A river is $80$ m wide and flows at $3$ m/s. A boat does $5$ m/s through the water and has to land straight across. How long does it take?",
+        "options": [
+          {
+            "text": "$16$ s",
+            "says": "That is the time when it aims straight over. Then the flow carries it along."
+          },
+          {
+            "text": "$20$ s",
+            "isRight": true,
+            "says": "Right. Only a part of 4 m/s is left to go across."
+          },
+          {
+            "text": "$10$ s",
+            "says": "The velocities do not add up like numbers. They are arrows."
+          }
+        ],
+        "steps": [
+          "The boat has to undo the flow, so its velocity needs a part of $3$ m/s upstream.",
+          "What is left across: $\\sqrt{5^2 - 3^2} = 4$ m/s.",
+          "$t = \\dfrac{80}{4} = 20$ s."
+        ]
+      }
+    ]
+  }
+}
