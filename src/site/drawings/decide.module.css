@@ -1,0 +1,104 @@
+/* The time that one question takes. */
+.asked,
+.ways,
+.says {
+  --beat: 420ms;
+}
+
+.asked {
+  min-height: 48px;
+  font: var(--type-title);
+}
+
+.ways {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.ways li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) max-content;
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 56px;
+  color: var(--color-ink-muted);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ways b {
+  font: var(--type-ui);
+}
+
+.ways i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+}
+
+.ways [data-answer] svg {
+  animation: answer 260ms var(--ease) calc(var(--index) * var(--beat) + 200ms) backwards;
+}
+
+.ways [data-answer='yes'] {
+  color: var(--color-ink);
+  animation: ask 260ms var(--ease) calc(var(--index) * var(--beat) + 200ms) backwards;
+}
+
+.ways [data-answer='yes'] i {
+  color: var(--color-canvas);
+  background: var(--color-ink);
+  box-shadow: none;
+  animation: fill 260ms var(--ease) calc(var(--index) * var(--beat) + 200ms) backwards;
+}
+
+.says {
+  min-height: 72px;
+  margin-top: var(--space-6);
+  animation: tell 560ms var(--ease) calc(var(--stop) * var(--beat) + 480ms) backwards;
+}
+
+@media (width < 768px) {
+  .ways li {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 0 var(--space-4);
+    padding-block: var(--space-2);
+  }
+
+  .ways i {
+    grid-row: 1 / 3;
+  }
+
+  .ways b {
+    grid-column: 2;
+  }
+}
+
+@keyframes answer {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes ask {
+  from {
+    color: var(--color-ink-muted);
+  }
+}
+
+@keyframes fill {
+  from {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  }
+}
+
+@keyframes tell {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
