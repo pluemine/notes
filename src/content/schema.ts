@@ -1,12 +1,13 @@
 import { z } from 'zod';
+import { chapterSchema } from './chapter';
+import { findSource, practicesOf } from './find';
+import { id, text } from './text';
 
 /**
  * The one definition of every content file. The types and the check at build time both come from
  * here, so they cannot drift apart.
  */
 
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use small letters, numbers and hyphens');
-const text = z.string().trim().min(1, 'Must not be empty');
 const link = z.url({ protocol: /^https$/, error: 'Must be a full https address' });
 
 export const fieldColors = ['red', 'pink', 'violet', 'blue', 'gray'] as const;
@@ -43,6 +44,10 @@ const subject = z.strictObject({
   field: id,
   /** Its place among the subjects of the same group and field, from 1. */
   order: z.int().positive(),
+  /** One sentence on what the subject is about. */
+  summary: text,
+  /** In the order they are read. */
+  chapters: z.array(chapterSchema).min(1, 'Needs a file in chapters/'),
 });
 
 const isRepeated = (items: string[], index: number) => items.indexOf(items[index] ?? '') < index;
@@ -90,6 +95,17 @@ export const contentSchema = z
       if (isRepeated(places, index)) {
         report(['subjects', index, 'order'], 'Another subject has the same place');
       }
+      const chapterIds = item.chapters.map((chapter) => chapter.id);
+      item.chapters.forEach((chapter, place) => {
+        if (isRepeated(chapterIds, place)) {
+          report(['subjects', index, 'chapters', place, 'id'], `"${chapter.id}" is used twice`);
+        }
+        for (const { from } of practicesOf(chapter).flatMap(({ questions }) => questions)) {
+          if (from !== undefined && !findSource(item, from)) {
+            report(['subjects', index, 'chapters', place], `"${from}" is not a part of a chapter`);
+          }
+        }
+      });
     });
   });
 
