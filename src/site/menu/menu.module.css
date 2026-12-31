@@ -48,7 +48,7 @@
 }
 
 /* Rows stand close together, so the mark of the focus stays inside each. */
-:is(.control, .row, .logo):focus-visible {
+:is(.control, .row, .leaf, .logo):focus-visible {
   outline-offset: -1px;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .panel {
-  width: 288px;
+  width: var(--panel-width);
   height: 100%;
   background: var(--color-canvas);
   border-right: 1px solid var(--color-line);
@@ -90,8 +90,49 @@
   }
 }
 
+/* The names beside the page. There is no veil, and the page can be used. */
+.dialog[data-docked='true'] {
+  position: fixed;
+  z-index: 6;
+  inset: 0 auto 0 0;
+  width: var(--panel-width);
+  background: none;
+  /* The panel folds first, and then the strip below it shows. */
+  transition:
+    opacity 120ms linear calc(var(--duration-move) - 120ms),
+    display var(--duration-move) allow-discrete;
+}
+
+.dialog[data-docked='true'][open] {
+  opacity: 1;
+  transition: none;
+}
+
+@starting-style {
+  .dialog[data-docked='true'][open] {
+    opacity: 1;
+  }
+}
+
+/* It is there when the page opens, and moves only when it is folded or unfolded. */
+.dialog[data-docked='true']:not([data-moves='true']) .panel {
+  transition: none;
+}
+
+@media (width < 1280px) {
+  .dialog[data-docked='true'] {
+    display: none;
+  }
+}
+
 .top {
   display: flex;
+}
+
+/* Beside the page the name comes first, above the names of the subjects. */
+.top .logo:first-child {
+  flex: 1;
+  padding-left: var(--space-3);
 }
 
 .row {
@@ -144,6 +185,89 @@
   rotate: 180deg;
 }
 
+/*
+ * The chapters of the subject that is open hang on a line below its dot, and the parts of the
+ * chapter that is open hang on a line below its name.
+ */
+/* A folded list has no height and cannot be reached. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-move) var(--ease-both),
+    opacity calc(var(--duration-move) * 0.6) var(--ease-both),
+    visibility 0s var(--duration-move);
+}
+
+.fold[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--duration-move) var(--ease-both),
+    opacity var(--duration-move) var(--ease-both),
+    visibility 0s;
+}
+
+.fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.branch {
+  padding-left: 21.5px;
+  margin: var(--space-1) 0 var(--space-2) 21.5px;
+  border-left: 1px solid var(--color-line);
+}
+
+.branch .branch {
+  padding-left: var(--space-4);
+  margin-left: 0;
+}
+
+.leaf {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--control-size);
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+  transition: color var(--duration-move) var(--ease-both);
+}
+
+.leaf[aria-current] {
+  color: var(--color-ink);
+}
+
+/* The mark on the line fades in beside the part that is on the screen. */
+.branch .branch .leaf::before {
+  position: absolute;
+  inset-block: 7px;
+  left: calc(var(--space-4) * -1 - 1px);
+  width: 1px;
+  content: '';
+  background: var(--color-ink);
+  opacity: 0;
+  scale: 1 0;
+  transition:
+    scale var(--duration-move) var(--ease-both),
+    opacity var(--duration-move) var(--ease-both);
+}
+
+.branch .branch .leaf[aria-current]::before {
+  opacity: 1;
+  scale: none;
+}
+
+/* With a mouse the rows can stand closer together. */
+@media (width >= 1280px) and (pointer: fine) {
+  .leaf {
+    min-height: 34px;
+  }
+}
+
 .dot {
   flex: none;
   width: 9px;
@@ -162,14 +286,23 @@
     width: auto;
     height: var(--bar-height);
     padding-block: 0;
-    background: color-mix(in oklab, var(--color-canvas) 92%, transparent);
+    background: var(--color-canvas);
     border-top: 1px solid var(--color-line);
     border-right: 0;
-    backdrop-filter: blur(20px);
   }
 
   .strip .logo {
     display: inline-flex;
+  }
+
+  /* Beside the bar of a chapter there is only room for the button. */
+  :global(body:has([data-dock])) .strip {
+    right: auto;
+    width: 72px;
+  }
+
+  :global(body:has([data-dock])) .strip .logo {
+    display: none;
   }
 
   /* The bar goes on in the panel, so its button and its line stay where they are. */

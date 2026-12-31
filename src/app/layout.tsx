@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { arrangeMaps } from '@/content/arrange';
+import { placesOf } from '@/content/find';
 import { getContent } from '@/content/read';
-import { hrefOfSubject } from '@/site/addresses';
+import { hrefOfChapter, hrefOfSubject } from '@/site/addresses';
 import { Menu } from '@/site/menu/menu';
 import { socialPicture } from '@/site/social-picture';
 import { fontVariables } from '@/ui/fonts';
@@ -36,6 +37,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         href: hrefOfSubject(subject.id),
         name: subject.name,
         color: field.color,
+        chapters: subject.chapters.map((chapter) => ({
+          href: hrefOfChapter(subject.id, chapter.id),
+          name: chapter.name,
+          places: placesOf(chapter),
+        })),
       })),
     })),
   );
