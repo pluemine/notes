@@ -1,0 +1,194 @@
+/* All numbers stay on one line, a little smaller where there is less room. */
+.numbers {
+  display: flex;
+  gap: clamp(4px, 1%, 8px);
+}
+
+.numbers li {
+  flex: 0 1 var(--control-size);
+}
+
+.numbers button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  font: var(--type-ui);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+}
+
+.numbers button[aria-current] {
+  color: var(--color-canvas);
+  background: var(--color-ink);
+  box-shadow: none;
+}
+
+.question {
+  max-width: 760px;
+  animation: arrive var(--duration-move) var(--ease) both;
+}
+
+.level {
+  display: flex;
+  gap: var(--space-4);
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.question h3 {
+  margin-top: var(--space-2);
+  font: var(--type-title);
+  letter-spacing: var(--tracking-title);
+}
+
+.options {
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.options button {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+}
+
+.options [data-result] .mark {
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+
+.options [data-result='right'] .mark {
+  color: var(--color-canvas);
+  background: var(--color-ink);
+}
+
+.says {
+  min-height: 56px;
+  padding-top: var(--space-4);
+}
+
+/* The room for the words is kept until the steps come. */
+.says:empty:has(+ .steps:not(:empty)) {
+  min-height: 0;
+  padding-top: 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* A long formula goes on in the next line, after a sign such as `=`. */
+.steps :global(.katex) {
+  white-space: normal;
+}
+
+/* Fractions on two lines keep a little air between them. */
+.steps :global(.katex-base) {
+  margin-block: var(--space-1);
+}
+
+.steps:not(:empty) {
+  margin-block: var(--space-4) var(--space-6);
+}
+
+.steps li {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+  animation: arrive var(--duration-move) var(--ease) both;
+}
+
+.steps b {
+  flex: none;
+  width: 24px;
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.steps li span {
+  min-width: 0;
+}
+
+.graph {
+  margin-block: var(--space-6);
+  animation: arrive var(--duration-move) var(--ease) both;
+}
+
+.graph figcaption {
+  margin-bottom: var(--space-3);
+  color: var(--color-ink-secondary);
+}
+
+.graph .plot {
+  height: 260px;
+}
+
+.curve {
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.graph .area {
+  fill: var(--color-blue);
+  fill-opacity: 0.18;
+}
+
+.picture {
+  --figure-height: 200px;
+
+  margin-top: var(--space-6);
+}
+
+.source {
+  margin-bottom: var(--space-4);
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+  animation: arrive var(--duration-move) var(--ease) both;
+}
+
+.source a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: var(--control-size);
+}
+
+.sourceName {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--color-ink);
+}
+
+/* Each one is as wide as the question, and the way on is always the last. */
+.buttons {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}

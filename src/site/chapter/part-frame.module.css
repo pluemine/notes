@@ -1,0 +1,68 @@
+/* Every part starts at the same height, so the title stays in its place from part to part. */
+.part {
+  padding-block: var(--space-12) var(--space-6);
+  outline: none;
+}
+
+@media (width >= 768px) {
+  .part {
+    padding-top: clamp(32px, 9svh, 110px);
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.words h2 {
+  font: var(--type-headline);
+  letter-spacing: var(--tracking-headline);
+}
+
+.words > p {
+  margin-top: var(--space-5);
+  color: var(--color-ink-secondary);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--space-4);
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.facts li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  padding-block: var(--space-2);
+  font: var(--type-ui);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.facts li > :last-child {
+  color: var(--color-ink-secondary);
+}
+
+.words .hint {
+  margin-top: var(--space-6);
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+@media (width >= 1024px) {
+  .columns {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: clamp(280px, 33%, 440px) minmax(0, 1fr);
+    column-gap: clamp(40px, 5vw, 88px);
+  }
+
+  .words {
+    grid-row: 1;
+    grid-column: 1;
+  }
+}
