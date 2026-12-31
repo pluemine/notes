@@ -29,19 +29,45 @@ function readSubjects(directory: string): object[] {
         throw new Error(`${file}: must hold one object`);
       }
       if ('id' in subject) throw new Error(`${file}, id: comes from the name of the folder`);
-      return { ...subject, id };
+      return { ...subject, id, chapters: readChapters(directory, `subjects/${id}/chapters`) };
+    });
+}
+
+/** Every chapter is a file such as `01-limits.json`. The number sets the order, the rest the id. */
+function readChapters(directory: string, folder: string): object[] {
+  if (!existsSync(join(directory, folder))) return [];
+  return readdirSync(join(directory, folder))
+    .filter((name) => !name.startsWith('.'))
+    .sort()
+    .map((name) => {
+      const file = `${folder}/${name}`;
+      const [, id] = /^\d\d-(.+)\.json$/.exec(name) ?? [];
+      if (id === undefined) throw new Error(`${file}: must have a name such as 01-limits.json`);
+      const chapter = readJson(directory, file);
+      if (typeof chapter !== 'object' || chapter === null) {
+        throw new Error(`${file}: must hold one object`);
+      }
+      if ('id' in chapter) throw new Error(`${file}, id: comes from the name of the file`);
+      return { ...chapter, id };
     });
 }
 
 /** Names the file and the field of a mistake: `subjects/calculus/subject.json, field: …`. */
 function describe(issue: z.core.$ZodIssue, subjects: object[]): string {
-  const [list, ...path] = issue.path;
-  const [index, ...field] = path;
+  const [list, index, ...rest] = issue.path;
   const subject = list === 'subjects' && typeof index === 'number' ? subjects[index] : undefined;
-  const where =
-    subject && 'id' in subject
-      ? [`subjects/${String(subject.id)}/subject.json`, ...field]
-      : [`${String(list)}.json`, ...path];
+  const [field, place, ...inside] = rest;
+  let where = [`${String(list)}.json`, ...issue.path.slice(1)];
+  if (subject && 'id' in subject) {
+    const folder = `subjects/${String(subject.id)}`;
+    const chapters =
+      'chapters' in subject && Array.isArray(subject.chapters) ? subject.chapters : [];
+    const chapter: unknown = typeof place === 'number' ? chapters[place] : undefined;
+    where =
+      field === 'chapters' && typeof chapter === 'object' && chapter !== null && 'id' in chapter
+        ? [`${folder}/chapters/${String(chapter.id)}`, ...inside]
+        : [`${folder}/subject.json`, ...rest];
+  }
   return `${where.map(String).join(', ')}: ${issue.message}`;
 }
 

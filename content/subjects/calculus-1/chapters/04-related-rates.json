@@ -1,0 +1,1771 @@
+{
+  "name": "Related rates",
+  "question": "When one size changes with time, how fast does the other one change?",
+  "parts": [
+    {
+      "id": "linked-rates",
+      "title": "Linked rates",
+      "terms": ["Related rates", "Rate of change"],
+      "text": "A ripple spreads and its radius grows by the same 0.5 m every second. The area grows too, but more and more each second. One equation ties the two sizes, so it also ties their rates.",
+      "facts": [
+        {
+          "name": "Rate",
+          "means": "how fast a size changes in time, such as $\\dfrac{dr}{dt}$. It is the slope of its graph over time"
+        },
+        {
+          "name": "Chain rule",
+          "means": "a size that changes brings its own rate: the derivative of $r^2$ over time is $2r\\,\\dfrac{dr}{dt}$"
+        }
+      ],
+      "try": "Choose a shape, then move the time",
+      "drawing": {
+        "kind": "motion",
+        "curves": [
+          {
+            "name": "Ripple",
+            "curve": {
+              "formula": "3.14159265*(0.5 + 0.5*x)^2",
+              "math": "A = \\pi r^2 \\qquad \\dfrac{dA}{dt} = 2\\pi r\\,\\dfrac{dr}{dt}",
+              "from": 0,
+              "to": 7,
+              "bottom": 0,
+              "top": 56
+            },
+            "time": "s",
+            "asked": {
+              "name": "Area",
+              "unit": "m²"
+            },
+            "figure": {
+              "from": -4.6,
+              "to": 4.6,
+              "bottom": -4.3,
+              "top": 5.4,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": "0.5 + 0.5*x",
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": "0.5 + 0.5*x"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["0.5 + 0.5*x", 0]
+                  ],
+                  "look": "dashed"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, "0.5 + 0.5*x"],
+                  "side": "above",
+                  "text": "r =",
+                  "value": "0.5 + 0.5*x",
+                  "unit": "m"
+                }
+              ]
+            },
+            "moment": {
+              "at": 3,
+              "says": "At r = 2 m the rate is 2π × 2 × 0.5 = 6.28 m²/s."
+            }
+          },
+          {
+            "name": "Cube",
+            "curve": {
+              "formula": "(1 + 0.5*x)^3",
+              "math": "V = s^3 \\qquad \\dfrac{dV}{dt} = 3s^2\\,\\dfrac{ds}{dt}",
+              "from": 0,
+              "to": 6,
+              "bottom": 0,
+              "top": 70
+            },
+            "time": "s",
+            "asked": {
+              "name": "Volume",
+              "unit": "cm³"
+            },
+            "figure": {
+              "from": -0.6,
+              "to": 6.4,
+              "bottom": -0.9,
+              "top": 6.7,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    ["1 + 0.5*x", 0],
+                    ["1 + 0.5*x", "1 + 0.5*x"],
+                    [0, "1 + 0.5*x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["1 + 0.5*x", 0],
+                    ["1 + 0.5*x", "1 + 0.5*x"],
+                    [0, "1 + 0.5*x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0, "1 + 0.5*x"],
+                    ["0.4*(1 + 0.5*x)", "1 + 0.5*x + 0.4*(1 + 0.5*x)"],
+                    ["1 + 0.5*x + 0.4*(1 + 0.5*x)", "1 + 0.5*x + 0.4*(1 + 0.5*x)"],
+                    ["1 + 0.5*x + 0.4*(1 + 0.5*x)", "0.4*(1 + 0.5*x)"],
+                    ["1 + 0.5*x", 0]
+                  ]
+                },
+                {
+                  "points": [
+                    ["1 + 0.5*x", "1 + 0.5*x"],
+                    ["1 + 0.5*x + 0.4*(1 + 0.5*x)", "1 + 0.5*x + 0.4*(1 + 0.5*x)"]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["(1 + 0.5*x)/2", 0],
+                  "side": "below",
+                  "text": "s =",
+                  "value": "1 + 0.5*x",
+                  "unit": "cm"
+                },
+                {
+                  "at": ["(1 + 0.5*x + 2*0.4*(1 + 0.5*x))/2", "1 + 0.5*x + 0.4*(1 + 0.5*x)"],
+                  "side": "above",
+                  "text": "+0.5 cm/s"
+                }
+              ]
+            },
+            "moment": {
+              "at": 2,
+              "says": "At s = 2 cm the rate is 3 × 2² × 0.5 = 6 cm³/s."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-ladder-that-slides",
+      "title": "A ladder that slides",
+      "terms": ["Ladder problem"],
+      "text": "The foot of a 10 m ladder slides away at a steady 1 m/s, but the top goes down faster and faster. Three steps find its speed.",
+      "facts": [
+        {
+          "name": "Equation",
+          "means": "tie the sizes together. Only one that never changes, such as 10, is a number yet"
+        },
+        {
+          "name": "Rates",
+          "means": "take the derivative of both sides over time"
+        },
+        {
+          "name": "Numbers",
+          "means": "put them in last, for the moment asked about"
+        }
+      ],
+      "try": "Choose what to follow, then slide the foot",
+      "drawing": {
+        "kind": "motion",
+        "curves": [
+          {
+            "name": "Top",
+            "curve": {
+              "formula": "sqrt(100 - (2 + x)^2)",
+              "math": "x^2 + y^2 = 10^2 \\qquad 2x\\,\\dfrac{dx}{dt} + 2y\\,\\dfrac{dy}{dt} = 0",
+              "from": 0,
+              "to": 7.2,
+              "bottom": 0,
+              "top": 10.5
+            },
+            "time": "s",
+            "asked": {
+              "name": "Height",
+              "unit": "m"
+            },
+            "figure": {
+              "from": -3.4,
+              "to": 11,
+              "bottom": -1.6,
+              "top": 10.8,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [0, 10.6]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [10.6, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, "sqrt(100 - (2 + x)^2)"],
+                    ["2 + x", 0]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, "sqrt(100 - (2 + x)^2)/2"],
+                  "side": "left",
+                  "text": "y =",
+                  "value": "sqrt(100 - (2 + x)^2)"
+                },
+                {
+                  "at": ["(2 + x)/2", 0],
+                  "side": "below",
+                  "text": "x =",
+                  "value": "2 + x"
+                },
+                {
+                  "at": ["(2 + x)/2", "sqrt(100 - (2 + x)^2)/2"],
+                  "side": "right",
+                  "text": "10 m"
+                }
+              ]
+            },
+            "moment": {
+              "at": 4,
+              "says": "At x = 6 and y = 8 the rate is −6 × 1 ÷ 8 = −0.75 m/s."
+            }
+          },
+          {
+            "name": "Angle",
+            "curve": {
+              "formula": "atan(sqrt(100 - (2 + x)^2) / (2 + x))",
+              "math": "\\cos\\theta = \\dfrac{x}{10} \\qquad -\\sin\\theta\\,\\dfrac{d\\theta}{dt} = \\dfrac{1}{10}\\,\\dfrac{dx}{dt}",
+              "from": 0,
+              "to": 7.2,
+              "bottom": 0,
+              "top": 1.6
+            },
+            "time": "s",
+            "asked": {
+              "name": "Angle",
+              "unit": "rad"
+            },
+            "figure": {
+              "from": -3.4,
+              "to": 11,
+              "bottom": -1.6,
+              "top": 10.8,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [0, 10.6]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [10.6, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, "sqrt(100 - (2 + x)^2)"],
+                    ["2 + x", 0]
+                  ]
+                },
+                {
+                  "center": ["2 + x", 0],
+                  "radius": 1.6,
+                  "from": "180 - 57.2957795*atan(sqrt(100 - (2 + x)^2) / (2 + x))",
+                  "to": 180
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["(2 + x)/2", 0],
+                  "side": "below",
+                  "text": "x =",
+                  "value": "2 + x"
+                },
+                {
+                  "at": ["(2 + x)/2", "sqrt(100 - (2 + x)^2)/2"],
+                  "side": "right",
+                  "text": "θ =",
+                  "value": "57.2957795*atan(sqrt(100 - (2 + x)^2) / (2 + x))",
+                  "unit": "°"
+                }
+              ]
+            },
+            "moment": {
+              "at": 4,
+              "says": "At x = 6 the sine is 0.8, so the rate is −0.1 ÷ 0.8 = −0.125 rad/s."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-tank-that-fills",
+      "title": "A tank that fills",
+      "terms": ["Water tank", "Cone tank"],
+      "text": "Water runs in at a steady 2 m³ a minute. In a cone it spreads over a wider and wider surface, so the level goes up more and more slowly.",
+      "facts": [
+        {
+          "name": "Tie",
+          "means": "the water has the same shape as the tank: $\\dfrac{r}{h} = \\dfrac{2}{6}$, so $r = \\dfrac{h}{3}$ and only $h$ is left"
+        },
+        {
+          "name": "Surface",
+          "means": "the volume changes by the surface times the change of the level: $\\dfrac{dV}{dt} = \\pi r^2\\,\\dfrac{dh}{dt}$"
+        }
+      ],
+      "try": "Choose a tank with some water in it, then move the time",
+      "drawing": {
+        "kind": "motion",
+        "curves": [
+          {
+            "name": "Fills",
+            "curve": {
+              "formula": "cbrt(1 + 17.18873*x)",
+              "math": "V = \\dfrac{\\pi}{27}h^3 \\qquad \\dfrac{dV}{dt} = \\dfrac{\\pi h^2}{9}\\,\\dfrac{dh}{dt}",
+              "from": 0,
+              "to": 11.29,
+              "bottom": 0,
+              "top": 6.4
+            },
+            "time": "min",
+            "asked": {
+              "name": "Level",
+              "unit": "m"
+            },
+            "figure": {
+              "from": -4,
+              "to": 4.4,
+              "bottom": -0.5,
+              "top": 7.6,
+              "pieces": [
+                {
+                  "solid": "cone",
+                  "base": [0, 6],
+                  "radius": 2,
+                  "height": -6,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 6],
+                    [2, 6]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [-2.6, 0],
+                    [-2.6, 6]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.8000000000000003, 0],
+                    [-2.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.8000000000000003, 6],
+                    [-2.4, 6]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "solid": "cone",
+                  "base": [0, "cbrt(1 + 17.18873*x)"],
+                  "radius": "cbrt(1 + 17.18873*x)/3",
+                  "height": "0 - cbrt(1 + 17.18873*x)"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["cbrt(1 + 17.18873*x)/3", "cbrt(1 + 17.18873*x)"],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "cbrt(1 + 17.18873*x)"
+                },
+                {
+                  "at": [1, 6.5],
+                  "side": "above",
+                  "text": "2 m"
+                },
+                {
+                  "at": [-2.6, 3],
+                  "side": "left",
+                  "text": "6 m"
+                }
+              ]
+            },
+            "moment": {
+              "at": 1.5126,
+              "says": "At h = 3 m the surface is π m², so the rate is 2 ÷ π = 0.64 m/min."
+            }
+          },
+          {
+            "name": "Empties",
+            "curve": {
+              "formula": "cbrt(195.112 - 17.18873*x)",
+              "math": "V = \\dfrac{\\pi}{27}h^3 \\qquad \\dfrac{dV}{dt} = \\dfrac{\\pi h^2}{9}\\,\\dfrac{dh}{dt}",
+              "from": 0,
+              "to": 11.29,
+              "bottom": 0,
+              "top": 6.4
+            },
+            "time": "min",
+            "asked": {
+              "name": "Level",
+              "unit": "m"
+            },
+            "figure": {
+              "from": -4,
+              "to": 4.4,
+              "bottom": -0.5,
+              "top": 7.6,
+              "pieces": [
+                {
+                  "solid": "cone",
+                  "base": [0, 6],
+                  "radius": 2,
+                  "height": -6,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 6],
+                    [2, 6]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [-2.6, 0],
+                    [-2.6, 6]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.8000000000000003, 0],
+                    [-2.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.8000000000000003, 6],
+                    [-2.4, 6]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "solid": "cone",
+                  "base": [0, "cbrt(195.112 - 17.18873*x)"],
+                  "radius": "cbrt(195.112 - 17.18873*x)/3",
+                  "height": "0 - cbrt(195.112 - 17.18873*x)"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["cbrt(195.112 - 17.18873*x)/3", "cbrt(195.112 - 17.18873*x)"],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "cbrt(195.112 - 17.18873*x)"
+                },
+                {
+                  "at": [1, 6.5],
+                  "side": "above",
+                  "text": "2 m"
+                },
+                {
+                  "at": [-2.6, 3],
+                  "side": "left",
+                  "text": "6 m"
+                }
+              ]
+            },
+            "moment": {
+              "at": 9.7804,
+              "says": "At h = 3 m the surface is π m², so the rate is −2 ÷ π = −0.64 m/min."
+            }
+          },
+          {
+            "name": "Straight",
+            "curve": {
+              "formula": "1 + 0.159155*x",
+              "math": "V = \\pi \\cdot 2^2\\, h \\qquad \\dfrac{dV}{dt} = 4\\pi\\,\\dfrac{dh}{dt}",
+              "from": 0,
+              "to": 30,
+              "bottom": 0,
+              "top": 6.4
+            },
+            "time": "min",
+            "asked": {
+              "name": "Level",
+              "unit": "m"
+            },
+            "figure": {
+              "from": -4,
+              "to": 4.4,
+              "bottom": -0.9,
+              "top": 7.6,
+              "pieces": [
+                {
+                  "solid": "cylinder",
+                  "base": [0, 0],
+                  "radius": 2,
+                  "height": 6,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 6],
+                    [2, 6]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [-2.6, 0],
+                    [-2.6, 6]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.8000000000000003, 0],
+                    [-2.4, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.8000000000000003, 6],
+                    [-2.4, 6]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "solid": "cylinder",
+                  "base": [0, 0],
+                  "radius": 2,
+                  "height": "1 + 0.159155*x"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [2, "1 + 0.159155*x"],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "1 + 0.159155*x"
+                },
+                {
+                  "at": [1, 6.5],
+                  "side": "above",
+                  "text": "2 m"
+                },
+                {
+                  "at": [-2.6, 3],
+                  "side": "left",
+                  "text": "6 m"
+                }
+              ]
+            },
+            "moment": {
+              "at": 12.56637,
+              "says": "At h = 3 m the surface is 4π m², as at every level: 2 ÷ 4π = 0.16 m/min."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-balloon",
+      "title": "A balloon",
+      "terms": ["Sphere", "Balloon problem"],
+      "text": "100 cm³ of air goes in every second. A small balloon jumps in size, and a large one hardly seems to grow. It is the same air on a larger surface.",
+      "facts": [
+        {
+          "name": "Radius",
+          "means": "divide the air by the surface: $\\dfrac{dr}{dt} = \\dfrac{1}{4\\pi r^2} \\cdot \\dfrac{dV}{dt}$"
+        },
+        {
+          "name": "Surface",
+          "means": "put that rate into the next equation: $\\dfrac{dA}{dt} = 8\\pi r\\,\\dfrac{dr}{dt} = \\dfrac{2}{r} \\cdot \\dfrac{dV}{dt}$"
+        }
+      ],
+      "try": "Choose what to follow, then let more air in",
+      "drawing": {
+        "kind": "motion",
+        "curves": [
+          {
+            "name": "Radius",
+            "curve": {
+              "formula": "cbrt(8 + 23.87324*x)",
+              "math": "V = \\dfrac{4}{3}\\pi r^3 \\qquad \\dfrac{dV}{dt} = 4\\pi r^2\\,\\dfrac{dr}{dt}",
+              "from": 0,
+              "to": 8.71,
+              "bottom": 0,
+              "top": 6.6
+            },
+            "time": "s",
+            "asked": {
+              "name": "Radius",
+              "unit": "cm"
+            },
+            "figure": {
+              "from": -7.4,
+              "to": 7.4,
+              "bottom": -7.6,
+              "top": 6.5,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": "cbrt(8 + 23.87324*x)",
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": "cbrt(8 + 23.87324*x)"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["cbrt(8 + 23.87324*x)", 0]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [0, "0 - cbrt(8 + 23.87324*x)"],
+                    [0.6, "0 - cbrt(8 + 23.87324*x) - 1"],
+                    [-0.6, "0 - cbrt(8 + 23.87324*x) - 1"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, "0 - cbrt(8 + 23.87324*x)"],
+                    [0.6, "0 - cbrt(8 + 23.87324*x) - 1"],
+                    [-0.6, "0 - cbrt(8 + 23.87324*x) - 1"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["cbrt(8 + 23.87324*x)/2", 0],
+                  "side": "above",
+                  "text": "r =",
+                  "value": "cbrt(8 + 23.87324*x)"
+                }
+              ]
+            },
+            "moment": {
+              "at": 4.9009,
+              "says": "At r = 5 cm the rate is 100 ÷ (4π × 5²) = 0.32 cm/s."
+            }
+          },
+          {
+            "name": "Surface",
+            "curve": {
+              "formula": "4*3.14159265*cbrt(8 + 23.87324*x)^2",
+              "math": "A = 4\\pi r^2 \\qquad \\dfrac{dA}{dt} = 8\\pi r\\,\\dfrac{dr}{dt}",
+              "from": 0,
+              "to": 8.71,
+              "bottom": 0,
+              "top": 480
+            },
+            "time": "s",
+            "asked": {
+              "name": "Surface",
+              "unit": "cm²"
+            },
+            "figure": {
+              "from": -7.4,
+              "to": 7.4,
+              "bottom": -7.6,
+              "top": 6.5,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": "cbrt(8 + 23.87324*x)",
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": "cbrt(8 + 23.87324*x)"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["cbrt(8 + 23.87324*x)", 0]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [0, "0 - cbrt(8 + 23.87324*x)"],
+                    [0.6, "0 - cbrt(8 + 23.87324*x) - 1"],
+                    [-0.6, "0 - cbrt(8 + 23.87324*x) - 1"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, "0 - cbrt(8 + 23.87324*x)"],
+                    [0.6, "0 - cbrt(8 + 23.87324*x) - 1"],
+                    [-0.6, "0 - cbrt(8 + 23.87324*x) - 1"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["cbrt(8 + 23.87324*x)/2", 0],
+                  "side": "above",
+                  "text": "r =",
+                  "value": "cbrt(8 + 23.87324*x)"
+                }
+              ]
+            },
+            "moment": {
+              "at": 4.9009,
+              "says": "At r = 5 cm the rate is 2 × 100 ÷ 5 = 40 cm²/s."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "distance-and-angle",
+      "title": "Distance and angle",
+      "terms": ["Angle of elevation", "Pythagoras"],
+      "text": "A kite flies away, a balloon goes up, a rope pulls in a boat. One side of the triangle keeps its length while the other two change.",
+      "facts": [
+        {
+          "name": "Distance",
+          "means": "use $a^2 + b^2 = c^2$. The side that stays has the rate zero"
+        },
+        {
+          "name": "Angle",
+          "means": "use a sine, cosine or tangent, and radians"
+        },
+        {
+          "name": "Sign",
+          "means": "a size that shrinks has a rate below zero"
+        }
+      ],
+      "try": "Choose what moves, then move the time",
+      "drawing": {
+        "kind": "motion",
+        "curves": [
+          {
+            "name": "Kite",
+            "curve": {
+              "formula": "sqrt((5*x)^2 + 1600)",
+              "math": "L^2 = x^2 + 40^2 \\qquad 2L\\,\\dfrac{dL}{dt} = 2x\\,\\dfrac{dx}{dt}",
+              "from": 0,
+              "to": 13,
+              "bottom": 0,
+              "top": 85
+            },
+            "time": "s",
+            "asked": {
+              "name": "Length",
+              "unit": "m"
+            },
+            "figure": {
+              "from": -14,
+              "to": 84,
+              "bottom": -11,
+              "top": 57,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [74, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["5*x", 0],
+                    ["5*x", 40]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["5*x", 40]
+                  ]
+                },
+                {
+                  "points": [
+                    ["5*x - 4", 40],
+                    ["5*x", 46],
+                    ["5*x + 4", 40],
+                    ["5*x", 34]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["5*x - 4", 40],
+                    ["5*x", 46],
+                    ["5*x + 4", 40],
+                    ["5*x", 34]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["5*x/2", 0],
+                  "side": "below",
+                  "text": "x =",
+                  "value": "5*x",
+                  "decimals": 0
+                },
+                {
+                  "at": ["5*x", 18],
+                  "side": "right",
+                  "text": "40 m"
+                },
+                {
+                  "at": ["5*x", 46],
+                  "side": "above",
+                  "text": "5 m/s →"
+                }
+              ]
+            },
+            "moment": {
+              "at": 6,
+              "says": "At x = 30 and L = 50 the rate is 30 × 5 ÷ 50 = 3 m/s."
+            }
+          },
+          {
+            "name": "Balloon",
+            "curve": {
+              "formula": "atan(4*x/40)",
+              "math": "\\tan\\theta = \\dfrac{h}{40} \\qquad \\dfrac{1}{\\cos^2\\theta}\\,\\dfrac{d\\theta}{dt} = \\dfrac{1}{40}\\,\\dfrac{dh}{dt}",
+              "from": 0,
+              "to": 18,
+              "bottom": 0,
+              "top": 1.4
+            },
+            "time": "s",
+            "asked": {
+              "name": "Angle",
+              "unit": "rad"
+            },
+            "figure": {
+              "from": -12,
+              "to": 66,
+              "bottom": -10,
+              "top": 92,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [40, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [40, 0],
+                    [40, "4*x"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [40, "4*x"]
+                  ]
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 12,
+                  "from": 0,
+                  "to": "57.2957795*atan(4*x/40)"
+                },
+                {
+                  "center": [40, "4*x"],
+                  "radius": 5,
+                  "look": "filled"
+                },
+                {
+                  "center": [40, "4*x"],
+                  "radius": 5
+                }
+              ],
+              "labels": [
+                {
+                  "at": [20, 0],
+                  "side": "below",
+                  "text": "40 m"
+                },
+                {
+                  "at": [40, "4*x + 5"],
+                  "side": "above",
+                  "text": "4 m/s"
+                },
+                {
+                  "at": [46, "4*x"],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "4*x",
+                  "decimals": 0
+                }
+              ]
+            },
+            "moment": {
+              "at": 10,
+              "says": "At h = 40 the angle is 45°, so the rate is 4 ÷ 40 × ½ = 0.05 rad/s."
+            }
+          },
+          {
+            "name": "Boat",
+            "curve": {
+              "formula": "sqrt((10 - x)^2 - 9)",
+              "math": "x^2 + 3^2 = L^2 \\qquad 2x\\,\\dfrac{dx}{dt} = 2L\\,\\dfrac{dL}{dt}",
+              "from": 0,
+              "to": 6.4,
+              "bottom": 0,
+              "top": 10.5
+            },
+            "time": "s",
+            "asked": {
+              "name": "Distance",
+              "unit": "m"
+            },
+            "figure": {
+              "from": -3.6,
+              "to": 11.8,
+              "bottom": -1.7,
+              "top": 4.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-0.8, 0],
+                    [11.6, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-1.4, -0.6],
+                    [0, -0.6],
+                    [0, 3],
+                    [-1.4, 3]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-1.4, -0.6],
+                    [0, -0.6],
+                    [0, 3],
+                    [-1.4, 3]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0, 3],
+                    ["sqrt((10 - x)^2 - 9)", 0.0]
+                  ]
+                },
+                {
+                  "points": [
+                    ["sqrt((10 - x)^2 - 9)", 0],
+                    ["sqrt((10 - x)^2 - 9) + 1.9", 0],
+                    ["sqrt((10 - x)^2 - 9) + 1.6", -0.6],
+                    ["sqrt((10 - x)^2 - 9) + 0.3", -0.6]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["sqrt((10 - x)^2 - 9)", 0],
+                    ["sqrt((10 - x)^2 - 9) + 1.9", 0],
+                    ["sqrt((10 - x)^2 - 9) + 1.6", -0.6],
+                    ["sqrt((10 - x)^2 - 9) + 0.3", -0.6]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["sqrt((10 - x)^2 - 9)/2", -0.6],
+                  "side": "below",
+                  "text": "x =",
+                  "value": "sqrt((10 - x)^2 - 9)"
+                },
+                {
+                  "at": ["sqrt((10 - x)^2 - 9)/2", 1.7],
+                  "side": "above",
+                  "text": "L =",
+                  "value": "(10 - x)"
+                },
+                {
+                  "at": [-1.4, 1.2],
+                  "side": "left",
+                  "text": "3 m"
+                },
+                {
+                  "at": [-0.2, 3.1],
+                  "side": "above",
+                  "text": "rope 1 m/s"
+                }
+              ]
+            },
+            "moment": {
+              "at": 5,
+              "says": "At L = 5 and x = 4 the rate is −5 × 1 ÷ 4 = −1.25 m/s."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-rates-at-once",
+      "title": "Two rates at once",
+      "terms": ["Product rule in time", "Inflow and outflow"],
+      "text": "Pull a piece of clay: each second it gets 1 cm longer and its radius loses 0.5 cm. Each size adds its part to the rate, and the sign tells which one wins.",
+      "facts": [
+        {
+          "name": "Product",
+          "means": "$\\dfrac{d}{dt}(ab) = b\\,\\dfrac{da}{dt} + a\\,\\dfrac{db}{dt}$"
+        },
+        {
+          "name": "Constant",
+          "means": "if $wh$ stays the same, $w\\,\\dfrac{dh}{dt} = -h\\,\\dfrac{dw}{dt}$"
+        },
+        {
+          "name": "In and out",
+          "means": "with a leak, take the rate in minus the rate out"
+        }
+      ],
+      "try": "Choose a shape, then find where it turns",
+      "drawing": {
+        "kind": "motion",
+        "curves": [
+          {
+            "name": "Clay",
+            "curve": {
+              "formula": "3.14159265*(6 - 0.5*x)^2*(2 + x)",
+              "math": "V = \\pi r^2 h \\qquad \\dfrac{dV}{dt} = 2\\pi rh\\,\\dfrac{dr}{dt} + \\pi r^2\\,\\dfrac{dh}{dt}",
+              "from": 0,
+              "to": 9,
+              "bottom": 0,
+              "top": 360
+            },
+            "time": "s",
+            "asked": {
+              "name": "Volume",
+              "unit": "cm³"
+            },
+            "figure": {
+              "from": -10.2,
+              "to": 10.2,
+              "bottom": -2.4,
+              "top": 12,
+              "pieces": [
+                {
+                  "solid": "cylinder",
+                  "base": [0, 0],
+                  "radius": "(6 - 0.5*x)",
+                  "height": "(2 + x)"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, "-0.28*(6 - 0.5*x)"],
+                  "side": "below",
+                  "text": "r =",
+                  "value": "(6 - 0.5*x)"
+                },
+                {
+                  "at": ["(6 - 0.5*x)", "(2 + x)/2"],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "(2 + x)"
+                }
+              ]
+            },
+            "moment": {
+              "at": 4,
+              "says": "At r = 4 and h = 6 the rate is −24π + 16π = −25.1 cm³/s."
+            }
+          },
+          {
+            "name": "Rectangle",
+            "curve": {
+              "formula": "2*(2 + x) + 2*(36/(2 + x))",
+              "math": "wh = 36 \\qquad \\dfrac{dP}{dt} = 2\\,\\dfrac{dw}{dt} + 2\\,\\dfrac{dh}{dt}",
+              "from": 0,
+              "to": 10,
+              "bottom": 0,
+              "top": 44
+            },
+            "time": "s",
+            "asked": {
+              "name": "Perimeter",
+              "unit": "cm"
+            },
+            "figure": {
+              "from": -1,
+              "to": 17,
+              "bottom": -2.4,
+              "top": 21,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    ["(2 + x)", 0],
+                    ["(2 + x)", "(36/(2 + x))"],
+                    [0, "(36/(2 + x))"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["(2 + x)", 0],
+                    ["(2 + x)", "(36/(2 + x))"],
+                    [0, "(36/(2 + x))"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["(2 + x)/2", 0],
+                  "side": "below",
+                  "text": "w =",
+                  "value": "(2 + x)"
+                },
+                {
+                  "at": ["(2 + x)/2", "(36/(2 + x))"],
+                  "side": "above",
+                  "text": "+1 cm/s"
+                },
+                {
+                  "at": ["(2 + x)", "(36/(2 + x))/2"],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "(36/(2 + x))"
+                }
+              ]
+            },
+            "moment": {
+              "at": 2,
+              "says": "At w = 4 and h = 9 the height loses 2.25 cm/s, so the rate is −2.5 cm/s."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Write the equation with letters, take the derivative over time, and put the numbers in last. Open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "Each side of a square grows by $3$ cm every second. How fast does the area grow when a side is $5$ cm?",
+        "options": [
+          {
+            "text": "$15$ cm²/s",
+            "says": "That is $s$ times the rate. The derivative of $s^2$ has a 2 in front."
+          },
+          {
+            "text": "$30$ cm²/s",
+            "isRight": true,
+            "says": "Right. The rate is 2 × 5 × 3."
+          },
+          {
+            "text": "$9$ cm²/s",
+            "says": "That is the square of the rate. Take the derivative of the area over time first."
+          }
+        ],
+        "steps": [
+          "The area is $A = s^2$.",
+          "Over time: $\\dfrac{dA}{dt} = 2s\\,\\dfrac{ds}{dt}$.",
+          "Now the numbers: $s = 5$ and $\\dfrac{ds}{dt} = 3$.",
+          "$\\dfrac{dA}{dt} = 2 \\cdot 5 \\cdot 3 = 30$ cm²/s."
+        ]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "Water runs at a steady rate into this glass, which gets narrower towards the top. How does the level move?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -5,
+            "to": 5,
+            "bottom": -1.4,
+            "top": 7,
+            "pieces": [
+              {
+                "points": [
+                  [-3, 0],
+                  [3, 0],
+                  [2.25, 3],
+                  [-2.25, 3]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-2.25, 3],
+                  [2.25, 3]
+                ],
+                "look": "dashed"
+              },
+              {
+                "points": [
+                  [-1.5, 6],
+                  [-3, 0],
+                  [3, 0],
+                  [1.5, 6]
+                ]
+              }
+            ],
+            "labels": []
+          }
+        },
+        "options": [
+          {
+            "text": "Faster and faster",
+            "isRight": true,
+            "says": "Right. The surface gets smaller, so the same water lifts the level more."
+          },
+          {
+            "text": "At a steady rate",
+            "says": "Only the volume grows at a steady rate. That holds for the level when the sides are upright."
+          },
+          {
+            "text": "Slower and slower",
+            "says": "That happens in a glass that gets wider towards the top."
+          }
+        ],
+        "steps": [
+          "In a short time, the new water is a thin layer on the surface.",
+          "So $\\dfrac{dV}{dt} = A\\,\\dfrac{dh}{dt}$, where $A$ is the surface of the water.",
+          "$\\dfrac{dV}{dt}$ stays the same and $A$ gets smaller, so $\\dfrac{dh}{dt}$ has to grow."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A $6.5$ m ladder leans on a wall. Its foot is pulled away at $0.6$ m/s. How does the top move when the foot is $2.5$ m from the wall?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -2.4,
+            "to": 5.4,
+            "bottom": -1.1,
+            "top": 7,
+            "pieces": [
+              {
+                "points": [
+                  [0, 0],
+                  [0, 6.8]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [0, 0],
+                  [5, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [0, 6],
+                  [2.5, 0]
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "at": [1.25, 0],
+                "side": "below",
+                "text": "2.5 m"
+              },
+              {
+                "at": [0, 3],
+                "side": "left",
+                "text": "y"
+              },
+              {
+                "at": [1.4, 3.2],
+                "side": "right",
+                "text": "6.5 m"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "Down at $0.6$ m/s",
+            "says": "The foot and the top have the same speed only when the ladder stands at 45°."
+          },
+          {
+            "text": "Down at $1.44$ m/s",
+            "says": "The two sides changed places. The foot is at 2.5 m and the top at 6 m."
+          },
+          {
+            "text": "Down at $0.25$ m/s",
+            "isRight": true,
+            "says": "Right. The ladder is still steep, so the top is slower than the foot."
+          }
+        ],
+        "steps": [
+          "Tie the sides: $x^2 + y^2 = 6.5^2$.",
+          "Over time: $2x\\,\\dfrac{dx}{dt} + 2y\\,\\dfrac{dy}{dt} = 0$.",
+          "At $x = 2.5$ the top is at $y = \\sqrt{42.25 - 6.25} = 6$.",
+          "$2(2.5)(0.6) + 2(6)\\,\\dfrac{dy}{dt} = 0$",
+          "$\\dfrac{dy}{dt} = -\\dfrac{1.5}{6} = -0.25$ m/s. The minus sign means down."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A funnel is a cone, $20$ cm across the top and $30$ cm high. Oil runs in at $75$ cm³/s. How fast does the level go up when the oil is $15$ cm high?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -26,
+            "to": 26,
+            "bottom": -1.7999999999999998,
+            "top": 34.2,
+            "pieces": [
+              {
+                "solid": "cone",
+                "base": [0, 30],
+                "radius": 10,
+                "height": -30,
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [0, 30],
+                  [10, 30]
+                ],
+                "look": "dashed"
+              },
+              {
+                "points": [
+                  [-11.5, 0],
+                  [-11.5, 30]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [-12.1, 0],
+                  [-10.9, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [-12.1, 30],
+                  [-10.9, 30]
+                ],
+                "look": "faint"
+              },
+              {
+                "solid": "cone",
+                "base": [0, 15],
+                "radius": 5.0,
+                "height": -15
+              }
+            ],
+            "labels": [
+              {
+                "at": [5, 15],
+                "side": "right",
+                "text": "15 cm"
+              },
+              {
+                "at": [-11.5, 15],
+                "side": "left",
+                "text": "30 cm"
+              },
+              {
+                "at": [10, 30],
+                "side": "right",
+                "text": "r = 10 cm"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$\\dfrac{3}{\\pi}$ cm³/s",
+            "says": "The number is right, but a level is a length. Look at the unit once more."
+          },
+          {
+            "text": "$\\dfrac{3}{\\pi}$ cm/s",
+            "isRight": true,
+            "says": "Right. That is about 0.95 cm every second."
+          },
+          {
+            "text": "$\\dfrac{3}{4\\pi}$ cm/s",
+            "says": "That uses the radius of the top. The oil is only halfway up, so its surface is smaller."
+          }
+        ],
+        "steps": [
+          "The top is $20$ cm across, so its radius is $10$ cm.",
+          "The oil has the same shape as the funnel: $\\dfrac{r}{h} = \\dfrac{10}{30}$, so $r = \\dfrac{h}{3}$.",
+          "$V = \\dfrac{1}{3}\\pi\\left(\\dfrac{h}{3}\\right)^2 h = \\dfrac{\\pi}{27}h^3$",
+          "Over time: $\\dfrac{dV}{dt} = \\dfrac{\\pi}{9}h^2\\,\\dfrac{dh}{dt}$.",
+          "$75 = \\dfrac{\\pi}{9}(15)^2\\,\\dfrac{dh}{dt} = 25\\pi\\,\\dfrac{dh}{dt}$",
+          "$\\dfrac{dh}{dt} = \\dfrac{75}{25\\pi} = \\dfrac{3}{\\pi}$ cm/s"
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A tank is a cone on its tip, $6$ m high and $4$ m in radius at the top. It leaks $0.2$ m³ a minute while a pump fills it. At $3$ m the level goes up by $\\dfrac{1}{5\\pi}$ m a minute. How much does the pump bring?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -7.4,
+            "to": 7.4,
+            "bottom": -0.36,
+            "top": 7.56,
+            "pieces": [
+              {
+                "solid": "cone",
+                "base": [0, 6],
+                "radius": 4,
+                "height": -6,
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [0, 6],
+                  [4, 6]
+                ],
+                "look": "dashed"
+              },
+              {
+                "points": [
+                  [-4.3, 0],
+                  [-4.3, 6]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [-4.42, 0],
+                  [-4.18, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [-4.42, 6],
+                  [-4.18, 6]
+                ],
+                "look": "faint"
+              },
+              {
+                "solid": "cone",
+                "base": [0, 3],
+                "radius": 2.0,
+                "height": -3
+              }
+            ],
+            "labels": [
+              {
+                "at": [2, 3],
+                "side": "right",
+                "text": "3 m"
+              },
+              {
+                "at": [-4.3, 3],
+                "side": "left",
+                "text": "6 m"
+              },
+              {
+                "at": [4, 6],
+                "side": "right",
+                "text": "r = 4 m"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$0.8$ m³/min",
+            "says": "That is what the tank keeps. The pump also has to make up for the leak."
+          },
+          {
+            "text": "$0.6$ m³/min",
+            "says": "The leak was taken off. The pump brings more than the tank keeps, not less."
+          },
+          {
+            "text": "$1$ m³/min",
+            "isRight": true,
+            "says": "Right. The tank keeps 0.8 and loses 0.2."
+          }
+        ],
+        "steps": [
+          "Equal shapes: $\\dfrac{r}{h} = \\dfrac{4}{6}$, so $r = \\dfrac{2h}{3}$.",
+          "$V = \\dfrac{1}{3}\\pi\\left(\\dfrac{2h}{3}\\right)^2 h = \\dfrac{4\\pi}{27}h^3$, so $\\dfrac{dV}{dt} = \\dfrac{4\\pi}{9}h^2\\,\\dfrac{dh}{dt}$.",
+          "At $h = 3$: $\\dfrac{dV}{dt} = 4\\pi \\cdot \\dfrac{1}{5\\pi} = 0.8$ m³/min.",
+          "The change is in minus out: $0.8 = P - 0.2$.",
+          "So the pump brings $P = 1$ m³/min."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A boat sails straight to a cliff at $5$ m/s. A lamp stands $30$ m above the water. How does the angle $\\theta$ up to the lamp change when the boat is $40$ m away?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -14,
+            "to": 52,
+            "bottom": -9,
+            "top": 39,
+            "pieces": [
+              {
+                "points": [
+                  [0, 0],
+                  [50, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [-8, 0],
+                  [0, 0],
+                  [0, 30],
+                  [-8, 30]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-8, 0],
+                  [0, 0],
+                  [0, 30],
+                  [-8, 30]
+                ],
+                "isClosed": true
+              },
+              {
+                "points": [
+                  [0, 30],
+                  [40, 0]
+                ]
+              },
+              {
+                "center": [40, 0],
+                "radius": 9,
+                "from": 143.13,
+                "to": 180
+              },
+              {
+                "points": [
+                  [37, 0],
+                  [46, 0],
+                  [44, -3],
+                  [39, -3]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [37, 0],
+                  [46, 0],
+                  [44, -3],
+                  [39, -3]
+                ],
+                "isClosed": true
+              }
+            ],
+            "labels": [
+              {
+                "at": [18, 0],
+                "side": "below",
+                "text": "40 m"
+              },
+              {
+                "at": [0, 13],
+                "side": "right",
+                "text": "30 m"
+              },
+              {
+                "at": [31.5, 2.4],
+                "side": "left",
+                "text": "θ"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "It shrinks by $0.06$ rad/s",
+            "says": "The size is right. But the distance gets smaller, so its rate is −5, and two minus signs make a plus."
+          },
+          {
+            "text": "It grows by $0.06$ rad/s",
+            "isRight": true,
+            "says": "Right. The closer the boat, the higher you look."
+          },
+          {
+            "text": "It grows by $0.125$ rad/s",
+            "says": "That is 5 ÷ 40. The angle depends on the distance through a tangent."
+          }
+        ],
+        "steps": [
+          "The height stays the same: $\\tan\\theta = \\dfrac{30}{x}$.",
+          "Over time: $\\dfrac{1}{\\cos^2\\theta}\\,\\dfrac{d\\theta}{dt} = -\\dfrac{30}{x^2}\\,\\dfrac{dx}{dt}$.",
+          "At $x = 40$ the line to the lamp is $50$ m, so $\\cos\\theta = \\dfrac{4}{5}$.",
+          "The boat comes closer, so $\\dfrac{dx}{dt} = -5$.",
+          "$\\dfrac{25}{16}\\,\\dfrac{d\\theta}{dt} = \\dfrac{30 \\cdot 5}{1600} = \\dfrac{3}{32}$, so $\\dfrac{d\\theta}{dt} = 0.06$ rad/s."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Air leaves a ball at $60$ cm³/s. How fast does its surface shrink when the radius is $6$ cm?",
+        "options": [
+          {
+            "text": "$20$ cm²/s",
+            "isRight": true,
+            "says": "Right. That is 2 × 60 ÷ 6."
+          },
+          {
+            "text": "$10$ cm²/s",
+            "says": "A factor 2 is missing. Look at the derivative of $r^2$ once more."
+          },
+          {
+            "text": "$\\dfrac{5}{12\\pi}$ cm²/s",
+            "says": "That is how fast the radius shrinks. The surface still has to follow."
+          }
+        ],
+        "steps": [
+          "Two equations: $V = \\dfrac{4}{3}\\pi r^3$ and $A = 4\\pi r^2$.",
+          "The volume gives the rate of the radius: $-60 = 4\\pi(6)^2\\,\\dfrac{dr}{dt}$, so $\\dfrac{dr}{dt} = -\\dfrac{5}{12\\pi}$ cm/s.",
+          "The radius gives the rate of the surface: $\\dfrac{dA}{dt} = 8\\pi r\\,\\dfrac{dr}{dt}$.",
+          "$\\dfrac{dA}{dt} = 8\\pi(6)\\left(-\\dfrac{5}{12\\pi}\\right) = -20$ cm²/s"
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Soft clay is pressed into a tall roll. Its height grows by $2$ cm/s and its radius shrinks by $1$ cm/s. What does the volume do when $r = 5$ cm and $h = 8$ cm?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -10,
+            "to": 10,
+            "bottom": -2.2,
+            "top": 10,
+            "pieces": [
+              {
+                "solid": "cylinder",
+                "base": [0, 0],
+                "radius": 5,
+                "height": 8
+              }
+            ],
+            "labels": [
+              {
+                "at": [5, 4],
+                "side": "right",
+                "text": "h = 8"
+              },
+              {
+                "at": [0, -1.4],
+                "side": "below",
+                "text": "r = 5"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "It grows by $50\\pi$ cm³/s",
+            "says": "That is only the part of the height. The radius changes too."
+          },
+          {
+            "text": "It grows by $130\\pi$ cm³/s",
+            "says": "The radius shrinks, so its part has to be taken off."
+          },
+          {
+            "text": "It shrinks by $30\\pi$ cm³/s",
+            "isRight": true,
+            "says": "Right. The radius counts twice, so it wins."
+          }
+        ],
+        "steps": [
+          "$V = \\pi r^2 h$, and both $r$ and $h$ change.",
+          "Product rule: $\\dfrac{dV}{dt} = 2\\pi rh\\,\\dfrac{dr}{dt} + \\pi r^2\\,\\dfrac{dh}{dt}$.",
+          "$\\dfrac{dV}{dt} = 2\\pi(5)(8)(-1) + \\pi(5)^2(2)$",
+          "$\\dfrac{dV}{dt} = -80\\pi + 50\\pi = -30\\pi$ cm³/s, about $-94$."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A bowl that holds water up to the height $h$ has the volume $V = 4h^{3/2}$ cm³. Water leaves at $9$ cm³/s. How does the level move at $h = 9$ cm?",
+        "options": [
+          {
+            "text": "Down at $2$ cm/s",
+            "says": "That is upside down. Divide the rate of the volume by 18, not the other way round."
+          },
+          {
+            "text": "Down at $0.5$ cm/s",
+            "isRight": true,
+            "says": "Right. The rate is −9 ÷ 18."
+          },
+          {
+            "text": "Down at $9$ cm/s",
+            "says": "That is the rate of the volume. The level has its own rate, in cm/s."
+          }
+        ],
+        "steps": [
+          "The equation is given, so go straight to the rates.",
+          "$\\dfrac{dV}{dt} = 4 \\cdot \\dfrac{3}{2}h^{1/2}\\,\\dfrac{dh}{dt} = 6\\sqrt{h}\\,\\dfrac{dh}{dt}$",
+          "Water leaves, so $\\dfrac{dV}{dt} = -9$.",
+          "At $h = 9$: $-9 = 6 \\cdot 3 \\cdot \\dfrac{dh}{dt}$.",
+          "$\\dfrac{dh}{dt} = -\\dfrac{9}{18} = -0.5$ cm/s"
+        ]
+      }
+    ]
+  }
+}

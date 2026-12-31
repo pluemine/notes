@@ -1,0 +1,241 @@
+/* As high as a fraction, so the drawing below stays in place when another formula comes. */
+.formula {
+  display: grid;
+  align-items: center;
+  min-height: 40px;
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+/* A finger that moves up or down still scrolls the page. */
+.canDrag {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.canDrag:active {
+  cursor: grabbing;
+}
+
+.curve {
+  stroke: var(--tone, var(--color-ink));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.faint {
+  stroke: var(--color-line-strong);
+  stroke-width: 1.5;
+}
+
+.tangent {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.asymptote {
+  stroke: var(--color-ink-secondary);
+  stroke-dasharray: 7 6;
+  stroke-width: 1;
+}
+
+.distance {
+  stroke: var(--color-blue);
+  stroke-width: 2.5;
+}
+
+/* Two curves in one plot: the first is in colour and the second is plain. */
+.first {
+  stroke: var(--color-blue);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.second {
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.area {
+  fill: var(--tone, var(--color-blue));
+  fill-opacity: 0.18;
+}
+
+/* Every other strip is a little stronger, so each one can be followed. */
+.area[data-strong='true'] {
+  fill-opacity: 0.34;
+}
+
+.rest {
+  fill: var(--color-ink);
+  fill-opacity: 0.08;
+}
+
+.shape {
+  --figure-height: clamp(240px, 43svh, 440px);
+
+  display: grid;
+  justify-items: center;
+}
+
+/* One step across is as long as one step up, so a circle stays a circle. */
+.toScale {
+  --figure-height: clamp(240px, 43svh, 440px);
+
+  display: grid;
+  justify-items: center;
+}
+
+.toScale > div {
+  width: min(100%, var(--figure-height) * var(--ratio));
+  height: auto;
+  aspect-ratio: var(--ratio);
+}
+
+/* Many of these lie over each other, so a solid is darker where it is thicker. */
+.sheet {
+  fill: var(--color-blue);
+  fill-opacity: 0.035;
+}
+
+.swept {
+  fill: var(--color-blue);
+  fill-opacity: 0.3;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-5);
+}
+
+.places li {
+  display: grid;
+  gap: 2px;
+  padding-top: var(--space-2);
+  border-top: 3px solid var(--color-line);
+}
+
+.places li[data-tone='above'],
+.places li[data-tone='below'] {
+  border-top-color: var(--tone);
+}
+
+.places .outside {
+  visibility: hidden;
+}
+
+.places small {
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.places b {
+  font: var(--type-title);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-title);
+}
+
+/* The parts of a sketch wait where they will stand, so nothing moves when they come. */
+.step {
+  opacity: 0;
+  transition: opacity var(--duration-move) var(--ease);
+}
+
+.step[data-on='true'] {
+  opacity: 1;
+}
+
+.steps {
+  display: grid;
+}
+
+.steps button {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--control-size);
+  font: var(--type-ui);
+  color: var(--color-ink-muted);
+}
+
+.steps button::before {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  content: '';
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+}
+
+.steps button[data-on='true']::before {
+  background: var(--color-ink);
+  box-shadow: none;
+}
+
+.steps button[aria-current] {
+  color: var(--color-ink);
+}
+
+/* Where the steps stand below the graph they are numbers, so that both stay in view. */
+@media (width < 1024px) {
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    counter-reset: step;
+  }
+
+  .steps button {
+    justify-content: center;
+    width: var(--control-size);
+    border-radius: var(--radius-full);
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
+    counter-increment: step;
+  }
+
+  .steps button::before,
+  .steps button[data-on='true']::before {
+    width: auto;
+    height: auto;
+    content: counter(step);
+    background: none;
+    box-shadow: none;
+  }
+
+  .steps button[aria-current] {
+    color: var(--color-canvas);
+    background: var(--color-ink);
+    box-shadow: none;
+  }
+
+  .steps button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.drawn {
+  clip-path: inset(0 100% 0 0);
+}
+
+.drawn[data-on='true'] {
+  clip-path: inset(0);
+  transition: clip-path 1600ms var(--ease-both);
+}
+
+.over {
+  position: absolute;
+  inset: 0;
+}

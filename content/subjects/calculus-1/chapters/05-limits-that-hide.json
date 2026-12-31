@@ -1,0 +1,767 @@
+{
+  "name": "Limits that hide",
+  "question": "What is left when a limit gives you zero over zero?",
+  "parts": [
+    {
+      "id": "zero-over-zero",
+      "title": "Zero over zero",
+      "terms": ["Indeterminate forms"],
+      "text": "Put the number in first. If you get $0/0$, that is not an answer yet. Top and bottom both go to zero, and what is left depends on how fast each one gets there.",
+      "facts": [
+        {
+          "name": "Hidden",
+          "means": "$0/0$, $\\infty/\\infty$, $0 \\cdot \\infty$, $\\infty - \\infty$, $0^0$, $\\infty^0$, $1^\\infty$"
+        },
+        {
+          "name": "Not hidden",
+          "means": "a number over $\\infty$ goes to $0$, and $\\infty + \\infty$ is $\\infty$"
+        }
+      ],
+      "try": "Choose who is faster, then come closer to zero",
+      "drawing": {
+        "kind": "limit",
+        "shows": "over",
+        "curves": [
+          {
+            "name": "Same speed",
+            "math": "\\displaystyle\\lim_{x \\to 0}\\dfrac{\\sin 2x}{x} = 2",
+            "first": "sin(2*x)",
+            "second": "x",
+            "from": -1.9,
+            "to": 1.9,
+            "bottom": -1.35,
+            "top": 1.35,
+            "start": 1.2,
+            "end": 0.01,
+            "zoomsAt": 0,
+            "limit": 2,
+            "says": {
+              "way": "Both go to zero. Look at one height beside the other.",
+              "end": "The top always stays about twice as high, so 2 is left."
+            }
+          },
+          {
+            "name": "Faster top",
+            "math": "\\displaystyle\\lim_{x \\to 0}\\dfrac{1 - \\cos x}{x} = 0",
+            "first": "1 - cos(x)",
+            "second": "x",
+            "from": -1.9,
+            "to": 1.9,
+            "bottom": -1.35,
+            "top": 1.35,
+            "start": 1.2,
+            "end": 0.05,
+            "zoomsAt": 0,
+            "limit": 0,
+            "says": {
+              "way": "Both go to zero, but the top hurries ahead.",
+              "end": "The top is almost gone while the bottom is still there. 0 is left."
+            }
+          },
+          {
+            "name": "Faster bottom",
+            "math": "\\displaystyle\\lim_{x \\to 0^+}\\dfrac{\\sin x}{x^2} = \\infty",
+            "first": "sin(x)",
+            "second": "x^2",
+            "from": -1.4,
+            "to": 1.4,
+            "bottom": -1.35,
+            "top": 1.35,
+            "start": 0.9,
+            "end": 0.05,
+            "zoomsAt": 0,
+            "says": {
+              "way": "Both go to zero, but the bottom hurries ahead.",
+              "end": "The bottom is almost gone, so the fraction grows without end."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-the-slopes",
+      "title": "Compare the slopes",
+      "terms": ["L'Hôpital's rule"],
+      "text": "Zoom in, and each curve turns into its tangent. So near the place the heights compare like the slopes. This is L’Hôpital’s rule.",
+      "facts": [
+        {
+          "name": "Rule",
+          "means": "$\\lim \\dfrac{f}{g} = \\lim \\dfrac{f'}{g'}$, if the right side has an answer"
+        },
+        {
+          "name": "Check",
+          "means": "only $0/0$ and $\\infty/\\infty$, before each round"
+        },
+        {
+          "name": "Careful",
+          "means": "each gets its own derivative. No quotient rule"
+        }
+      ],
+      "try": "Choose a limit, then zoom in",
+      "drawing": {
+        "kind": "limit",
+        "shows": "over",
+        "hasTangents": true,
+        "curves": [
+          {
+            "name": "Once",
+            "math": "\\displaystyle\\lim_{x \\to 0}\\dfrac{e^{3x} - 1}{\\sin 2x} = \\lim_{x \\to 0} \\dfrac{3e^{3x}}{2\\cos 2x} = \\dfrac{3}{2}",
+            "first": "exp(3*x) - 1",
+            "second": "sin(2*x)",
+            "from": -0.95,
+            "to": 0.95,
+            "bottom": -2.2,
+            "top": 7.2,
+            "start": 0.6,
+            "end": 0.005,
+            "zoomsAt": 0,
+            "limit": 1.5,
+            "says": {
+              "way": "The dashed lines are the tangents at zero.",
+              "end": "The curves lie on their tangents. The slopes are 3 and 2."
+            }
+          },
+          {
+            "name": "At one",
+            "math": "\\displaystyle\\lim_{x \\to 1} \\dfrac{\\ln x}{x^2 - 1} = \\lim_{x \\to 1} \\dfrac{1/x}{2x} = \\dfrac{1}{2}",
+            "first": "ln(x)",
+            "second": "x^2 - 1",
+            "from": 0.05,
+            "to": 1.95,
+            "bottom": -1.5,
+            "top": 2.2,
+            "start": 1.6,
+            "end": 1.005,
+            "zoomsAt": 1,
+            "limit": 0.5,
+            "says": {
+              "way": "The rule works at any place, here at 1.",
+              "end": "The slopes at 1 are 1 and 2."
+            }
+          },
+          {
+            "name": "Twice",
+            "math": "\\displaystyle\\lim_{x \\to 0}\\dfrac{1 - \\cos x}{x^2} = \\lim_{x \\to 0} \\dfrac{\\sin x}{2x} = \\lim_{x \\to 0} \\dfrac{\\cos x}{2} = \\dfrac{1}{2}",
+            "first": "1 - cos(x)",
+            "second": "x^2",
+            "from": -2.6,
+            "to": 2.6,
+            "bottom": -0.5,
+            "top": 3.9,
+            "start": 1.7,
+            "end": 0.1,
+            "zoomsAt": 0,
+            "limit": 0.5,
+            "says": {
+              "way": "Both tangents are level, so the first round gives 0/0 again.",
+              "end": "The second round decides: 1 over 2."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-grows-faster",
+      "title": "Who grows faster",
+      "terms": ["Growth rates", "Infinity over infinity"],
+      "text": "Far away, top and bottom can both grow without end. The rule works here too, and the runners always finish in the same order.",
+      "facts": [
+        {
+          "name": "Order",
+          "means": "any power of $x$ beats $\\ln x$, and $e^x$ beats any power"
+        },
+        {
+          "name": "Shortcut",
+          "means": "divide by the fastest piece. The others go to zero"
+        },
+        {
+          "name": "Circles",
+          "means": "on $\\sqrt{x^2 + 1}/x$ the rule never ends. Divide by $x$"
+        }
+      ],
+      "try": "Choose two runners, then go further away",
+      "drawing": {
+        "kind": "limit",
+        "shows": "over",
+        "curves": [
+          {
+            "name": "Powers",
+            "math": "\\displaystyle\\lim_{x \\to \\infty}\\dfrac{3x^2 + x}{2x^2 + 5} = \\dfrac{3}{2}",
+            "first": "3*x^2 + x",
+            "second": "2*x^2 + 5",
+            "from": 0,
+            "to": 2.6,
+            "bottom": -3,
+            "top": 20,
+            "start": 2,
+            "end": 60,
+            "zoomsAt": 0,
+            "limit": 1.5,
+            "says": {
+              "way": "The small pieces still matter here.",
+              "end": "Only the highest powers are left: 3 over 2."
+            }
+          },
+          {
+            "name": "Log",
+            "math": "\\displaystyle\\lim_{x \\to \\infty}\\dfrac{\\ln x}{\\sqrt{x}} = \\lim_{x \\to \\infty} \\dfrac{2}{\\sqrt{x}} = 0",
+            "first": "ln(x)",
+            "second": "sqrt(x)",
+            "from": 0,
+            "to": 13,
+            "bottom": -0.65,
+            "top": 4,
+            "start": 10,
+            "end": 1000000,
+            "zoomsAt": 0,
+            "limit": 0,
+            "says": {
+              "way": "The log starts well, then runs out of breath.",
+              "end": "The root is far ahead, so 0 is left."
+            }
+          },
+          {
+            "name": "$e^x$",
+            "math": "\\displaystyle\\lim_{x \\to \\infty}\\dfrac{x^2}{e^x} = \\lim_{x \\to \\infty} \\dfrac{2}{e^x} = 0",
+            "first": "x^2",
+            "second": "exp(x)",
+            "from": 0,
+            "to": 2.6,
+            "bottom": -1.1,
+            "top": 8.2,
+            "start": 2,
+            "end": 12,
+            "zoomsAt": 0,
+            "limit": 0,
+            "says": {
+              "way": "At first the power keeps up.",
+              "end": "No power can follow the exponential. 0 is left."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "zero-times-infinity",
+      "title": "Zero times infinity",
+      "terms": ["Indeterminate product"],
+      "text": "One size goes to zero while the other grows without end. Think of a rectangle that gets thinner and taller. Its area can go anywhere.",
+      "facts": [
+        {
+          "name": "Move one down",
+          "means": "$f \\cdot g = \\dfrac{f}{1/g}$ turns it into $\\dfrac{0}{0}$ or $\\dfrac{\\infty}{\\infty}$"
+        },
+        {
+          "name": "Which one",
+          "means": "move the easy one. A log stays on top: $x \\ln x = \\dfrac{\\ln x}{1/x}$"
+        }
+      ],
+      "try": "Choose a rectangle and follow its area",
+      "drawing": {
+        "kind": "limit",
+        "shows": "times",
+        "curves": [
+          {
+            "name": "To $0$",
+            "math": "\\displaystyle\\lim_{x \\to 0^+} x\\,(-\\ln x) = \\lim_{x \\to 0^+} \\dfrac{-\\ln x}{1/x} = 0",
+            "first": "x",
+            "second": "-ln(x)",
+            "from": 0,
+            "to": 1,
+            "bottom": -0.7,
+            "top": 5,
+            "start": 0.9,
+            "end": 0.01,
+            "limit": 0,
+            "says": {
+              "way": "It gets thinner and taller.",
+              "end": "The width wins. The area goes to 0."
+            }
+          },
+          {
+            "name": "To $2$",
+            "math": "\\displaystyle\\lim_{x \\to \\infty} x \\sin\\dfrac{2}{x} = \\lim_{x \\to \\infty} \\dfrac{\\sin(2/x)}{1/x} = 2",
+            "first": "x",
+            "second": "sin(2/x)",
+            "from": 0,
+            "to": 22,
+            "bottom": -0.14,
+            "top": 1.05,
+            "start": 1.2,
+            "end": 20,
+            "limit": 2,
+            "says": {
+              "way": "It gets wider and lower.",
+              "end": "Neither side wins. The area comes to rest at 2."
+            }
+          },
+          {
+            "name": "To $\\infty$",
+            "math": "\\displaystyle\\lim_{x \\to 0^+} x \\cdot \\dfrac{1}{x^2} = \\infty",
+            "first": "x",
+            "second": "1/x^2",
+            "from": 0,
+            "to": 1.1,
+            "bottom": -2.6,
+            "top": 20,
+            "start": 1,
+            "end": 0.23,
+            "says": {
+              "way": "It gets thinner and taller.",
+              "end": "The height wins. The area grows without end."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "infinity-minus-infinity",
+      "title": "Infinity minus infinity",
+      "terms": ["Indeterminate difference", "Conjugate"],
+      "text": "Two sizes grow without end, and the gap between them is asked for. The gap may close, stay or open, so make one fraction first.",
+      "facts": [
+        {
+          "name": "Fractions",
+          "means": "put both over one bottom, then use the rule"
+        },
+        {
+          "name": "Roots",
+          "means": "multiply by the partner: $\\sqrt{a} - b = \\dfrac{a - b^2}{\\sqrt{a} + b}$"
+        }
+      ],
+      "try": "Choose two curves and follow the gap",
+      "drawing": {
+        "kind": "limit",
+        "shows": "minus",
+        "curves": [
+          {
+            "name": "To $\\frac{1}{2}$",
+            "math": "\\displaystyle\\lim_{x \\to 0^+}\\left(\\dfrac{1}{x} - \\dfrac{1}{e^x - 1}\\right) = \\dfrac{1}{2}",
+            "first": "1/x",
+            "second": "1/(exp(x) - 1)",
+            "from": 0,
+            "to": 2.4,
+            "bottom": -0.8,
+            "top": 5.6,
+            "start": 2,
+            "end": 0.2,
+            "limit": 0.5,
+            "says": {
+              "way": "Both shoot up.",
+              "end": "The gap stays. It comes to 1/2."
+            }
+          },
+          {
+            "name": "To $2$",
+            "math": "\\displaystyle\\lim_{x \\to \\infty}\\left(\\sqrt{x^2 + 4x} - x\\right) = 2",
+            "first": "sqrt(x^2 + 4*x)",
+            "second": "x",
+            "from": 0,
+            "to": 33,
+            "bottom": -4.8,
+            "top": 36,
+            "start": 1.5,
+            "end": 30,
+            "limit": 2,
+            "says": {
+              "way": "Both climb without end.",
+              "end": "Side by side, with a gap that comes to 2."
+            }
+          },
+          {
+            "name": "To $\\infty$",
+            "math": "\\displaystyle\\lim_{x \\to 0^+}\\left(\\dfrac{1}{x^2} - \\dfrac{1}{x}\\right) = \\infty",
+            "first": "1/x^2",
+            "second": "1/x",
+            "from": 0,
+            "to": 1.15,
+            "bottom": -2.6,
+            "top": 20,
+            "start": 1,
+            "end": 0.235,
+            "says": {
+              "way": "Both shoot up, one of them faster.",
+              "end": "The gap itself grows without end."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hidden-in-a-power",
+      "title": "Hidden in a power",
+      "terms": ["Indeterminate powers", "Limit for e"],
+      "text": "A base near 1 with a huge power, or a base near 0 with a tiny one: the two pull in opposite directions. A log brings the power down to the ground.",
+      "facts": [
+        {
+          "math": "1",
+          "means": "call it $y$ and take the log: $\\ln y = g(x) \\ln f(x)$"
+        },
+        {
+          "math": "2",
+          "means": "find the limit $L$ of $\\ln y$. It is a product, so make a fraction"
+        },
+        {
+          "math": "3",
+          "means": "go back: the answer is $e^L$, not $L$"
+        }
+      ],
+      "try": "Choose a power and follow the result",
+      "drawing": {
+        "kind": "limit",
+        "shows": "power",
+        "curves": [
+          {
+            "name": "$1^\\infty$",
+            "math": "\\displaystyle\\lim_{x \\to \\infty}\\left(1 + \\dfrac{1}{x}\\right)^x = e \\qquad \\ln y \\to 1",
+            "first": "1 + 1/x",
+            "second": "x",
+            "from": 0,
+            "to": 2.6,
+            "bottom": -0.5,
+            "top": 3.4,
+            "start": 2,
+            "end": 1000,
+            "zoomsAt": 0,
+            "limit": 2.718281828459,
+            "says": {
+              "way": "The base sinks to 1 while the power grows.",
+              "end": "They balance at e, about 2.718."
+            }
+          },
+          {
+            "name": "$0^0$",
+            "math": "\\displaystyle\\lim_{x \\to 0^+} x^x = 1 \\qquad \\ln y \\to 0",
+            "first": "x",
+            "second": "x",
+            "from": 0,
+            "to": 1.25,
+            "bottom": -0.22,
+            "top": 1.5,
+            "start": 1.1,
+            "end": 0.002,
+            "limit": 1,
+            "says": {
+              "way": "The base pulls down to 0, the power pulls up to 1.",
+              "end": "The power wins. It comes to 1."
+            }
+          },
+          {
+            "name": "$\\infty^0$",
+            "math": "\\displaystyle\\lim_{x \\to \\infty} x^{1/x} = 1 \\qquad \\ln y \\to 0",
+            "first": "x",
+            "second": "1/x",
+            "from": 0,
+            "to": 13,
+            "bottom": -0.25,
+            "top": 1.7,
+            "start": 3,
+            "end": 10000,
+            "zoomsAt": 0,
+            "limit": 1,
+            "says": {
+              "way": "The base grows, but the power shrinks faster.",
+              "end": "The power wins again. It comes to 1."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Put the number in first and name the form. Then choose an answer, and open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "Find $\\displaystyle\\lim_{x \\to 0}\\dfrac{\\ln(1 + 6x)}{\\sin 2x}$.",
+        "options": [
+          {
+            "text": "$3$",
+            "isRight": true,
+            "says": "Right. The slopes at 0 are 6 and 2."
+          },
+          {
+            "text": "$\\dfrac{1}{3}$",
+            "says": "Top and bottom changed places."
+          },
+          {
+            "text": "$0$",
+            "says": "The top does go to zero, but so does the bottom."
+          }
+        ],
+        "steps": [
+          "Put $0$ in: $\\dfrac{\\ln 1}{\\sin 0} = \\dfrac{0}{0}$, so the rule may be used.",
+          "Take each derivative on its own: $\\dfrac{6/(1 + 6x)}{2\\cos 2x}$.",
+          "Put $0$ in again: $\\dfrac{6}{2} = 3$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "ln(1 + 6*x) / sin(2*x)",
+            "math": "f(x) = \\dfrac{\\ln(1 + 6x)}{\\sin 2x}",
+            "from": -0.12,
+            "to": 1,
+            "bottom": 0,
+            "top": 6
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "Find $\\displaystyle\\lim_{x \\to 0}\\dfrac{x + \\cos x}{e^x + 1}$.",
+        "options": [
+          {
+            "text": "$1$",
+            "says": "That is the answer of the rule, but the rule may not be used here. Put 0 in first."
+          },
+          {
+            "text": "$\\dfrac{1}{2}$",
+            "isRight": true,
+            "says": "Right. Nothing is hidden, so putting the number in is enough."
+          },
+          {
+            "text": "$0$",
+            "says": "Only $x$ goes to zero. What is $\\cos 0$?"
+          }
+        ],
+        "steps": [
+          "Put $0$ in: the top is $0 + \\cos 0 = 1$ and the bottom is $e^0 + 1 = 2$.",
+          "This is a plain number, $\\dfrac{1}{2}$. No form is hidden, so this is the answer.",
+          "The rule would give $\\dfrac{1 - \\sin 0}{e^0} = 1$, which is wrong. That is why you check first."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\lim_{x \\to 0}\\dfrac{e^{2x} - 1 - 2x}{x \\sin x}$.",
+        "options": [
+          {
+            "text": "$0$",
+            "says": "After the first round it is still 0/0. Use the rule once more."
+          },
+          {
+            "text": "$4$",
+            "says": "The top gives 4. Work out the second derivative of the bottom again."
+          },
+          {
+            "text": "$2$",
+            "isRight": true,
+            "says": "Right. Two rounds are needed."
+          }
+        ],
+        "steps": [
+          "Put $0$ in: $0/0$.",
+          "First round: $\\dfrac{2e^{2x} - 2}{\\sin x + x\\cos x}$. At $0$ this is $0/0$ again.",
+          "Second round: $\\dfrac{4e^{2x}}{2\\cos x - x\\sin x}$.",
+          "Put $0$ in: $\\dfrac{4}{2} = 2$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "(exp(2*x) - 1 - 2*x) / (x * sin(x))",
+            "math": "f(x) = \\dfrac{e^{2x} - 1 - 2x}{x \\sin x}",
+            "from": -1.5,
+            "to": 1.03,
+            "bottom": 0,
+            "top": 5
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\lim_{x \\to \\infty}\\dfrac{x^3 + 5e^{2x}}{x + 2e^{2x}}$.",
+        "options": [
+          {
+            "text": "$\\infty$",
+            "says": "A cube is faster than $x$, but both are slower than $e^{2x}$."
+          },
+          {
+            "text": "$\\dfrac{5}{2}$",
+            "isRight": true,
+            "says": "Right. The fastest pieces decide."
+          },
+          {
+            "text": "$1$",
+            "says": "Both have $e^{2x}$, but not the same amount of it."
+          }
+        ],
+        "steps": [
+          "Both grow without end: $\\dfrac{\\infty}{\\infty}$.",
+          "The fastest piece is $e^{2x}$. Divide top and bottom by it: $\\dfrac{x^3/e^{2x} + 5}{x/e^{2x} + 2}$.",
+          "Any power is slower than $e^{2x}$, so $\\dfrac{x^3}{e^{2x}} \\to 0$ and $\\dfrac{x}{e^{2x}} \\to 0$.",
+          "What is left is $\\dfrac{0 + 5}{0 + 2} = \\dfrac{5}{2}$."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\lim_{x \\to \\infty}\\dfrac{x + \\sin x}{x}$.",
+        "options": [
+          {
+            "text": "It has no limit",
+            "says": "The rule gives $1 + \\cos x$, which never settles. That only says the rule cannot help here."
+          },
+          {
+            "text": "$2$",
+            "says": "$\\sin x$ never goes above 1, so it cannot keep up with $x$."
+          },
+          {
+            "text": "$1$",
+            "isRight": true,
+            "says": "Right. The wave stays small while $x$ grows."
+          }
+        ],
+        "steps": [
+          "It is $\\dfrac{\\infty}{\\infty}$, and the rule gives $\\dfrac{1 + \\cos x}{1}$. This swings forever.",
+          "The rule needs a right side with an answer. Here it says nothing, so go another way.",
+          "Divide by $x$: $\\dfrac{x + \\sin x}{x} = 1 + \\dfrac{\\sin x}{x}$.",
+          "$\\sin x$ stays between $-1$ and $1$, so $\\dfrac{\\sin x}{x} \\to 0$ and the limit is $1$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "(x + sin(x)) / x",
+            "math": "f(x) = \\dfrac{x + \\sin x}{x}",
+            "from": 0,
+            "to": 40,
+            "bottom": 0.6,
+            "top": 2.1
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\lim_{x \\to \\infty} x\\left(\\dfrac{\\pi}{2} - \\arctan x\\right)$.",
+        "options": [
+          {
+            "text": "$1$",
+            "isRight": true,
+            "says": "Right. The bracket shrinks like $1/x$."
+          },
+          {
+            "text": "$0$",
+            "says": "The bracket goes to zero, but $x$ grows at the same time."
+          },
+          {
+            "text": "$\\dfrac{\\pi}{2}$",
+            "says": "$\\arctan x$ does not go to zero. It goes to $\\pi/2$."
+          }
+        ],
+        "steps": [
+          "$\\arctan x \\to \\dfrac{\\pi}{2}$, so this is $\\infty \\cdot 0$.",
+          "Move $x$ down: $\\dfrac{\\pi/2 - \\arctan x}{1/x}$, which is $0/0$.",
+          "Use the rule: $\\dfrac{-1/(1 + x^2)}{-1/x^2} = \\dfrac{x^2}{1 + x^2}$.",
+          "Top and bottom have the same power, so the limit is $1$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x * (1.5707963268 - atan(x))",
+            "math": "f(x) = x\\left(\\dfrac{\\pi}{2} - \\arctan x\\right)",
+            "from": 0,
+            "to": 20,
+            "bottom": 0,
+            "top": 1.3
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\lim_{x \\to 0}\\left(\\dfrac{1}{x} - \\dfrac{1}{\\ln(1 + x)}\\right)$.",
+        "options": [
+          {
+            "text": "$0$",
+            "says": "Both grow without end, but not in step. Make one fraction."
+          },
+          {
+            "text": "$-\\dfrac{1}{2}$",
+            "isRight": true,
+            "says": "Right. The second one always stays a little ahead."
+          },
+          {
+            "text": "$\\dfrac{1}{2}$",
+            "says": "The size is right. Check the sign of the top."
+          }
+        ],
+        "steps": [
+          "One fraction: $\\dfrac{\\ln(1 + x) - x}{x\\ln(1 + x)}$, which is $0/0$.",
+          "First round: $\\dfrac{\\dfrac{1}{1 + x} - 1}{\\ln(1 + x) + \\dfrac{x}{1 + x}}$.",
+          "Multiply top and bottom by $1 + x$: $\\dfrac{-x}{(1 + x)\\ln(1 + x) + x}$. Still $0/0$.",
+          "Second round: $\\dfrac{-1}{\\ln(1 + x) + 2}$.",
+          "Put $0$ in: $-\\dfrac{1}{2}$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1/x - 1/ln(1 + x)",
+            "math": "f(x) = \\dfrac{1}{x} - \\dfrac{1}{\\ln(1 + x)}",
+            "from": -0.8,
+            "to": 3,
+            "bottom": -1,
+            "top": 0.2
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\lim_{x \\to 0}(\\cos x + \\sin 2x)^{1/x}$.",
+        "options": [
+          {
+            "text": "$1$",
+            "says": "The base goes to 1, but the power grows without end. This is $1^\\infty$."
+          },
+          {
+            "text": "$2$",
+            "says": "That is the limit of $\\ln y$. One step is missing."
+          },
+          {
+            "text": "$e^2$",
+            "isRight": true,
+            "says": "Right. The log goes to 2, so the power goes to $e^2$."
+          }
+        ],
+        "steps": [
+          "The base goes to $1$ and the power has no end: $1^\\infty$.",
+          "Call it $y$ and take the log: $\\ln y = \\dfrac{\\ln(\\cos x + \\sin 2x)}{x}$, which is $0/0$.",
+          "Use the rule: $\\dfrac{-\\sin x + 2\\cos 2x}{\\cos x + \\sin 2x}$.",
+          "Put $0$ in: $\\ln y \\to \\dfrac{0 + 2}{1 + 0} = 2$.",
+          "Go back: $y \\to e^2 \\approx 7.39$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "exp(ln(cos(x) + sin(2*x)) / x)",
+            "math": "f(x) = (\\cos x + \\sin 2x)^{1/x}",
+            "from": -0.2,
+            "to": 1.2,
+            "bottom": 0,
+            "top": 13
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "For which $a$ is $\\displaystyle\\lim_{x \\to \\infty}\\left(1 + \\dfrac{a}{x}\\right)^{2x} = 9$?",
+        "options": [
+          {
+            "text": "$a = 3$",
+            "says": "That would need the limit $a^2$. It is $e^{2a}$."
+          },
+          {
+            "text": "$a = \\ln 3$",
+            "isRight": true,
+            "says": "Right. The limit is $e^{2a}$, and $e^{2\\ln 3} = 9$."
+          },
+          {
+            "text": "$a = \\ln 9$",
+            "says": "The power is $2x$, so the log goes to $2a$, not to $a$."
+          }
+        ],
+        "steps": [
+          "Take the log: $\\ln y = 2x\\ln\\left(1 + \\dfrac{a}{x}\\right)$, which is $\\infty \\cdot 0$.",
+          "Move $x$ down: $\\dfrac{2\\ln(1 + a/x)}{1/x}$, which is $0/0$.",
+          "The rule gives $\\dfrac{2a}{1 + a/x} \\to 2a$, so $y \\to e^{2a}$.",
+          "$e^{2a} = 9$ means $2a = \\ln 9 = 2\\ln 3$, so $a = \\ln 3 \\approx 1.10$."
+        ]
+      }
+    ]
+  }
+}

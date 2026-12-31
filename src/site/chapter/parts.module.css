@@ -1,0 +1,10 @@
+.parts,
+.practice:not([hidden]) {
+  display: grid;
+}
+
+/* Before the page runs, the address alone decides which part is there. */
+.parts:not([data-running]):has(:target) > :not(:target, :has(:target)),
+.parts:not([data-running], :has(:target)) > :not(:first-child) {
+  display: none;
+}

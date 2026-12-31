@@ -11,6 +11,9 @@
   --strip-width: 72px;
   --bar-height: 0px;
   --header-height: 0px;
+  --panel-width: 288px;
+  /* The bar at the bottom of a chapter. On a phone it is a part of the bar of the menu. */
+  --dock-height: 72px;
 }
 
 @media (width < 768px) {
@@ -24,7 +27,38 @@ body {
   padding: 0 0 var(--bar-height) var(--strip-width);
 }
 
+/*
+ * An open dialog holds the page still. The names beside the page cover nothing, and a narrow window
+ * does not show them, so the page goes on scrolling at every width.
+ */
+html:has([data-docked='true'][open]) {
+  overflow: auto;
+}
+
+/* Beside a subject the menu stays open when there is room for it. */
+@media (width >= 1280px) {
+  body:has([data-docked='true'][open]) {
+    padding-left: var(--panel-width);
+  }
+}
+
+/* A formula is set a little larger than the text around it, and never wider than its place. */
+.katex {
+  font-size: 1.08em;
+  white-space: nowrap;
+}
+
 /* The light of a page that does not scroll reaches the edge of the window. */
 html {
   scrollbar-gutter: auto;
+}
+
+/* One part of a chapter fades into the next. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-fast);
 }

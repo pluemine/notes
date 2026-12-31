@@ -1,0 +1,66 @@
+/* As high as asked for, or lower where its width does not fit. */
+.figure {
+  position: relative;
+  width: min(100%, var(--figure-height) * var(--ratio));
+  aspect-ratio: var(--ratio);
+}
+
+.figure svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.figure path {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.figure path[data-look='faint'] {
+  stroke: var(--color-line-strong);
+  stroke-width: 1.5;
+}
+
+.figure path[data-look='dashed'] {
+  stroke: var(--color-ink-muted);
+  stroke-dasharray: 3 5;
+  stroke-width: 1.5;
+}
+
+.figure path[data-look='filled'] {
+  fill: color-mix(in oklab, var(--color-blue) 16%, var(--color-canvas));
+  stroke: none;
+  transition: fill var(--duration-fast);
+}
+
+.figure[data-best='true'] path[data-look='filled'] {
+  fill: color-mix(in oklab, var(--color-blue) 40%, var(--color-canvas));
+}
+
+.figure span {
+  position: absolute;
+  font: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  translate: -50% -50%;
+}
+
+.figure span[data-side='above'] {
+  translate: -50% calc(-100% - var(--space-1));
+}
+
+.figure span[data-side='below'] {
+  translate: -50% var(--space-1);
+}
+
+.figure span[data-side='left'] {
+  translate: calc(-100% - var(--space-2)) -50%;
+}
+
+.figure span[data-side='right'] {
+  translate: var(--space-2) -50%;
+}

@@ -1,0 +1,52 @@
+.stage {
+  container-type: inline-size;
+  padding-bottom: var(--space-4);
+}
+
+/* The shape stands above its curve, and beside it where there is room for both. */
+.both {
+  --figure-height: clamp(160px, 21svh, 240px);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  justify-items: center;
+}
+
+.both .plot {
+  width: 100%;
+  height: clamp(150px, 19svh, 220px);
+}
+
+.up,
+.across {
+  position: absolute;
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+  pointer-events: none;
+}
+
+.up {
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+}
+
+.across {
+  top: calc(100% + var(--space-2));
+  right: 0;
+}
+
+@container (width >= 440px) {
+  .both {
+    --figure-height: clamp(240px, 43svh, 440px);
+
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    column-gap: var(--space-8);
+    padding-top: var(--space-5);
+    align-items: center;
+  }
+
+  .both .plot {
+    height: calc(var(--figure-height) * 0.8);
+  }
+}

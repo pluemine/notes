@@ -1,0 +1,20 @@
+.shown {
+  min-width: 0;
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (width >= 1024px) {
+  .shown {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+
+  .actions {
+    grid-column: 1;
+    align-self: start;
+  }
+}

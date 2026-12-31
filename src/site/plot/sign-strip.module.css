@@ -1,0 +1,72 @@
+.strip {
+  font: var(--type-caption);
+}
+
+/* Two strips under one plot. */
+:not(:first-child) > .strip {
+  margin-top: var(--space-3);
+}
+
+.strip ul {
+  display: flex;
+}
+
+.strip li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  justify-content: center;
+  position: relative;
+  padding-top: 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity var(--duration-fast);
+  container-type: inline-size;
+}
+
+/* A gap of two pixels where one stretch ends and the next begins. */
+.strip li::before {
+  position: absolute;
+  inset: 0 1px auto;
+  height: 3px;
+  content: '';
+  background: var(--tone);
+}
+
+.strip li:first-child::before {
+  left: 0;
+}
+
+.strip li:last-child::before {
+  right: 0;
+}
+
+.strip li[data-here='false'] {
+  opacity: 0.4;
+}
+
+.strip b {
+  font: var(--type-ui);
+  color: var(--tone);
+}
+
+.strip li span {
+  color: var(--color-ink-secondary);
+}
+
+.stops {
+  position: relative;
+  height: 21px;
+  color: var(--color-ink-muted);
+}
+
+.stops span {
+  position: absolute;
+  translate: -50%;
+}
+
+@container (width < 104px) {
+  .strip li span {
+    display: none;
+  }
+}

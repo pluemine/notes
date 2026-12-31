@@ -25,6 +25,8 @@ const subject = (id: string, group: string, field: string, order: number): Subje
   group,
   field,
   order,
+  summary: 'What it is about.',
+  chapters: [],
 });
 
 describe('arrangeMaps', () => {

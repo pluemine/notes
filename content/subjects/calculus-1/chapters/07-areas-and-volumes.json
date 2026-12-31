@@ -1,0 +1,1641 @@
+{
+  "name": "Areas and volumes",
+  "question": "How much room is there between two curves, or inside a solid?",
+  "parts": [
+    {
+      "id": "between-curves",
+      "title": "Between curves",
+      "terms": ["Area between curves"],
+      "text": "Cut the area into thin upright strips. Each is as high as the upper curve less the lower one. An integral adds them up.",
+      "facts": [
+        {
+          "name": "Area",
+          "means": "$\\int_a^b (\\text{upper} - \\text{lower})\\,dx$"
+        },
+        {
+          "name": "Ends",
+          "means": "set the curves equal"
+        },
+        {
+          "name": "Crossing",
+          "means": "cut there, or parts cancel out"
+        }
+      ],
+      "try": "Choose an area, then collect its strips",
+      "drawing": {
+        "kind": "between",
+        "curves": [
+          {
+            "name": "Bowl",
+            "math": "\\int_{-1}^{2} \\big((x + 2) - x^2\\big)\\,dx = \\dfrac{9}{2}",
+            "first": "x + 2",
+            "second": "x^2",
+            "over": [-1, 2],
+            "from": -1.6,
+            "to": 2.6,
+            "bottom": -0.5,
+            "top": 5
+          },
+          {
+            "name": "Crossing",
+            "math": "\\int_0^{\\pi} |\\cos x - \\sin x|\\,dx = 2\\sqrt{2}",
+            "first": "cos(x)",
+            "second": "sin(x)",
+            "over": [0, 3.141592653589793],
+            "from": -0.25,
+            "to": 3.4,
+            "bottom": -1.25,
+            "top": 1.35
+          },
+          {
+            "name": "Two tops",
+            "math": "\\int_0^1 \\sqrt{x}\\,dx + \\int_1^2 (2 - x)\\,dx = \\dfrac{7}{6}",
+            "first": "(sqrt(abs(x)) + 2 - x - abs(sqrt(abs(x)) - 2 + x)) / 2",
+            "second": "0",
+            "over": [0, 2],
+            "from": -0.2,
+            "to": 2.2,
+            "bottom": -0.25,
+            "top": 1.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "turn-it-sideways",
+      "title": "Turn it sideways",
+      "terms": ["Integrate over y"],
+      "text": "When the top curve changes halfway, lay the strips down. From left to right, one integral is enough.",
+      "facts": [
+        {
+          "name": "Area",
+          "means": "$\\int_c^d (\\text{right} - \\text{left})\\,dy$"
+        },
+        {
+          "name": "First",
+          "means": "solve for $x$: $y = \\sqrt{x}$ becomes $x = y^2$"
+        },
+        {
+          "name": "Ends",
+          "means": "heights, not places on the x-axis"
+        }
+      ],
+      "try": "Choose an area, then go up through it",
+      "drawing": {
+        "kind": "between",
+        "curves": [
+          {
+            "name": "As before",
+            "math": "\\int_0^1 \\big((2 - y) - y^2\\big)\\,dy = \\dfrac{7}{6}",
+            "first": "2 - x",
+            "second": "x^2",
+            "isLying": true,
+            "over": [0, 1],
+            "from": -0.2,
+            "to": 2.2,
+            "bottom": -0.25,
+            "top": 1.3
+          },
+          {
+            "name": "Bowl",
+            "math": "\\int_{-1}^{2} \\big((y + 2) - y^2\\big)\\,dy = \\dfrac{9}{2}",
+            "first": "x + 2",
+            "second": "x^2",
+            "isLying": true,
+            "over": [-1, 2],
+            "from": -0.4,
+            "to": 4.6,
+            "bottom": -1.5,
+            "top": 2.5
+          },
+          {
+            "name": "Two bowls",
+            "math": "\\int_{-1}^{1} \\big((2 - y^2) - y^2\\big)\\,dy = \\dfrac{8}{3}",
+            "first": "2 - x^2",
+            "second": "x^2",
+            "isLying": true,
+            "over": [-1, 1],
+            "from": -0.3,
+            "to": 2.3,
+            "bottom": -1.3,
+            "top": 1.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "slice-by-slice",
+      "title": "Slice by slice",
+      "terms": ["Volume by cross-sections"],
+      "text": "A solid is a stack of thin slices. Find the area of one slice at any place $x$. Adding up the slices gives the volume, just as strips give an area.",
+      "facts": [
+        {
+          "name": "Volume",
+          "means": "$\\int_a^b A(x)\\,dx$"
+        },
+        {
+          "name": "Slice",
+          "means": "cut straight across, then find its area from $x$"
+        },
+        {
+          "name": "Similar",
+          "means": "in a pyramid or a cone, sizes shrink in step with the height"
+        }
+      ],
+      "try": "Choose a solid, then go through its slices",
+      "drawing": {
+        "kind": "slices",
+        "curves": [
+          {
+            "name": "Ball",
+            "curve": {
+              "formula": "3.141592653589793 * (6*x - x^2)",
+              "math": "\\int_0^6 \\pi(6x - x^2)\\,dx = 36\\pi",
+              "from": 0,
+              "to": 6,
+              "bottom": -1.5,
+              "top": 31
+            },
+            "over": [0, 6],
+            "across": "Height",
+            "unit": "cm",
+            "figure": {
+              "from": -3.4,
+              "to": 3.4,
+              "bottom": -0.35,
+              "top": 6.35,
+              "pieces": [
+                {
+                  "center": [0, 3],
+                  "radius": 3,
+                  "from": "-90 - 114.591559 * atan(sqrt(x / (6 - x)))",
+                  "to": "-90 + 114.591559 * atan(sqrt(x / (6 - x)))",
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 3],
+                  "radius": 3
+                },
+                {
+                  "solid": "cylinder",
+                  "base": [0, "x"],
+                  "radius": "sqrt(abs(6*x - x^2))",
+                  "height": 0
+                }
+              ],
+              "labels": []
+            },
+            "says": {
+              "way": "Every slice is a circle, and the middle one is the largest.",
+              "end": "All slices together are four thirds of π times 3³."
+            }
+          },
+          {
+            "name": "Pyramid",
+            "curve": {
+              "formula": "(4 - 2*x/3)^2",
+              "math": "\\int_0^6 \\Big(4 - \\dfrac{2x}{3}\\Big)^2 dx = 32",
+              "from": 0,
+              "to": 6,
+              "bottom": -0.8,
+              "top": 17
+            },
+            "over": [0, 6],
+            "across": "Height",
+            "unit": "m",
+            "figure": {
+              "from": -3.4,
+              "to": 3.4,
+              "bottom": -0.95,
+              "top": 6.35,
+              "pieces": [
+                {
+                  "points": [
+                    [-2.8, -0.6],
+                    [1.2, -0.6],
+                    ["0.6*(2 - x/3)", "-0.3*(2 - x/3) + x"],
+                    ["-1.4*(2 - x/3)", "-0.3*(2 - x/3) + x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [1.2, -0.6],
+                    [2.8, 0.6],
+                    ["1.4*(2 - x/3)", "0.3*(2 - x/3) + x"],
+                    ["0.6*(2 - x/3)", "-0.3*(2 - x/3) + x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [2.8, 0.6],
+                    [-1.2, 0.6],
+                    ["-0.6*(2 - x/3)", "0.3*(2 - x/3) + x"],
+                    ["1.4*(2 - x/3)", "0.3*(2 - x/3) + x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-1.2, 0.6],
+                    [-2.8, -0.6],
+                    ["-1.4*(2 - x/3)", "-0.3*(2 - x/3) + x"],
+                    ["-0.6*(2 - x/3)", "0.3*(2 - x/3) + x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-1.2, 0.6],
+                    [2.8, 0.6]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [-1.2, 0.6],
+                    [-2.8, -0.6]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [-1.2, 0.6],
+                    [0, 6]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [-2.8, -0.6],
+                    [1.2, -0.6],
+                    [2.8, 0.6]
+                  ]
+                },
+                {
+                  "points": [
+                    [-2.8, -0.6],
+                    [0, 6]
+                  ]
+                },
+                {
+                  "points": [
+                    [1.2, -0.6],
+                    [0, 6]
+                  ]
+                },
+                {
+                  "points": [
+                    [2.8, 0.6],
+                    [0, 6]
+                  ]
+                },
+                {
+                  "points": [
+                    ["-1.4*(2 - x/3)", "-0.3*(2 - x/3) + x"],
+                    ["0.6*(2 - x/3)", "-0.3*(2 - x/3) + x"],
+                    ["1.4*(2 - x/3)", "0.3*(2 - x/3) + x"],
+                    ["-0.6*(2 - x/3)", "0.3*(2 - x/3) + x"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": []
+            },
+            "says": {
+              "way": "Every slice is a square, and its side shrinks to zero.",
+              "end": "A third of the box around it: 16 × 6 ÷ 3."
+            }
+          },
+          {
+            "name": "Squares",
+            "curve": {
+              "formula": "4 * (4 - x^2)",
+              "math": "\\int_{-2}^{2} \\big(2\\sqrt{4 - x^2}\\big)^2 dx = \\dfrac{128}{3}",
+              "from": -2,
+              "to": 2,
+              "bottom": -0.8,
+              "top": 17
+            },
+            "over": [-2, 2],
+            "across": "Place",
+            "unit": "cm",
+            "figure": {
+              "from": -2.9,
+              "to": 2.9,
+              "bottom": -0.95,
+              "top": 5.0,
+              "pieces": [
+                {
+                  "points": [
+                    [2.0, 0.0],
+                    [2.062, 0.052],
+                    [2.109, 0.104],
+                    [2.139, 0.155],
+                    [2.153, 0.205],
+                    [2.151, 0.254],
+                    [2.132, 0.3],
+                    [2.097, 0.344],
+                    [2.046, 0.386],
+                    [1.98, 0.424],
+                    [1.898, 0.46],
+                    [1.802, 0.491],
+                    [1.693, 0.52],
+                    [1.57, 0.544],
+                    [1.436, 0.564],
+                    [1.29, 0.58],
+                    [1.135, 0.591],
+                    [0.971, 0.598],
+                    [0.8, 0.6],
+                    [0.623, 0.598],
+                    [0.441, 0.591],
+                    [0.255, 0.58],
+                    [0.068, 0.564],
+                    [-0.12, 0.544],
+                    [-0.307, 0.52],
+                    [-0.492, 0.491],
+                    [-0.673, 0.46],
+                    [-0.849, 0.424],
+                    [-1.018, 0.386],
+                    [-1.179, 0.344],
+                    [-1.332, 0.3],
+                    [-1.475, 0.254],
+                    [-1.606, 0.205],
+                    [-1.725, 0.155],
+                    [-1.831, 0.104],
+                    [-1.923, 0.052],
+                    [-2.0, 0.0],
+                    [-2.062, -0.052],
+                    [-2.109, -0.104],
+                    [-2.139, -0.155],
+                    [-2.153, -0.205],
+                    [-2.151, -0.254],
+                    [-2.132, -0.3],
+                    [-2.097, -0.344],
+                    [-2.046, -0.386],
+                    [-1.98, -0.424],
+                    [-1.898, -0.46],
+                    [-1.802, -0.491],
+                    [-1.693, -0.52],
+                    [-1.57, -0.544],
+                    [-1.436, -0.564],
+                    [-1.29, -0.58],
+                    [-1.135, -0.591],
+                    [-0.971, -0.598],
+                    [-0.8, -0.6],
+                    [-0.623, -0.598],
+                    [-0.441, -0.591],
+                    [-0.255, -0.58],
+                    [-0.068, -0.564],
+                    [0.12, -0.544],
+                    [0.307, -0.52],
+                    [0.492, -0.491],
+                    [0.673, -0.46],
+                    [0.849, -0.424],
+                    [1.018, -0.386],
+                    [1.179, -0.344],
+                    [1.332, -0.3],
+                    [1.475, -0.254],
+                    [1.606, -0.205],
+                    [1.725, -0.155],
+                    [1.831, -0.104],
+                    [1.923, -0.052]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [-2.0, 0.0],
+                    [-1.65, 1.436],
+                    [-1.451, 2.005],
+                    [-1.279, 2.423],
+                    [-1.12, 2.76],
+                    [-0.971, 3.043],
+                    [-0.829, 3.285],
+                    [-0.692, 3.496],
+                    [-0.56, 3.68],
+                    [-0.432, 3.842],
+                    [-0.307, 3.984],
+                    [-0.186, 4.108],
+                    [-0.067, 4.216],
+                    [0.049, 4.309],
+                    [0.163, 4.388],
+                    [0.275, 4.454],
+                    [0.384, 4.507],
+                    [0.491, 4.548],
+                    [0.596, 4.577],
+                    [0.699, 4.594],
+                    [0.8, 4.6],
+                    [0.899, 4.594],
+                    [0.996, 4.577],
+                    [1.091, 4.548],
+                    [1.184, 4.507],
+                    [1.275, 4.454],
+                    [1.363, 4.388],
+                    [1.449, 4.309],
+                    [1.533, 4.216],
+                    [1.614, 4.108],
+                    [1.693, 3.984],
+                    [1.768, 3.842],
+                    [1.84, 3.68],
+                    [1.908, 3.496],
+                    [1.971, 3.285],
+                    [2.029, 3.043],
+                    [2.08, 2.76],
+                    [2.121, 2.423],
+                    [2.149, 2.005],
+                    [2.15, 1.436],
+                    [2.0, 0.0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-2.0, 0.0],
+                    [-2.15, 1.062],
+                    [-2.149, 1.482],
+                    [-2.121, 1.791],
+                    [-2.08, 2.04],
+                    [-2.029, 2.249],
+                    [-1.971, 2.428],
+                    [-1.908, 2.584],
+                    [-1.84, 2.72],
+                    [-1.768, 2.84],
+                    [-1.693, 2.944],
+                    [-1.614, 3.036],
+                    [-1.533, 3.116],
+                    [-1.449, 3.185],
+                    [-1.363, 3.243],
+                    [-1.275, 3.292],
+                    [-1.184, 3.331],
+                    [-1.091, 3.362],
+                    [-0.996, 3.383],
+                    [-0.899, 3.396],
+                    [-0.8, 3.4],
+                    [-0.699, 3.396],
+                    [-0.596, 3.383],
+                    [-0.491, 3.362],
+                    [-0.384, 3.331],
+                    [-0.275, 3.292],
+                    [-0.163, 3.243],
+                    [-0.049, 3.185],
+                    [0.067, 3.116],
+                    [0.186, 3.036],
+                    [0.307, 2.944],
+                    [0.432, 2.84],
+                    [0.56, 2.72],
+                    [0.692, 2.584],
+                    [0.829, 2.428],
+                    [0.971, 2.249],
+                    [1.12, 2.04],
+                    [1.279, 1.791],
+                    [1.451, 1.482],
+                    [1.65, 1.062],
+                    [2.0, 0.0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["x - 0.4*sqrt(abs(4 - x^2))", "-0.3*sqrt(abs(4 - x^2))"],
+                    ["x + 0.4*sqrt(abs(4 - x^2))", "0.3*sqrt(abs(4 - x^2))"],
+                    ["x + 0.4*sqrt(abs(4 - x^2))", "2.3*sqrt(abs(4 - x^2))"],
+                    ["x - 0.4*sqrt(abs(4 - x^2))", "1.7*sqrt(abs(4 - x^2))"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["x - 0.4*sqrt(abs(4 - x^2))", "-0.3*sqrt(abs(4 - x^2))"],
+                    ["x + 0.4*sqrt(abs(4 - x^2))", "0.3*sqrt(abs(4 - x^2))"],
+                    ["x + 0.4*sqrt(abs(4 - x^2))", "2.3*sqrt(abs(4 - x^2))"],
+                    ["x - 0.4*sqrt(abs(4 - x^2))", "1.7*sqrt(abs(4 - x^2))"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": []
+            },
+            "says": {
+              "way": "The base is a circle, and on every line across stands a square.",
+              "end": "No turning is needed. The area of a slice is enough."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "spin-it-round",
+      "title": "Spin it round",
+      "terms": ["Solid of revolution", "Disk method"],
+      "text": "Turn a flat area about a line, and it leaves a solid behind. A strip that stands on the line draws a full disc, so every slice is a circle.",
+      "facts": [
+        {
+          "name": "Disc",
+          "means": "$\\pi r^2$, where $r$ is the height of the curve"
+        },
+        {
+          "name": "Volume",
+          "means": "$\\int_a^b \\pi f(x)^2\\,dx$"
+        },
+        {
+          "name": "Square first",
+          "means": "then integrate, never the other way round"
+        }
+      ],
+      "try": "Choose an area, then turn it",
+      "drawing": {
+        "kind": "turn",
+        "curves": [
+          {
+            "name": "Triangle",
+            "math": "\\int_0^4 \\pi\\Big(\\dfrac{x}{2}\\Big)^2 dx = \\dfrac{16\\pi}{3}",
+            "first": "x / 2",
+            "second": "0",
+            "over": [0, 4],
+            "axis": {
+              "y": 0
+            },
+            "at": 2.6,
+            "from": -1.284,
+            "to": 5.884,
+            "bottom": -2.24,
+            "top": 2.24,
+            "says": {
+              "way": "The marked strip draws a disc.",
+              "end": "A triangle becomes a cone."
+            }
+          },
+          {
+            "name": "Root",
+            "math": "\\int_0^4 \\pi\\big(\\sqrt{x}\\big)^2 dx = 8\\pi",
+            "first": "sqrt(abs(x))",
+            "second": "0",
+            "over": [0, 4],
+            "axis": {
+              "y": 0
+            },
+            "at": 2.2,
+            "from": -1.284,
+            "to": 5.884,
+            "bottom": -2.24,
+            "top": 2.24,
+            "says": {
+              "way": "The marked strip draws a disc.",
+              "end": "The root becomes a bowl that lies on its side."
+            }
+          },
+          {
+            "name": "Half circle",
+            "math": "\\int_{-2}^{2} \\pi(4 - x^2)\\,dx = \\dfrac{32\\pi}{3}",
+            "first": "sqrt(abs(4 - x^2))",
+            "second": "0",
+            "over": [-2, 2],
+            "axis": {
+              "y": 0
+            },
+            "at": 0.9,
+            "from": -3.584,
+            "to": 3.584,
+            "bottom": -2.24,
+            "top": 2.24,
+            "says": {
+              "way": "The marked strip draws a disc.",
+              "end": "A half circle becomes a ball."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "leave-a-hole",
+      "title": "Leave a hole",
+      "terms": ["Washer method"],
+      "text": "If there is a gap between the area and the line, the strip draws a ring. Take the disc of the outer radius and cut out the disc of the inner one.",
+      "facts": [
+        {
+          "name": "Ring",
+          "means": "$\\pi(R^2 - r^2)$"
+        },
+        {
+          "name": "Volume",
+          "means": "$\\int_a^b \\pi(R^2 - r^2)\\,dx$"
+        },
+        {
+          "name": "Careful",
+          "means": "$\\pi(R - r)^2$ is a different, smaller thing"
+        }
+      ],
+      "try": "Choose an area, then turn it",
+      "drawing": {
+        "kind": "turn",
+        "curves": [
+          {
+            "name": "Bar",
+            "math": "\\int_0^4 \\pi(2^2 - 1^2)\\,dx = 12\\pi",
+            "first": "2",
+            "second": "1",
+            "over": [0, 4],
+            "axis": {
+              "y": 0
+            },
+            "at": 2.2,
+            "from": -1.584,
+            "to": 5.584,
+            "bottom": -2.24,
+            "top": 2.24,
+            "says": {
+              "way": "There is a gap, so the strip draws a ring.",
+              "end": "A bar beside the line becomes a pipe."
+            }
+          },
+          {
+            "name": "Curve and line",
+            "math": "\\int_0^4 \\pi\\Big(x - \\dfrac{x^2}{4}\\Big)dx = \\dfrac{8\\pi}{3}",
+            "first": "sqrt(abs(x))",
+            "second": "x / 2",
+            "over": [0, 4],
+            "axis": {
+              "y": 0
+            },
+            "at": 1.6,
+            "from": -1.284,
+            "to": 5.884,
+            "bottom": -2.24,
+            "top": 2.24,
+            "says": {
+              "way": "There is a gap, so the strip draws a ring.",
+              "end": "A bowl with a cone cut out of it."
+            }
+          },
+          {
+            "name": "Wave",
+            "math": "\\int_0^{2\\pi} \\pi\\Big(\\Big(2 + \\dfrac{\\sin x}{2}\\Big)^2 - 1\\Big)dx = \\dfrac{25\\pi^2}{4}",
+            "first": "2 + sin(x) / 2",
+            "second": "1",
+            "over": [0, 6.283185307179586],
+            "axis": {
+              "y": 0
+            },
+            "at": 1.5,
+            "from": -1.33,
+            "to": 7.63,
+            "bottom": -2.8,
+            "top": 2.8,
+            "says": {
+              "way": "There is a gap, so the strip draws a ring.",
+              "end": "The outside follows the wave, and the hole is straight."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "move-the-line",
+      "title": "Move the line",
+      "terms": ["Other axis of rotation"],
+      "text": "A radius is a distance to the line, wherever the line is. Measure from the line to each edge, and nothing else changes.",
+      "facts": [
+        {
+          "name": "Below",
+          "means": "line $y = -1$: the radius is $f(x) + 1$"
+        },
+        {
+          "name": "Above",
+          "means": "line $y = 2$: the radius is $2 - f(x)$"
+        },
+        {
+          "name": "Upright",
+          "means": "about $x = 0$: write $x$ from $y$, then use $dy$"
+        }
+      ],
+      "try": "Choose a line, then turn the area about it",
+      "drawing": {
+        "kind": "turn",
+        "curves": [
+          {
+            "name": "Below",
+            "math": "\\int_0^4 \\pi\\big((\\sqrt{x} + 1)^2 - 1^2\\big)dx = \\dfrac{56\\pi}{3}",
+            "first": "sqrt(abs(x))",
+            "second": "0",
+            "over": [0, 4],
+            "axis": {
+              "y": -1
+            },
+            "at": 2.4,
+            "from": -3.076,
+            "to": 7.676,
+            "bottom": -4.36,
+            "top": 2.36,
+            "says": {
+              "way": "The x-axis is now one step away from the line.",
+              "end": "The gap below the area leaves a hole."
+            }
+          },
+          {
+            "name": "Above",
+            "math": "\\int_0^2 \\pi\\big(2^2 - (2 - 2x + x^2)^2\\big)dx = \\dfrac{64\\pi}{15}",
+            "first": "2*x - x^2",
+            "second": "0",
+            "over": [0, 2],
+            "axis": {
+              "y": 2
+            },
+            "at": 1,
+            "from": -2.584,
+            "to": 4.584,
+            "bottom": -0.24,
+            "top": 4.24,
+            "says": {
+              "way": "The far edge is now the x-axis, so R is 2.",
+              "end": "A cylinder with a waisted hole."
+            }
+          },
+          {
+            "name": "Upright",
+            "math": "\\int_0^4 \\pi\\big(\\sqrt{y}\\big)^2 dy = 8\\pi",
+            "first": "sqrt(abs(x))",
+            "second": "0",
+            "over": [0, 4],
+            "axis": {
+              "x": 0
+            },
+            "at": 2.4,
+            "from": -4.211,
+            "to": 4.211,
+            "bottom": -0.382,
+            "top": 4.882,
+            "says": {
+              "way": "Lying strips meet the y-axis, so each draws a disc.",
+              "end": "The curve becomes a standing bowl."
+            },
+            "isLying": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "peel-it-in-shells",
+      "title": "Peel it in shells",
+      "terms": ["Shell method", "Cylindrical shells"],
+      "text": "A strip that stands along the line draws a thin tube. Cut the tube open, and it is a flat sheet: as wide as the circle is round, as high as the strip.",
+      "facts": [
+        {
+          "name": "Shell",
+          "means": "$2\\pi \\cdot \\text{radius} \\cdot \\text{height}$"
+        },
+        {
+          "name": "Volume",
+          "means": "$\\int_a^b 2\\pi x\\,f(x)\\,dx$ about $x = 0$"
+        },
+        {
+          "name": "Good for",
+          "means": "areas that are hard to solve for the other letter"
+        }
+      ],
+      "try": "Choose an area, then turn it",
+      "drawing": {
+        "kind": "turn",
+        "curves": [
+          {
+            "name": "Under a curve",
+            "math": "\\int_0^2 2\\pi x \\cdot x^2\\,dx = 8\\pi",
+            "first": "x^2",
+            "second": "0",
+            "over": [0, 2],
+            "axis": {
+              "x": 0
+            },
+            "at": 1.4,
+            "from": -4.659,
+            "to": 4.659,
+            "bottom": -0.912,
+            "top": 4.912,
+            "says": {
+              "way": "The strip goes round and draws a tube.",
+              "end": "A cylinder with a bowl pressed into it."
+            }
+          },
+          {
+            "name": "Hump",
+            "math": "\\int_0^2 2\\pi x(2x^2 - x^3)\\,dx = \\dfrac{16\\pi}{5}",
+            "first": "2*x^2 - x^3",
+            "second": "0",
+            "over": [0, 2],
+            "axis": {
+              "x": 0
+            },
+            "at": 1.35,
+            "from": -2.24,
+            "to": 2.24,
+            "bottom": -0.95,
+            "top": 1.85,
+            "says": {
+              "way": "The strip goes round and draws a tube.",
+              "end": "As discs, this needs x from a cubic."
+            }
+          },
+          {
+            "name": "Another line",
+            "math": "\\int_0^2 2\\pi(2 - x)x^2\\,dx = \\dfrac{8\\pi}{3}",
+            "first": "x^2",
+            "second": "0",
+            "over": [0, 2],
+            "axis": {
+              "x": 2
+            },
+            "at": 1.3,
+            "from": -2.659,
+            "to": 6.659,
+            "bottom": -0.912,
+            "top": 4.912,
+            "says": {
+              "way": "The line is x = 2, so the radius is 2 − x.",
+              "end": "The same area, and a much smaller solid."
+            }
+          },
+          {
+            "name": "Lying strips",
+            "math": "\\int_0^1 2\\pi y(2 - y - y^2)\\,dy = \\dfrac{5\\pi}{6}",
+            "first": "2 - x",
+            "second": "x^2",
+            "over": [0, 1],
+            "axis": {
+              "y": 0
+            },
+            "at": 0.5,
+            "from": -0.942,
+            "to": 2.642,
+            "bottom": -1.12,
+            "top": 1.12,
+            "says": {
+              "way": "The strip lies along the x-axis, so y is its radius.",
+              "end": "One integral. Discs would need two."
+            },
+            "isLying": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "curve-length",
+      "title": "Curve length",
+      "terms": ["Arc length"],
+      "text": "Follow the curve with straight pieces. A piece goes $dx$ across and $f'(x)\\,dx$ up, so Pythagoras gives its length.",
+      "facts": [
+        {
+          "name": "Piece",
+          "means": "$\\sqrt{1 + f'(x)^2}\\,dx$"
+        },
+        {
+          "name": "Length",
+          "means": "$\\int_a^b \\sqrt{1 + f'(x)^2}\\,dx$"
+        },
+        {
+          "name": "Trick",
+          "means": "look for a full square: then the root goes away"
+        }
+      ],
+      "try": "Choose a curve, then cut the pieces in half",
+      "drawing": {
+        "kind": "length",
+        "curves": [
+          {
+            "name": "Circle",
+            "math": "\\int_0^2 \\dfrac{2}{\\sqrt{4 - x^2}}\\,dx = \\pi",
+            "formula": "sqrt(abs(4 - x^2))",
+            "over": [0, 2],
+            "from": -0.971,
+            "to": 2.971,
+            "bottom": -0.232,
+            "top": 2.232,
+            "says": {
+              "way": "Every cut makes the pieces a little longer together.",
+              "end": "They come to π, a quarter of the way round."
+            }
+          },
+          {
+            "name": "Chain",
+            "math": "\\int_{-1}^{1} \\dfrac{e^x + e^{-x}}{2}\\,dx = e - \\dfrac{1}{e}",
+            "formula": "(exp(x) + exp(-x)) / 2",
+            "over": [-1, 1],
+            "from": -1.232,
+            "to": 1.232,
+            "bottom": 0.355,
+            "top": 1.895,
+            "says": {
+              "way": "Every cut makes the pieces a little longer together.",
+              "end": "Here the root is the height of the chain itself."
+            }
+          },
+          {
+            "name": "Full square",
+            "math": "\\int_1^3 \\Big(\\dfrac{x^2}{2} + \\dfrac{1}{2x^2}\\Big)dx = \\dfrac{14}{3}",
+            "formula": "x^3 / 6 + 1 / (2*x)",
+            "over": [1, 3],
+            "from": -1.942,
+            "to": 5.942,
+            "bottom": 0.136,
+            "top": 5.064,
+            "says": {
+              "way": "Every cut makes the pieces a little longer together.",
+              "end": "The slope has a minus, and the root has a plus."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pick-the-cut",
+      "title": "Pick the cut",
+      "terms": ["Washer or shell"],
+      "text": "Draw the area and the line first. Then ask the questions from the top and stop at the first yes.",
+      "facts": [
+        {
+          "name": "Across",
+          "means": "strip across: disc or ring"
+        },
+        {
+          "name": "Along",
+          "means": "strip along the line: shell"
+        },
+        {
+          "name": "Both",
+          "means": "give the same volume, so take the easy one"
+        }
+      ],
+      "try": "Choose a task and see where it stops",
+      "drawing": {
+        "kind": "decide",
+        "ways": [
+          {
+            "ask": "Is only a flat area asked for?",
+            "way": "Upper less lower"
+          },
+          {
+            "ask": "Is it the length of a line?",
+            "way": "Curve length"
+          },
+          {
+            "ask": "Is it a solid that was not turned?",
+            "way": "Slice by slice"
+          },
+          {
+            "ask": "Would discs need the other letter?",
+            "way": "Peel it in shells"
+          },
+          {
+            "ask": "Is there a gap to the line?",
+            "way": "Leave a hole"
+          },
+          {
+            "ask": "Does the area stand on the line?",
+            "way": "Spin it round"
+          }
+        ],
+        "examples": [
+          {
+            "name": "Area from $x^2$ to $4$",
+            "takes": "Upper less lower",
+            "says": "The ends are $-2$ and $2$. Add up $4 - x^2$."
+          },
+          {
+            "name": "Length of $x^2$",
+            "takes": "Curve length",
+            "says": "$f' = 2x$, so add up $\\sqrt{1 + 4x^2}$."
+          },
+          {
+            "name": "Pyramid",
+            "takes": "Slice by slice",
+            "says": "A slice is a square. Its side shrinks with the height."
+          },
+          {
+            "name": "$2x^2 - x^3$ about $x = 0$",
+            "takes": "Peel it in shells",
+            "says": "Keep $x$. Add up $2\\pi x(2x^2 - x^3)$."
+          },
+          {
+            "name": "$x^2$ to $x$ about $y = 0$",
+            "takes": "Leave a hole",
+            "says": "$R = x$ and $r = x^2$. Add up $\\pi(x^2 - x^4)$."
+          },
+          {
+            "name": "$\\sqrt{x}$ about $y = 0$",
+            "takes": "Spin it round",
+            "says": "$r = \\sqrt{x}$. Add up $\\pi x$."
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Draw the area and the line first. Then choose an answer, and open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "Find the area between $y = 2x$ and $y = x^2$.",
+        "options": [
+          {
+            "text": "$\\dfrac{4}{3}$",
+            "isRight": true,
+            "says": "Right. The line is on top from $0$ to $2$."
+          },
+          {
+            "text": "$\\dfrac{8}{3}$",
+            "says": "That is only the area under $x^2$. Take it from the area under the line."
+          },
+          {
+            "text": "$\\dfrac{20}{3}$",
+            "says": "The two areas were added. Subtract the lower one."
+          }
+        ],
+        "steps": [
+          "They meet where $x^2 = 2x$, so at $x = 0$ and $x = 2$.",
+          "Between them the line is on top: $\\displaystyle\\int_0^2 (2x - x^2)\\,dx$.",
+          "$\\Big[x^2 - \\dfrac{x^3}{3}\\Big]_0^2 = 4 - \\dfrac{8}{3} = \\dfrac{4}{3}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "2*x",
+            "math": "2x \\text{ and } x^2",
+            "from": -0.3,
+            "to": 2.5,
+            "bottom": -0.5,
+            "top": 5
+          },
+          "marks": [],
+          "area": [0, 2],
+          "floor": "x^2"
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "The area under $y = \\dfrac{1}{x}$ from $x = 1$ to $x = 3$ turns about the x-axis. Find the volume.",
+        "options": [
+          {
+            "text": "$\\pi\\ln 3$",
+            "says": "The radius was not squared. A disc is $\\pi r^2$."
+          },
+          {
+            "text": "$\\dfrac{2\\pi}{3}$",
+            "isRight": true,
+            "says": "Right. The discs are $\\dfrac{\\pi}{x^2}$."
+          },
+          {
+            "text": "$\\dfrac{2}{3}$",
+            "says": "The $\\pi$ of the disc is missing."
+          }
+        ],
+        "steps": [
+          "The strip stands on the line, so it draws a disc with $r = \\dfrac{1}{x}$.",
+          "$V = \\displaystyle\\int_1^3 \\dfrac{\\pi}{x^2}\\,dx$",
+          "$\\pi\\Big[-\\dfrac{1}{x}\\Big]_1^3 = \\pi\\Big(1 - \\dfrac{1}{3}\\Big) = \\dfrac{2\\pi}{3}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1 / x",
+            "math": "y = \\dfrac{1}{x}",
+            "from": 0.6,
+            "to": 3.4,
+            "bottom": -0.2,
+            "top": 1.7
+          },
+          "marks": [],
+          "area": [1, 3]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find the whole area between $y = x^3$ and $y = 4x$.",
+        "options": [
+          {
+            "text": "$0$",
+            "says": "The two halves cancel out. Cut the integral at $x = 0$."
+          },
+          {
+            "text": "$4$",
+            "says": "That is one half. There is one more on the other side."
+          },
+          {
+            "text": "$8$",
+            "isRight": true,
+            "says": "Right. Two equal halves of $4$."
+          }
+        ],
+        "steps": [
+          "$x^3 = 4x$ gives $x = -2$, $0$ and $2$. The curves change places at $0$.",
+          "From $0$ to $2$ the line is on top: $\\displaystyle\\int_0^2 (4x - x^3)\\,dx$.",
+          "$\\Big[2x^2 - \\dfrac{x^4}{4}\\Big]_0^2 = 8 - 4 = 4$",
+          "From $-2$ to $0$ the curve is on top, and the shape is the same, so it is $4$ again.",
+          "$4 + 4 = 8$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "4*x",
+            "math": "4x \\text{ and } x^3",
+            "from": -2.6,
+            "to": 2.6,
+            "bottom": -10,
+            "top": 10
+          },
+          "marks": [],
+          "area": [-2, 2],
+          "floor": "x^3"
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find the area between $x = y^2$ and $x = 6 - y$.",
+        "options": [
+          {
+            "text": "$\\dfrac{22}{3}$",
+            "says": "The strips stop at $y = 0$. The area also goes down to $y = -3$."
+          },
+          {
+            "text": "$\\dfrac{125}{6}$",
+            "isRight": true,
+            "says": "Right. One integral over $y$ from $-3$ to $2$."
+          },
+          {
+            "text": "$\\dfrac{27}{2}$",
+            "says": "That is only the part below the x-axis."
+          }
+        ],
+        "steps": [
+          "The left edge is one curve and the right edge is one line, so lay the strips down.",
+          "$y^2 = 6 - y$ gives $(y + 3)(y - 2) = 0$, so $y = -3$ and $y = 2$.",
+          "$\\displaystyle\\int_{-3}^{2} (6 - y - y^2)\\,dy$",
+          "$\\Big[6y - \\dfrac{y^2}{2} - \\dfrac{y^3}{3}\\Big]_{-3}^{2}$",
+          "$\\dfrac{22}{3} - \\Big(-\\dfrac{27}{2}\\Big) = \\dfrac{125}{6}$"
+        ],
+        "picture": {
+          "figure": {
+            "from": -0.6,
+            "to": 9.6,
+            "bottom": -3.6,
+            "top": 2.8,
+            "pieces": [
+              {
+                "points": [
+                  [-0.5, 0],
+                  [9.5, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [0, -3.5],
+                  [0, 2.7]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [9.0, -3.0],
+                  [8.41, -2.9],
+                  [7.84, -2.8],
+                  [7.29, -2.7],
+                  [6.76, -2.6],
+                  [6.25, -2.5],
+                  [5.76, -2.4],
+                  [5.29, -2.3],
+                  [4.84, -2.2],
+                  [4.41, -2.1],
+                  [4.0, -2.0],
+                  [3.61, -1.9],
+                  [3.24, -1.8],
+                  [2.89, -1.7],
+                  [2.56, -1.6],
+                  [2.25, -1.5],
+                  [1.96, -1.4],
+                  [1.69, -1.3],
+                  [1.44, -1.2],
+                  [1.21, -1.1],
+                  [1.0, -1.0],
+                  [0.81, -0.9],
+                  [0.64, -0.8],
+                  [0.49, -0.7],
+                  [0.36, -0.6],
+                  [0.25, -0.5],
+                  [0.16, -0.4],
+                  [0.09, -0.3],
+                  [0.04, -0.2],
+                  [0.01, -0.1],
+                  [0.0, 0.0],
+                  [0.01, 0.1],
+                  [0.04, 0.2],
+                  [0.09, 0.3],
+                  [0.16, 0.4],
+                  [0.25, 0.5],
+                  [0.36, 0.6],
+                  [0.49, 0.7],
+                  [0.64, 0.8],
+                  [0.81, 0.9],
+                  [1.0, 1.0],
+                  [1.21, 1.1],
+                  [1.44, 1.2],
+                  [1.69, 1.3],
+                  [1.96, 1.4],
+                  [2.25, 1.5],
+                  [2.56, 1.6],
+                  [2.89, 1.7],
+                  [3.24, 1.8],
+                  [3.61, 1.9],
+                  [4.0, 2.0]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [9.0, -3.0],
+                  [8.41, -2.9],
+                  [7.84, -2.8],
+                  [7.29, -2.7],
+                  [6.76, -2.6],
+                  [6.25, -2.5],
+                  [5.76, -2.4],
+                  [5.29, -2.3],
+                  [4.84, -2.2],
+                  [4.41, -2.1],
+                  [4.0, -2.0],
+                  [3.61, -1.9],
+                  [3.24, -1.8],
+                  [2.89, -1.7],
+                  [2.56, -1.6],
+                  [2.25, -1.5],
+                  [1.96, -1.4],
+                  [1.69, -1.3],
+                  [1.44, -1.2],
+                  [1.21, -1.1],
+                  [1.0, -1.0],
+                  [0.81, -0.9],
+                  [0.64, -0.8],
+                  [0.49, -0.7],
+                  [0.36, -0.6],
+                  [0.25, -0.5],
+                  [0.16, -0.4],
+                  [0.09, -0.3],
+                  [0.04, -0.2],
+                  [0.01, -0.1],
+                  [0.0, 0.0],
+                  [0.01, 0.1],
+                  [0.04, 0.2],
+                  [0.09, 0.3],
+                  [0.16, 0.4],
+                  [0.25, 0.5],
+                  [0.36, 0.6],
+                  [0.49, 0.7],
+                  [0.64, 0.8],
+                  [0.81, 0.9],
+                  [1.0, 1.0],
+                  [1.21, 1.1],
+                  [1.44, 1.2],
+                  [1.69, 1.3],
+                  [1.96, 1.4],
+                  [2.25, 1.5],
+                  [2.56, 1.6],
+                  [2.89, 1.7],
+                  [3.24, 1.8],
+                  [3.61, 1.9],
+                  [4.0, 2.0]
+                ]
+              },
+              {
+                "points": [
+                  [9, -3],
+                  [4, 2]
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "at": [2.6, 1.75],
+                "side": "above",
+                "text": "x = y²"
+              },
+              {
+                "at": [6.6, -0.35],
+                "side": "right",
+                "text": "x = 6 − y"
+              }
+            ]
+          },
+          "x": 0
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "A bowl is half a ball with a radius of 10 cm. The water in it is 6 cm deep. How much water is there?",
+        "options": [
+          {
+            "text": "$288\\pi$ cm³",
+            "isRight": true,
+            "says": "Right. About 905 cm³."
+          },
+          {
+            "text": "$360\\pi$ cm³",
+            "says": "The $y^2$ was left out: $r^2 = 20y - y^2$."
+          },
+          {
+            "text": "$400\\pi$ cm³",
+            "says": "That is $\\frac{6}{10}$ of the whole bowl, but a bowl is narrow at the bottom."
+          }
+        ],
+        "steps": [
+          "Measure $y$ up from the bottom. A slice of water is a circle.",
+          "The ball gives its radius: $r^2 = 10^2 - (10 - y)^2$, which is $20y - y^2$.",
+          "$V = \\displaystyle\\int_0^6 \\pi(20y - y^2)\\,dy$",
+          "$\\pi\\Big[10y^2 - \\dfrac{y^3}{3}\\Big]_0^6 = \\pi(360 - 72) = 288\\pi$"
+        ],
+        "picture": {
+          "figure": {
+            "from": -13,
+            "to": 13,
+            "bottom": -1.2,
+            "top": 13.2,
+            "pieces": [
+              {
+                "center": [0, 10],
+                "radius": 10,
+                "from": 203.57817847820183,
+                "to": 336.42182152179817,
+                "look": "filled"
+              },
+              {
+                "solid": "cylinder",
+                "base": [0, 6],
+                "radius": 9.1652,
+                "height": 0
+              },
+              {
+                "center": [0, 10],
+                "radius": 10,
+                "from": 180,
+                "to": 360
+              },
+              {
+                "points": [
+                  [10.0, 10.0],
+                  [9.848, 10.486],
+                  [9.397, 10.958],
+                  [8.66, 11.4],
+                  [7.66, 11.8],
+                  [6.428, 12.145],
+                  [5.0, 12.425],
+                  [3.42, 12.631],
+                  [1.736, 12.757],
+                  [0.0, 12.8],
+                  [-1.736, 12.757],
+                  [-3.42, 12.631],
+                  [-5.0, 12.425],
+                  [-6.428, 12.145],
+                  [-7.66, 11.8],
+                  [-8.66, 11.4],
+                  [-9.397, 10.958],
+                  [-9.848, 10.486],
+                  [-10.0, 10.0],
+                  [-9.848, 9.514],
+                  [-9.397, 9.042],
+                  [-8.66, 8.6],
+                  [-7.66, 8.2],
+                  [-6.428, 7.855],
+                  [-5.0, 7.575],
+                  [-3.42, 7.369],
+                  [-1.736, 7.243],
+                  [-0.0, 7.2],
+                  [1.736, 7.243],
+                  [3.42, 7.369],
+                  [5.0, 7.575],
+                  [6.428, 7.855],
+                  [7.66, 8.2],
+                  [8.66, 8.6],
+                  [9.397, 9.042],
+                  [9.848, 9.514]
+                ],
+                "isClosed": true
+              },
+              {
+                "points": [
+                  [0, 0],
+                  [0, 6]
+                ],
+                "look": "dashed"
+              },
+              {
+                "points": [
+                  [0, 10],
+                  [10, 10]
+                ],
+                "look": "dashed"
+              }
+            ],
+            "labels": [
+              {
+                "at": [0, 1.7],
+                "side": "right",
+                "text": "6 cm"
+              },
+              {
+                "at": [4.6, 10],
+                "side": "above",
+                "text": "10 cm"
+              }
+            ]
+          },
+          "x": 0
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "The base of a solid is the area under $y = 4 - x$ from $x = 0$ to $x = 4$. Every slice across the x-axis is a half circle that stands on this base. Find its volume.",
+        "options": [
+          {
+            "text": "$\\dfrac{32\\pi}{3}$",
+            "says": "$4 - x$ is the whole width, so the radius is half of it."
+          },
+          {
+            "text": "$\\dfrac{16\\pi}{3}$",
+            "says": "Those are whole circles. Take half."
+          },
+          {
+            "text": "$\\dfrac{8\\pi}{3}$",
+            "isRight": true,
+            "says": "Right. A slice is $\\dfrac{\\pi}{8}(4 - x)^2$."
+          }
+        ],
+        "steps": [
+          "The width of a slice is $4 - x$, so its radius is $\\dfrac{4 - x}{2}$.",
+          "Half a circle: $A(x) = \\dfrac{1}{2}\\pi\\Big(\\dfrac{4 - x}{2}\\Big)^2 = \\dfrac{\\pi}{8}(4 - x)^2$.",
+          "$V = \\dfrac{\\pi}{8}\\displaystyle\\int_0^4 (4 - x)^2\\,dx = \\dfrac{\\pi}{8} \\cdot \\dfrac{64}{3} = \\dfrac{8\\pi}{3}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "4 - x",
+            "math": "y = 4 - x",
+            "from": -0.4,
+            "to": 4.5,
+            "bottom": -0.4,
+            "top": 4.6
+          },
+          "marks": [],
+          "area": [0, 4]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "The area between $y = 2x$ and $y = x^2$ turns about the x-axis. Find the volume.",
+        "options": [
+          {
+            "text": "$\\dfrac{16\\pi}{15}$",
+            "says": "That is $\\pi(R - r)^2$. Square each radius first."
+          },
+          {
+            "text": "$\\dfrac{64\\pi}{15}$",
+            "isRight": true,
+            "says": "Right. The outer disc less the inner one."
+          },
+          {
+            "text": "$\\dfrac{8\\pi}{3}$",
+            "says": "That is the volume when it turns about the y-axis."
+          }
+        ],
+        "steps": [
+          "The curves meet at $x = 0$ and $x = 2$. There is a gap to the line, so a strip draws a ring.",
+          "$R = 2x$ and $r = x^2$, so $V = \\pi\\displaystyle\\int_0^2 (4x^2 - x^4)\\,dx$.",
+          "$\\pi\\Big[\\dfrac{4x^3}{3} - \\dfrac{x^5}{5}\\Big]_0^2 = \\pi\\Big(\\dfrac{32}{3} - \\dfrac{32}{5}\\Big) = \\dfrac{64\\pi}{15}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "2*x",
+            "math": "2x \\text{ and } x^2",
+            "from": -0.3,
+            "to": 2.5,
+            "bottom": -0.5,
+            "top": 5
+          },
+          "marks": [],
+          "area": [0, 2],
+          "floor": "x^2"
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "The area under $y = \\sin(x^2)$ from $x = 0$ to $x = \\sqrt{\\pi}$ turns about the y-axis. Find the volume.",
+        "options": [
+          {
+            "text": "$2\\pi$",
+            "isRight": true,
+            "says": "Right. The $x$ of the shell is what the swap needs."
+          },
+          {
+            "text": "$\\pi$",
+            "says": "$\\Big[-\\cos u\\Big]_0^{\\pi}$ is $2$, not $1$."
+          },
+          {
+            "text": "$4\\pi$",
+            "says": "$x\\,dx$ is half of $du$."
+          }
+        ],
+        "steps": [
+          "Solving for $x$ is hard, so keep $x$ and use shells: radius $x$, height $\\sin(x^2)$.",
+          "$V = \\displaystyle\\int_0^{\\sqrt{\\pi}} 2\\pi x \\sin(x^2)\\,dx$",
+          "Take $u = x^2$, so $2x\\,dx = du$ and the ends are $0$ and $\\pi$.",
+          "$\\pi\\displaystyle\\int_0^{\\pi} \\sin u\\,du = \\pi\\Big[-\\cos u\\Big]_0^{\\pi} = 2\\pi$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "sin(x^2)",
+            "math": "y = \\sin(x^2)",
+            "from": -0.15,
+            "to": 2,
+            "bottom": -0.35,
+            "top": 1.25
+          },
+          "marks": [],
+          "area": [0, 1.7724538509]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "The area under $y = x^2$ from $x = 0$ to $x = 2$ turns about the line $x = 4$. Find the volume.",
+        "options": [
+          {
+            "text": "$8\\pi$",
+            "says": "The radius $x$ belongs to the y-axis. Here it is $4 - x$."
+          },
+          {
+            "text": "$\\dfrac{88\\pi}{3}$",
+            "says": "$4 + x$ is the distance to the line $x = -4$."
+          },
+          {
+            "text": "$\\dfrac{40\\pi}{3}$",
+            "isRight": true,
+            "says": "Right. The radius is $4 - x$."
+          }
+        ],
+        "steps": [
+          "Upright strips stand along the line, so they draw shells.",
+          "The distance from $x$ to the line is $4 - x$, and the height is $x^2$.",
+          "$V = 2\\pi\\displaystyle\\int_0^2 (4 - x)x^2\\,dx$",
+          "$2\\pi\\Big[\\dfrac{4x^3}{3} - \\dfrac{x^4}{4}\\Big]_0^2 = \\dfrac{40\\pi}{3}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x^2",
+            "math": "y = x^2",
+            "from": -0.3,
+            "to": 4.3,
+            "bottom": -0.4,
+            "top": 4.6
+          },
+          "marks": [],
+          "area": [0, 2]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find the length of $y = \\dfrac{x^2}{4} - \\dfrac{\\ln x}{2}$ from $x = 1$ to $x = e$.",
+        "options": [
+          {
+            "text": "$\\dfrac{e^2 - 3}{4}$",
+            "says": "That is only how far the curve rises."
+          },
+          {
+            "text": "$\\dfrac{e^2 + 1}{4}$",
+            "isRight": true,
+            "says": "Right. About 2.10."
+          },
+          {
+            "text": "$\\dfrac{e^2 - 1}{4}$",
+            "says": "The part with $\\ln x$ adds one half."
+          }
+        ],
+        "steps": [
+          "$f'(x) = \\dfrac{x}{2} - \\dfrac{1}{2x}$",
+          "$1 + f'(x)^2 = \\dfrac{x^2}{4} + \\dfrac{1}{2} + \\dfrac{1}{4x^2}$",
+          "That is a full square: $\\Big(\\dfrac{x}{2} + \\dfrac{1}{2x}\\Big)^2$",
+          "The root goes away: $\\displaystyle\\int_1^e \\Big(\\dfrac{x}{2} + \\dfrac{1}{2x}\\Big)dx$.",
+          "$\\Big[\\dfrac{x^2}{4} + \\dfrac{\\ln x}{2}\\Big]_1^e = \\dfrac{e^2 + 1}{4}$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x^2 / 4 - ln(x) / 2",
+            "math": "y = \\dfrac{x^2}{4} - \\dfrac{\\ln x}{2}",
+            "from": 0.6,
+            "to": 3,
+            "bottom": -0.1,
+            "top": 1.8
+          },
+          "marks": []
+        }
+      }
+    ]
+  }
+}
