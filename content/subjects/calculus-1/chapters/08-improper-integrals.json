@@ -1,0 +1,1131 @@
+{
+  "name": "Improper integrals",
+  "question": "Can an area go on forever and still have a size?",
+  "parts": [
+    {
+      "id": "an-endless-area",
+      "title": "An endless area",
+      "terms": ["Improper integral", "Infinite limits", "Converge and diverge"],
+      "text": "One end goes on forever, and infinity is not a number that you can put in. So stop at $t$, find the area up to there, and let $t$ go out. The limit is the area, if there is one.",
+      "facts": [
+        {
+          "name": "Rule",
+          "means": "$\\int_a^\\infty = \\lim\\limits_{t\\to\\infty} \\int_a^t$"
+        },
+        {
+          "name": "Converges",
+          "means": "the limit is a number"
+        },
+        {
+          "name": "Diverges",
+          "means": "there is no such number"
+        }
+      ],
+      "try": "Choose a curve, then move the end out",
+      "drawing": {
+        "kind": "reach",
+        "curves": [
+          {
+            "name": "$1/x^2$",
+            "math": "\\displaystyle\\int_1^\\infty \\dfrac{1}{x^2}\\,dx = \\lim_{t\\to\\infty}\\Big(1 - \\dfrac{1}{t}\\Big) = 1",
+            "formula": "1 / x^2",
+            "sides": [
+              {
+                "start": 1,
+                "area": "1 - 1/x",
+                "end": 10,
+                "total": 1
+              }
+            ],
+            "from": 0,
+            "to": 10,
+            "bottom": -0.12,
+            "top": 1.6,
+            "says": {
+              "way": "The area still grows, but less and less.",
+              "end": "It never gets past the dashed line, so the area is 1."
+            }
+          },
+          {
+            "name": "$1/x$",
+            "math": "\\displaystyle\\int_1^\\infty \\dfrac{1}{x}\\,dx = \\lim_{t\\to\\infty} \\ln t = \\infty",
+            "formula": "1 / x",
+            "sides": [
+              {
+                "start": 1,
+                "area": "ln(x)",
+                "end": 10
+              }
+            ],
+            "from": 0,
+            "to": 10,
+            "bottom": -0.2,
+            "top": 2.6,
+            "says": {
+              "way": "It looks almost the same, but it falls more slowly.",
+              "end": "The total goes past every line. This area has no end."
+            }
+          },
+          {
+            "name": "$e^{-x}$",
+            "math": "\\displaystyle\\int_0^\\infty e^{-x}\\,dx = \\lim_{t\\to\\infty}\\big(1 - e^{-t}\\big) = 1",
+            "formula": "exp(-x)",
+            "sides": [
+              {
+                "start": 0,
+                "area": "1 - exp(-x)",
+                "end": 7,
+                "total": 1
+              }
+            ],
+            "from": -0.4,
+            "to": 7,
+            "bottom": -0.1,
+            "top": 1.3,
+            "says": {
+              "way": "The curve falls very fast, and little is left to add.",
+              "end": "At x = 7 the area is almost all there. It comes to 1."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "both-ways",
+      "title": "Both ways",
+      "terms": ["Doubly infinite integral"],
+      "text": "Here both ends go on forever. Cut anywhere, such as at 0, and let each piece go out on its own. The whole has a size only if both pieces have one.",
+      "facts": [
+        {
+          "name": "Cut",
+          "means": "$\\int_{-\\infty}^{\\infty} = \\int_{-\\infty}^{c} + \\int_{c}^{\\infty}$"
+        },
+        {
+          "name": "Left end",
+          "means": "$\\int_{-\\infty}^{c} = \\lim\\limits_{s\\to-\\infty} \\int_s^c$"
+        },
+        {
+          "name": "One fails",
+          "means": "then the whole fails, whatever the other one does"
+        }
+      ],
+      "try": "Choose a curve, then move both ends out",
+      "drawing": {
+        "kind": "reach",
+        "curves": [
+          {
+            "name": "$\\dfrac{1}{1+x^2}$",
+            "math": "\\displaystyle\\int_{-\\infty}^{\\infty} \\dfrac{dx}{1+x^2} = \\dfrac{\\pi}{2} + \\dfrac{\\pi}{2} = \\pi",
+            "formula": "1 / (1 + x^2)",
+            "sides": [
+              {
+                "start": 0,
+                "area": "-atan(x)",
+                "end": -9,
+                "total": 1.5707963268
+              },
+              {
+                "start": 0,
+                "area": "atan(x)",
+                "end": 9,
+                "total": 1.5707963268
+              }
+            ],
+            "from": -9,
+            "to": 9,
+            "bottom": -0.15,
+            "top": 1.9,
+            "says": {
+              "way": "Both sides are alike, so both areas grow alike.",
+              "end": "Each piece comes to half of π. Together they are π."
+            }
+          },
+          {
+            "name": "$\\dfrac{1}{e^x+e^{-x}}$",
+            "math": "\\displaystyle\\int_{-\\infty}^{\\infty} \\dfrac{dx}{e^x+e^{-x}} = \\Big[\\arctan e^x\\Big]_{-\\infty}^{\\infty} = \\dfrac{\\pi}{2}",
+            "formula": "1 / (exp(x) + exp(-x))",
+            "sides": [
+              {
+                "start": 0,
+                "area": "0.7853981634 - atan(exp(x))",
+                "end": -5,
+                "total": 0.7853981634
+              },
+              {
+                "start": 0,
+                "area": "atan(exp(x)) - 0.7853981634",
+                "end": 5,
+                "total": 0.7853981634
+              }
+            ],
+            "from": -5,
+            "to": 5,
+            "bottom": -0.08,
+            "top": 1,
+            "says": {
+              "way": "Take u = eˣ, and it is the curve before in disguise.",
+              "end": "Each piece comes to 0.79, and both to half of π."
+            }
+          },
+          {
+            "name": "$\\dfrac{x}{1+x^2}$",
+            "math": "\\text{Right:}\\;\\displaystyle\\int_{0}^{t} \\dfrac{x}{1+x^2}\\,dx = \\dfrac{\\ln(1+t^2)}{2} \\to \\infty",
+            "formula": "x / (1 + x^2)",
+            "sides": [
+              {
+                "start": 0,
+                "area": "-ln(1 + x^2) / 2",
+                "end": -9
+              },
+              {
+                "start": 0,
+                "area": "ln(1 + x^2) / 2",
+                "end": 9
+              }
+            ],
+            "from": -9,
+            "to": 9,
+            "bottom": -2.5,
+            "top": 2.5,
+            "says": {
+              "way": "One piece is above the axis and one is below.",
+              "end": "Do not call it 0. Each piece fails alone, so the whole does."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "up-a-wall",
+      "title": "Up a wall",
+      "terms": ["Infinite discontinuity", "Improper integral of type 2"],
+      "text": "Now the ends are plain numbers, but at one of them the curve shoots up. Stop at $t$, just before the wall, and let $t$ come closer. The shape gets so thin there that it may still have a size.",
+      "facts": [
+        {
+          "name": "Wall at a",
+          "means": "$\\int_a^b = \\lim\\limits_{t\\to a^+} \\int_t^b$"
+        },
+        {
+          "name": "Wall at b",
+          "means": "$\\int_a^b = \\lim\\limits_{t\\to b^-} \\int_a^t$"
+        },
+        {
+          "name": "Look first",
+          "means": "nothing warns you, so see where the bottom is 0"
+        }
+      ],
+      "try": "Choose a curve, then move up to the wall",
+      "drawing": {
+        "kind": "reach",
+        "curves": [
+          {
+            "name": "$1/\\sqrt{x}$",
+            "math": "\\displaystyle\\int_0^1 \\dfrac{dx}{\\sqrt{x}} = \\lim_{t\\to 0^+}\\big(2 - 2\\sqrt{t}\\big) = 2",
+            "formula": "1 / sqrt(x)",
+            "sides": [
+              {
+                "start": 1,
+                "area": "2 - 2*sqrt(x)",
+                "end": 0,
+                "isWall": true,
+                "total": 2
+              }
+            ],
+            "from": -0.12,
+            "to": 1.4,
+            "bottom": -0.25,
+            "top": 4.2,
+            "says": {
+              "way": "The strips get higher, but there is less and less room.",
+              "end": "The height has no end, but the area comes to 2."
+            }
+          },
+          {
+            "name": "$1/x$",
+            "math": "\\displaystyle\\int_0^1 \\dfrac{dx}{x} = \\lim_{t\\to 0^+}\\big(-\\ln t\\big) = \\infty",
+            "formula": "1 / x",
+            "sides": [
+              {
+                "start": 1,
+                "area": "-ln(x)",
+                "end": 0,
+                "isWall": true
+              }
+            ],
+            "from": -0.12,
+            "to": 1.4,
+            "bottom": -0.35,
+            "top": 6,
+            "says": {
+              "way": "This one climbs faster along the wall.",
+              "end": "The total climbs along with it. This area has no end."
+            }
+          },
+          {
+            "name": "$1/\\sqrt{2-x}$",
+            "math": "\\displaystyle\\int_0^2 \\dfrac{dx}{\\sqrt{2-x}} = \\lim_{t\\to 2^-}\\big(2\\sqrt{2} - 2\\sqrt{2-t}\\big) = 2\\sqrt{2}",
+            "formula": "1 / sqrt(2 - x)",
+            "sides": [
+              {
+                "start": 0,
+                "area": "2*sqrt(2) - 2*sqrt(2 - x)",
+                "end": 2,
+                "isWall": true,
+                "total": 2.8284271247
+              }
+            ],
+            "from": -0.3,
+            "to": 2.3,
+            "bottom": -0.25,
+            "top": 4.2,
+            "says": {
+              "way": "The wall can also stand at the right end.",
+              "end": "The total comes to the dashed line, at 2.83."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-wall-inside",
+      "title": "A wall inside",
+      "terms": ["Discontinuity inside"],
+      "text": "The ends look harmless, but the curve shoots up somewhere between them. Cut at the wall, and give each piece its own limit. If you miss the wall, you still get a number, and it means nothing.",
+      "facts": [
+        {
+          "name": "Cut",
+          "means": "$\\int_a^b = \\int_a^c + \\int_c^b$, wall at $c$"
+        },
+        {
+          "name": "Trap",
+          "means": "$\\big[-\\frac{1}{x}\\big]_{-1}^{1} = -2$, but the area lies above the axis"
+        },
+        {
+          "name": "Both",
+          "means": "each piece needs a size of its own"
+        }
+      ],
+      "try": "Choose a curve, then close in on the wall",
+      "drawing": {
+        "kind": "reach",
+        "curves": [
+          {
+            "name": "$1/x^2$",
+            "math": "\\text{Right:}\\;\\displaystyle\\int_0^1 \\dfrac{dx}{x^2} = \\lim_{t\\to 0^+}\\Big(\\dfrac{1}{t} - 1\\Big) = \\infty",
+            "formula": "1 / x^2",
+            "sides": [
+              {
+                "start": -1,
+                "area": "-1/x - 1",
+                "end": 0,
+                "isWall": true
+              },
+              {
+                "start": 1,
+                "area": "1/x - 1",
+                "end": 0,
+                "isWall": true
+              }
+            ],
+            "from": -1.4,
+            "to": 1.4,
+            "bottom": -0.6,
+            "top": 9,
+            "says": {
+              "way": "Both pieces climb along the same wall.",
+              "end": "Neither piece has a size. The answer −2 was never true."
+            }
+          },
+          {
+            "name": "$1/x$",
+            "math": "\\text{Right:}\\;\\displaystyle\\int_0^1 \\dfrac{dx}{x} = \\lim_{t\\to 0^+}\\big(-\\ln t\\big) = \\infty",
+            "formula": "1 / x",
+            "sides": [
+              {
+                "start": -1,
+                "area": "ln(-x)",
+                "end": 0,
+                "isWall": true
+              },
+              {
+                "start": 1,
+                "area": "-ln(x)",
+                "end": 0,
+                "isWall": true
+              }
+            ],
+            "from": -1.4,
+            "to": 1.4,
+            "bottom": -6,
+            "top": 6,
+            "says": {
+              "way": "One piece goes down and the other one goes up.",
+              "end": "They look alike, but they do not cancel. No size."
+            }
+          },
+          {
+            "name": "$1/\\sqrt[3]{x^2}$",
+            "math": "\\displaystyle\\int_{-1}^{1} \\dfrac{dx}{\\sqrt[3]{x^2}} = 3 + 3 = 6",
+            "formula": "1 / cbrt(x)^2",
+            "sides": [
+              {
+                "start": -1,
+                "area": "3*cbrt(x) + 3",
+                "end": 0,
+                "isWall": true,
+                "total": 3
+              },
+              {
+                "start": 1,
+                "area": "3 - 3*cbrt(x)",
+                "end": 0,
+                "isWall": true,
+                "total": 3
+              }
+            ],
+            "from": -1.4,
+            "to": 1.4,
+            "bottom": -0.4,
+            "top": 5.4,
+            "says": {
+              "way": "This curve climbs more gently, so there is hope.",
+              "end": "Each piece comes to 3, so the whole is 6."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "both-at-once",
+      "title": "Both at once",
+      "terms": ["Mixed improper integral"],
+      "text": "A wall at one end and no end at the other: one limit cannot do both jobs. Cut somewhere between them, so that each piece has a single trouble.",
+      "facts": [
+        {
+          "name": "Cut",
+          "means": "$\\int_0^\\infty = \\int_0^1 + \\int_1^\\infty$"
+        },
+        {
+          "name": "Where",
+          "means": "any place will do. The answer stays the same"
+        },
+        {
+          "name": "One each",
+          "means": "never leave two troubles in one piece"
+        }
+      ],
+      "try": "Choose a curve, then move both ends",
+      "drawing": {
+        "kind": "reach",
+        "curves": [
+          {
+            "name": "$\\dfrac{1}{\\sqrt{x}(1+x)}$",
+            "math": "\\displaystyle\\int_0^\\infty \\dfrac{dx}{\\sqrt{x}(1+x)} = \\Big[2\\arctan\\sqrt{x}\\Big]_0^\\infty = \\pi",
+            "formula": "1 / (sqrt(x) * (1 + x))",
+            "sides": [
+              {
+                "start": 1,
+                "area": "1.5707963268 - 2*atan(sqrt(x))",
+                "end": 0,
+                "isWall": true,
+                "total": 1.5707963268
+              },
+              {
+                "start": 1,
+                "area": "2*atan(sqrt(x)) - 1.5707963268",
+                "end": 9,
+                "total": 1.5707963268
+              }
+            ],
+            "from": -0.4,
+            "to": 9,
+            "bottom": -0.15,
+            "top": 2.3,
+            "says": {
+              "way": "Near the wall and far out it gets thin fast enough.",
+              "end": "Each piece comes to half of π. Together they are π."
+            }
+          },
+          {
+            "name": "$1/x^2$",
+            "math": "\\displaystyle\\int_0^\\infty \\dfrac{dx}{x^2} = \\int_0^1 \\dfrac{dx}{x^2} + \\int_1^\\infty \\dfrac{dx}{x^2} = \\infty + 1",
+            "formula": "1 / x^2",
+            "sides": [
+              {
+                "start": 1,
+                "area": "1/x - 1",
+                "end": 0,
+                "isWall": true
+              },
+              {
+                "start": 1,
+                "area": "1 - 1/x",
+                "end": 9,
+                "total": 1
+              }
+            ],
+            "from": -0.4,
+            "to": 9,
+            "bottom": -0.3,
+            "top": 4.4,
+            "says": {
+              "way": "Far out it is fine, and that piece comes to 1.",
+              "end": "At the wall it has no end, so the whole has none."
+            }
+          },
+          {
+            "name": "$1/\\sqrt{x}$",
+            "math": "\\displaystyle\\int_0^\\infty \\dfrac{dx}{\\sqrt{x}} = \\int_0^1 \\dfrac{dx}{\\sqrt{x}} + \\int_1^\\infty \\dfrac{dx}{\\sqrt{x}} = 2 + \\infty",
+            "formula": "1 / sqrt(x)",
+            "sides": [
+              {
+                "start": 1,
+                "area": "2 - 2*sqrt(x)",
+                "end": 0,
+                "isWall": true,
+                "total": 2
+              },
+              {
+                "start": 1,
+                "area": "2*sqrt(x) - 2",
+                "end": 9
+              }
+            ],
+            "from": -0.4,
+            "to": 9,
+            "bottom": -0.3,
+            "top": 4.4,
+            "says": {
+              "way": "At the wall it is fine, and that piece comes to 2.",
+              "end": "Far out it has no end, so the whole has none."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-power-decides",
+      "title": "Power decides",
+      "terms": ["p-test", "p-integral"],
+      "text": "The curve $1/x^p$ is the one to know by heart. A high power falls fast far out, but it also climbs fast at the wall. At most one of the two areas has a size.",
+      "facts": [
+        {
+          "math": "\\int_1^\\infty \\dfrac{dx}{x^p}",
+          "means": "$\\dfrac{1}{p-1}$ if $p > 1$, else no end"
+        },
+        {
+          "math": "\\int_0^1 \\dfrac{dx}{x^p}",
+          "means": "$\\dfrac{1}{1-p}$ if $p < 1$, else no end"
+        }
+      ],
+      "try": "Move the power across 1",
+      "drawing": {
+        "kind": "powers",
+        "math": "f(x) = \\dfrac{1}{x^p}",
+        "from": 0,
+        "to": 5,
+        "bottom": -0.12,
+        "top": 3,
+        "over": [0.3, 3],
+        "start": 0.5,
+        "marks": [0.5, 1, 2]
+      }
+    },
+    {
+      "id": "compare-two",
+      "title": "Compare two",
+      "terms": ["Comparison test", "Limit comparison test"],
+      "text": "For some curves, such as $e^{-x^2}$, there is no formula to go back to. You can still tell if the area has a size: put it beside one you know. Both must stay above the axis.",
+      "facts": [
+        {
+          "name": "Smaller",
+          "means": "than one with a size: a size too"
+        },
+        {
+          "name": "Bigger",
+          "means": "than an endless one: no end"
+        },
+        {
+          "name": "No news",
+          "means": "smaller than an endless one, or bigger than one with a size"
+        },
+        {
+          "name": "Alike",
+          "means": "$\\frac{f}{g} \\to c > 0$: the same answer"
+        }
+      ],
+      "try": "Choose a curve, then move the end out",
+      "drawing": {
+        "kind": "compare",
+        "curves": [
+          {
+            "name": "$e^{-x^2}$",
+            "math": "\\displaystyle0 \\le e^{-x^2} \\le e^{-x} \\text{ for } x \\ge 1",
+            "asked": "exp(-x^2)",
+            "known": "exp(-x)",
+            "start": 1,
+            "total": 0.3678794412,
+            "from": 0,
+            "to": 5,
+            "bottom": -0.08,
+            "top": 1.1,
+            "says": {
+              "way": "From 1 on, the blue curve stays under the known one.",
+              "end": "It has less than 0.37 to fill, so it has a size too."
+            }
+          },
+          {
+            "name": "$\\dfrac{\\sin^2 x}{x^2}$",
+            "math": "\\displaystyle0 \\le \\dfrac{\\sin^2 x}{x^2} \\le \\dfrac{1}{x^2}",
+            "asked": "sin(x)^2 / x^2",
+            "known": "1 / x^2",
+            "start": 1,
+            "total": 1,
+            "from": 0,
+            "to": 10,
+            "bottom": -0.1,
+            "top": 1.4,
+            "says": {
+              "way": "The top is at most 1, so 1/x² is always above it.",
+              "end": "The known area comes to 1. This one has a size below it."
+            }
+          },
+          {
+            "name": "$\\dfrac{2+\\cos x}{x}$",
+            "math": "\\displaystyle\\dfrac{2+\\cos x}{x} \\ge \\dfrac{1}{x} \\ge 0",
+            "asked": "(2 + cos(x)) / x",
+            "known": "1 / x",
+            "start": 1,
+            "from": 0,
+            "to": 14,
+            "bottom": -0.2,
+            "top": 2.9,
+            "says": {
+              "way": "The top is at least 1, so it stays over 1/x.",
+              "end": "Even the lower area has no end, so this one has none."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "endless-horn",
+      "title": "Endless horn",
+      "terms": ["Gabriel's horn", "Torricelli's trumpet"],
+      "text": "The area under $1/x$ from 1 on has no end. Turn it about the axis, and each disc has $r^2 = 1/x^2$, which falls fast enough. So the horn goes on forever, but it holds exactly $\\pi$.",
+      "facts": [
+        {
+          "name": "Volume",
+          "means": "$\\lim\\limits_{t\\to\\infty} \\int_1^t \\pi f(x)^2\\,dx$"
+        },
+        {
+          "name": "Why",
+          "means": "the square doubles the power: $p$ turns into $2p$"
+        }
+      ],
+      "try": "Choose an area, then turn it",
+      "drawing": {
+        "kind": "turn",
+        "curves": [
+          {
+            "name": "$1/x$",
+            "math": "\\pi\\int_1^\\infty \\dfrac{1}{x^2}\\,dx = \\pi",
+            "first": "1 / x",
+            "second": "0",
+            "over": [1, 6],
+            "axis": {
+              "y": 0
+            },
+            "at": 1.7,
+            "from": 0,
+            "to": 6.72,
+            "bottom": -2.1,
+            "top": 2.1,
+            "says": {
+              "way": "The discs get small very fast.",
+              "end": "Up to x = 6 it holds 2.62. All of it holds π, or 3.14."
+            }
+          },
+          {
+            "name": "$1/\\sqrt{x}$",
+            "math": "\\pi\\int_1^\\infty \\dfrac{1}{x}\\,dx = \\infty",
+            "first": "1 / sqrt(x)",
+            "second": "0",
+            "over": [1, 6],
+            "axis": {
+              "y": 0
+            },
+            "at": 2.2,
+            "from": 0,
+            "to": 6.72,
+            "bottom": -2.1,
+            "top": 2.1,
+            "says": {
+              "way": "This horn gets thin too slowly.",
+              "end": "Squared it is 1/x, so the volume has no end."
+            }
+          },
+          {
+            "name": "$e^{-x}$",
+            "math": "\\pi\\int_0^\\infty e^{-2x}\\,dx = \\dfrac{\\pi}{2}",
+            "first": "exp(-x)",
+            "second": "0",
+            "over": [0, 5],
+            "axis": {
+              "y": 0
+            },
+            "at": 0.6,
+            "from": -0.86,
+            "to": 5.86,
+            "bottom": -2.1,
+            "top": 2.1,
+            "says": {
+              "way": "Nearly all of it is near the start.",
+              "end": "Up to x = 5 it is as good as full: half of π, or 1.57."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "find-the-trouble",
+      "title": "Find the trouble",
+      "terms": ["Improper integral strategy"],
+      "text": "The work is easy once you know where the trouble is. Look at both ends and at every place where the bottom is 0. Then stop at the first yes.",
+      "facts": [
+        {
+          "name": "Write",
+          "means": "always write the limit, never put infinity in"
+        },
+        {
+          "name": "Stop early",
+          "means": "one piece without a size ends the work"
+        }
+      ],
+      "try": "Choose an integral and see where it stops",
+      "drawing": {
+        "kind": "decide",
+        "ways": [
+          {
+            "ask": "Is there no formula to go back to?",
+            "way": "Compare two"
+          },
+          {
+            "ask": "Is there trouble in more than one place?",
+            "way": "Cut, one each"
+          },
+          {
+            "ask": "Is there a wall between the ends?",
+            "way": "Cut at the wall"
+          },
+          {
+            "ask": "Is one end at infinity?",
+            "way": "Let t go out"
+          },
+          {
+            "ask": "Is there a wall at an end?",
+            "way": "Let t come close"
+          },
+          {
+            "ask": "Is it none of these?",
+            "way": "Just integrate"
+          }
+        ],
+        "examples": [
+          {
+            "name": "$\\int_1^\\infty e^{-x^2}dx$",
+            "takes": "Compare two",
+            "says": "It stays under $e^{-x}$, so it has a size."
+          },
+          {
+            "name": "$\\int_0^\\infty \\frac{dx}{x^2}$",
+            "takes": "Cut, one each",
+            "says": "A wall at 0 and no end at the right. The left piece already fails."
+          },
+          {
+            "name": "$\\int_0^3 \\frac{dx}{x-1}$",
+            "takes": "Cut at the wall",
+            "says": "The bottom is 0 at 1. From 0 to 1 it has no size, so the whole has none."
+          },
+          {
+            "name": "$\\int_2^\\infty \\frac{dx}{x^3}$",
+            "takes": "Let t go out",
+            "says": "$\\frac{1}{8} - \\frac{1}{2t^2}$ goes to $\\frac{1}{8}$."
+          },
+          {
+            "name": "$\\int_0^1 \\ln x\\,dx$",
+            "takes": "Let t come close",
+            "says": "$\\ln x$ falls without end at 0, but the area comes to $-1$."
+          },
+          {
+            "name": "$\\int_0^2 \\frac{dx}{x+1}$",
+            "takes": "Just integrate",
+            "says": "The bottom is 0 only at $-1$, which is outside. The area is $\\ln 3$."
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Find the trouble first, and write the limit. Then choose an answer, and open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "Find $\\displaystyle\\int_1^\\infty \\dfrac{dx}{x^4}$.",
+        "options": [
+          {
+            "text": "It has no end",
+            "says": "An endless curve can have an area with a size. Here $p = 4$ is above 1, so it does."
+          },
+          {
+            "text": "$\\dfrac{1}{3}$",
+            "isRight": true,
+            "says": "Right. It is $\\dfrac{1}{p-1}$ with $p = 4$."
+          },
+          {
+            "text": "$\\dfrac{1}{4}$",
+            "says": "Going back from $x^{-4}$ divides by $-3$, not by $-4$."
+          }
+        ],
+        "steps": [
+          "Stop at $t$: $\\int_1^t x^{-4}\\,dx = \\left[-\\dfrac{1}{3x^3}\\right]_1^t = \\dfrac{1}{3} - \\dfrac{1}{3t^3}$.",
+          "Let $t$ go out: $\\dfrac{1}{3t^3}$ goes to 0.",
+          "The area is $\\dfrac{1}{3}$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1 / x^4",
+            "math": "f(x) = \\dfrac{1}{x^4}",
+            "from": 0,
+            "to": 4,
+            "bottom": -0.1,
+            "top": 1.4
+          },
+          "marks": [],
+          "area": [1, 4]
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "Which one of these has a size?",
+        "options": [
+          {
+            "text": "$\\displaystyle\\int_1^\\infty \\dfrac{dx}{\\sqrt{x}}$",
+            "says": "Here $p = \\frac{1}{2}$. That falls too slowly far out."
+          },
+          {
+            "text": "$\\displaystyle\\int_0^1 \\dfrac{dx}{x^2}$",
+            "says": "Here $p = 2$. That climbs too fast at the wall."
+          },
+          {
+            "text": "$\\displaystyle\\int_0^1 \\dfrac{dx}{\\sqrt[3]{x}}$",
+            "isRight": true,
+            "says": "Right. Here $p = \\frac{1}{3}$, and at the wall $p < 1$ is what you need."
+          }
+        ],
+        "steps": [
+          "Far out you need $p > 1$. At the wall you need $p < 1$.",
+          "$\\dfrac{1}{\\sqrt[3]{x}}$ has $p = \\dfrac{1}{3}$ and is taken at the wall.",
+          "Its area is $\\dfrac{1}{1-p} = \\dfrac{3}{2}$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1 / cbrt(x)",
+            "math": "f(x) = \\dfrac{1}{\\sqrt[3]{x}}",
+            "from": -0.1,
+            "to": 1.4,
+            "bottom": -0.2,
+            "top": 3.4
+          },
+          "marks": [],
+          "area": [0, 1]
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "Find $\\displaystyle\\int_0^2 \\dfrac{dx}{(x-1)^2}$.",
+        "options": [
+          {
+            "text": "$-2$",
+            "says": "An area above the axis cannot be minus. There is a wall between the ends."
+          },
+          {
+            "text": "$2$",
+            "says": "Changing the sign does not mend it. Look at what happens at 1."
+          },
+          {
+            "text": "It has no end",
+            "isRight": true,
+            "says": "Right. Neither piece beside the wall has a size."
+          }
+        ],
+        "steps": [
+          "The bottom is 0 at $x = 1$, which lies between 0 and 2. Cut there.",
+          "Left piece: $\\int_0^t \\dfrac{dx}{(x-1)^2} = \\left[-\\dfrac{1}{x-1}\\right]_0^t = \\dfrac{1}{1-t} - 1$.",
+          "As $t$ comes up to 1, this grows without end.",
+          "One piece fails, so the whole does."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1 / (x - 1)^2",
+            "math": "f(x) = \\dfrac{1}{(x-1)^2}",
+            "from": -0.4,
+            "to": 2.4,
+            "bottom": -0.6,
+            "top": 9
+          },
+          "marks": []
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_0^\\infty x e^{-2x}\\,dx$.",
+        "options": [
+          {
+            "text": "$\\dfrac{1}{4}$",
+            "isRight": true,
+            "says": "Right. The part with $t$ goes to 0, and by parts gives the rest."
+          },
+          {
+            "text": "$\\dfrac{1}{2}$",
+            "says": "$v$ is $-\\frac{1}{2}e^{-2x}$. Without its $\\frac{1}{2}$ the answer is twice too big."
+          },
+          {
+            "text": "It has no end",
+            "says": "$x$ grows, but $e^{-2x}$ falls much faster."
+          }
+        ],
+        "steps": [
+          "By parts with $u = x$ and $dv = e^{-2x}\\,dx$, so $v = -\\dfrac{1}{2}e^{-2x}$.",
+          "$\\int_0^t x e^{-2x}\\,dx = \\left[-\\dfrac{x}{2}e^{-2x} - \\dfrac{1}{4}e^{-2x}\\right]_0^t$",
+          "That is $\\dfrac{1}{4} - \\dfrac{t}{2e^{2t}} - \\dfrac{1}{4e^{2t}}$.",
+          "$\\dfrac{t}{2e^{2t}}$ is infinity over infinity. L'Hôpital turns it into $\\dfrac{1}{4e^{2t}}$, which goes to 0.",
+          "Only $\\dfrac{1}{4}$ is left."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x * exp(-2*x)",
+            "math": "f(x) = x e^{-2x}",
+            "from": -0.2,
+            "to": 4,
+            "bottom": -0.02,
+            "top": 0.24
+          },
+          "marks": [],
+          "area": [0, 4]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_{-\\infty}^{\\infty} \\dfrac{dx}{x^2 + 4x + 13}$.",
+        "options": [
+          {
+            "text": "$\\dfrac{\\pi}{9}$",
+            "says": "$\\int \\frac{dx}{u^2 + 9}$ has $\\frac{1}{3}$ in front, not $\\frac{1}{9}$."
+          },
+          {
+            "text": "$\\dfrac{\\pi}{3}$",
+            "isRight": true,
+            "says": "Right. Each half comes to $\\dfrac{\\pi}{6}$."
+          },
+          {
+            "text": "$\\dfrac{\\pi}{6}$",
+            "says": "That is one of the two halves."
+          }
+        ],
+        "steps": [
+          "Complete the square: $x^2 + 4x + 13 = (x+2)^2 + 9$.",
+          "Go back: $\\int \\dfrac{dx}{(x+2)^2 + 9} = \\dfrac{1}{3}\\arctan\\dfrac{x+2}{3} + C$.",
+          "Cut at $x = -2$, where the arctan is 0.",
+          "Right piece: $\\dfrac{1}{3}\\arctan\\dfrac{t+2}{3}$ goes to $\\dfrac{1}{3} \\cdot \\dfrac{\\pi}{2} = \\dfrac{\\pi}{6}$.",
+          "The left piece is the same, so together $\\dfrac{\\pi}{3} \\approx 1.05$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1 / (x^2 + 4*x + 13)",
+            "math": "f(x) = \\dfrac{1}{x^2 + 4x + 13}",
+            "from": -14,
+            "to": 10,
+            "bottom": -0.01,
+            "top": 0.14
+          },
+          "marks": [],
+          "area": [-14, 10]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_2^\\infty \\dfrac{dx}{x^2 + x}$.",
+        "options": [
+          {
+            "text": "It has no end",
+            "says": "Each log alone has no end, but together they are $\\ln\\frac{t}{t+1}$, which goes to 0."
+          },
+          {
+            "text": "$\\ln\\dfrac{2}{3}$",
+            "says": "That is below 0, but the curve is above the axis. Check the order of the ends."
+          },
+          {
+            "text": "$\\ln\\dfrac{3}{2}$",
+            "isRight": true,
+            "says": "Right. Put the two logs together before you take the limit."
+          }
+        ],
+        "steps": [
+          "Split the fraction: $\\dfrac{1}{x(x+1)} = \\dfrac{1}{x} - \\dfrac{1}{x+1}$.",
+          "$\\int_2^t = \\left[\\ln\\dfrac{x}{x+1}\\right]_2^t = \\ln\\dfrac{t}{t+1} - \\ln\\dfrac{2}{3}$",
+          "$\\dfrac{t}{t+1}$ goes to 1, so its log goes to 0.",
+          "$-\\ln\\dfrac{2}{3} = \\ln\\dfrac{3}{2} \\approx 0.41$"
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1 / (x^2 + x)",
+            "math": "f(x) = \\dfrac{1}{x^2 + x}",
+            "from": 0,
+            "to": 10,
+            "bottom": -0.02,
+            "top": 0.4
+          },
+          "marks": [],
+          "area": [2, 10]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_0^1 x \\ln x\\,dx$.",
+        "options": [
+          {
+            "text": "It has no end",
+            "says": "$\\ln x$ has no end at 0, but $x$ pulls the product back to 0."
+          },
+          {
+            "text": "$-\\dfrac{1}{4}$",
+            "isRight": true,
+            "says": "Right. The area lies below the axis, so it is minus."
+          },
+          {
+            "text": "$-\\dfrac{1}{2}$",
+            "says": "By parts leaves $\\int \\frac{x}{2}\\,dx$, not $\\int x\\,dx$. The half is missing."
+          }
+        ],
+        "steps": [
+          "By parts with $u = \\ln x$ and $dv = x\\,dx$: $\\int x\\ln x\\,dx = \\dfrac{x^2}{2}\\ln x - \\dfrac{x^2}{4} + C$.",
+          "$\\int_t^1 x \\ln x\\,dx = -\\dfrac{1}{4} - \\dfrac{t^2}{2}\\ln t + \\dfrac{t^2}{4}$",
+          "$t^2 \\ln t$ is zero times infinity. Write it as $\\dfrac{\\ln t}{1/t^2}$, and L'Hôpital gives $-\\dfrac{t^2}{2}$, which goes to 0.",
+          "Only $-\\dfrac{1}{4}$ is left."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x * ln(x)",
+            "math": "f(x) = x\\ln x",
+            "from": -0.1,
+            "to": 1.3,
+            "bottom": -0.5,
+            "top": 0.4
+          },
+          "marks": [],
+          "area": [0.0001, 1]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "Find $\\displaystyle\\int_0^\\infty \\dfrac{dx}{\\sqrt{x}\\,(x+4)}$.",
+        "options": [
+          {
+            "text": "$\\dfrac{\\pi}{2}$",
+            "isRight": true,
+            "says": "Right. A wall at 0 and an endless end, and both pieces have a size."
+          },
+          {
+            "text": "$\\dfrac{\\pi}{4}$",
+            "says": "$dx$ is $2u\\,du$. The 2 is missing."
+          },
+          {
+            "text": "It has no end",
+            "says": "At the wall it is like $\\frac{1}{\\sqrt{x}}$, and far out like $\\frac{1}{x\\sqrt{x}}$. Both are fine."
+          }
+        ],
+        "steps": [
+          "There is a wall at 0 and no end at the right, so cut at 4.",
+          "Take $u = \\sqrt{x}$, so $dx = 2u\\,du$: $\\int \\dfrac{2u\\,du}{u(u^2+4)} = \\arctan\\dfrac{u}{2} + C$.",
+          "From 0 to 4: $\\arctan 1 - \\lim_{t\\to 0^+}\\arctan\\dfrac{\\sqrt{t}}{2} = \\dfrac{\\pi}{4}$.",
+          "From 4 on: $\\lim_{t\\to\\infty}\\arctan\\dfrac{\\sqrt{t}}{2} - \\arctan 1 = \\dfrac{\\pi}{2} - \\dfrac{\\pi}{4} = \\dfrac{\\pi}{4}$.",
+          "Together $\\dfrac{\\pi}{2} \\approx 1.57$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1 / (sqrt(x) * (x + 4))",
+            "math": "f(x) = \\dfrac{1}{\\sqrt{x}(x+4)}",
+            "from": -0.3,
+            "to": 9,
+            "bottom": -0.05,
+            "top": 0.9
+          },
+          "marks": [],
+          "area": [0, 9]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "For which $p$ does $\\displaystyle\\int_2^\\infty \\dfrac{dx}{x(\\ln x)^p}$ have a size?",
+        "options": [
+          {
+            "text": "For every $p$",
+            "says": "With $p = 1$ it is $\\ln(\\ln t)$, which goes past every number, only very slowly."
+          },
+          {
+            "text": "Only for $p > 1$",
+            "isRight": true,
+            "says": "Right. With $u = \\ln x$ it is the area under $\\dfrac{1}{u^p}$."
+          },
+          {
+            "text": "Only for $p < 1$",
+            "says": "That is the rule at a wall. This trouble is far out."
+          }
+        ],
+        "steps": [
+          "The inside is $u = \\ln x$, and $\\dfrac{dx}{x} = du$ is beside it.",
+          "Ends: $x = 2$ gives $u = \\ln 2$, and $x \\to \\infty$ gives $u \\to \\infty$.",
+          "It turns into $\\int_{\\ln 2}^\\infty \\dfrac{du}{u^p}$. There is no wall, because $\\ln 2 > 0$.",
+          "Far out this has a size only for $p > 1$. Then it is $\\dfrac{(\\ln 2)^{1-p}}{p-1}$."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "The area under $y = \\dfrac{1}{x+1}$ for $x \\ge 0$ turns about the $x$-axis. What is the volume?",
+        "options": [
+          {
+            "text": "It has no end",
+            "says": "The flat area has no end, but the discs use the square, and that falls faster."
+          },
+          {
+            "text": "$1$",
+            "says": "Each disc is $\\pi r^2$. The $\\pi$ is missing."
+          },
+          {
+            "text": "$\\pi$",
+            "isRight": true,
+            "says": "Right. The solid is endless, but it holds only $\\pi$."
+          }
+        ],
+        "steps": [
+          "A strip across the axis draws a disc with $r = \\dfrac{1}{x+1}$, so its area is $\\dfrac{\\pi}{(x+1)^2}$.",
+          "$\\int_0^t \\dfrac{\\pi\\,dx}{(x+1)^2} = \\pi\\left[-\\dfrac{1}{x+1}\\right]_0^t = \\pi\\left(1 - \\dfrac{1}{t+1}\\right)$",
+          "Let $t$ go out: the volume is $\\pi$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "1 / (x + 1)",
+            "math": "f(x) = \\dfrac{1}{x+1}",
+            "from": -0.4,
+            "to": 8,
+            "bottom": -0.1,
+            "top": 1.3
+          },
+          "marks": [],
+          "area": [0, 8]
+        }
+      }
+    ]
+  }
+}
