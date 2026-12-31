@@ -1,0 +1,1867 @@
+{
+  "name": "Best choice",
+  "question": "Which size, price or path is the best one, and how can you be sure?",
+  "parts": [
+    {
+      "id": "one-thing-to-choose",
+      "title": "Pick one size",
+      "terms": ["Optimization", "Maximum area"],
+      "text": "You have 20 m of fence. Which rectangle holds the most ground? Name one size $x$ and write everything else with it. The question becomes a curve, and the best choice is its highest place.",
+      "facts": [
+        {
+          "math": "1",
+          "means": "draw it and name one size $x$"
+        },
+        {
+          "math": "2",
+          "means": "write what you want with $x$ only"
+        },
+        {
+          "math": "3",
+          "means": "find the range that $x$ can have"
+        },
+        {
+          "math": "4",
+          "means": "compare the critical points and the ends"
+        }
+      ],
+      "try": "Choose where the fence stands, then change the width",
+      "drawing": {
+        "kind": "choice",
+        "curves": [
+          {
+            "name": "Four sides",
+            "curve": {
+              "formula": "x * (10 - x)",
+              "math": "A(x) = x(10 - x) \\qquad 0 \\le x \\le 10",
+              "from": 0,
+              "to": 10,
+              "bottom": 0,
+              "top": 28
+            },
+            "start": 1.5,
+            "choice": {
+              "name": "Width",
+              "unit": "m"
+            },
+            "result": {
+              "name": "Area",
+              "unit": "m²"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -2.4,
+              "to": 12.4,
+              "bottom": -1.6,
+              "top": 10.6,
+              "pieces": [
+                {
+                  "points": [
+                    ["5 - x/2", 0],
+                    ["5 + x/2", 0],
+                    ["5 + x/2", "10 - x"],
+                    ["5 - x/2", "10 - x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["5 - x/2", 0],
+                    ["5 + x/2", 0],
+                    ["5 + x/2", "10 - x"],
+                    ["5 - x/2", "10 - x"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": [5, 0],
+                  "side": "below",
+                  "value": "x",
+                  "unit": "m"
+                },
+                {
+                  "at": ["5 + x/2", "5 - x/2"],
+                  "side": "right",
+                  "value": "10 - x",
+                  "unit": "m"
+                }
+              ]
+            },
+            "best": "The best rectangle is a square, 5 m by 5 m."
+          },
+          {
+            "name": "Against a wall",
+            "curve": {
+              "formula": "x * (20 - 2*x)",
+              "math": "A(x) = x(20 - 2x) \\qquad 0 \\le x \\le 10",
+              "from": 0,
+              "to": 10,
+              "bottom": 0,
+              "top": 56
+            },
+            "start": 1.5,
+            "choice": {
+              "name": "Width",
+              "unit": "m"
+            },
+            "result": {
+              "name": "Area",
+              "unit": "m²"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -1.5,
+              "to": 14.5,
+              "bottom": -10.8,
+              "top": 12,
+              "pieces": [
+                {
+                  "points": [
+                    [0, "x - 10"],
+                    ["x", "x - 10"],
+                    ["x", "10 - x"],
+                    [0, "10 - x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, "x - 10"],
+                    ["x", "x - 10"],
+                    ["x", "10 - x"],
+                    [0, "10 - x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0, -10.8],
+                    [0, 10.8]
+                  ]
+                },
+                {
+                  "points": [
+                    [-0.4, -10.8],
+                    [-0.4, 10.8]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["x/2", "10 - x"],
+                  "side": "above",
+                  "value": "x",
+                  "unit": "m"
+                },
+                {
+                  "at": ["x", 0],
+                  "side": "right",
+                  "value": "20 - 2*x",
+                  "unit": "m"
+                }
+              ]
+            },
+            "best": "The wall is free, so the long side stands along it: 5 m by 10 m."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cut-and-fold",
+      "title": "Cut and fold",
+      "terms": ["Open box problem", "Maximum volume"],
+      "text": "Cut a square from each corner of a sheet and fold up the sides. Small cuts make a flat box and large cuts make a narrow one. The best cut is in between.",
+      "facts": [
+        {
+          "name": "Range",
+          "means": "a cut is shorter than half of the short side"
+        },
+        {
+          "math": "V'(x) = 0",
+          "means": "may have two answers. Keep only those inside the range"
+        },
+        {
+          "name": "Ends",
+          "means": "both give a box with no volume, so the best is inside"
+        }
+      ],
+      "try": "Choose a sheet, then change the cut",
+      "drawing": {
+        "kind": "choice",
+        "curves": [
+          {
+            "name": "18 by 18 cm",
+            "curve": {
+              "formula": "x * (18 - 2*x)^2",
+              "math": "V(x) = x(18 - 2x)^2 \\qquad 0 \\le x \\le 9",
+              "from": 0,
+              "to": 9,
+              "bottom": 0,
+              "top": 480
+            },
+            "start": 0.8,
+            "choice": {
+              "name": "Cut",
+              "unit": "cm"
+            },
+            "result": {
+              "name": "Volume",
+              "unit": "cm³"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -6.5,
+              "to": 23,
+              "bottom": -10,
+              "top": 20.4,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [18, 0],
+                    [18, 18],
+                    [0, 18]
+                  ],
+                  "isClosed": true,
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    ["x", 0],
+                    ["18 - x", 0],
+                    ["18 - x", "x"],
+                    [18, "x"],
+                    [18, "18 - x"],
+                    ["18 - x", "18 - x"],
+                    ["18 - x", 18],
+                    ["x", 18],
+                    ["x", "18 - x"],
+                    [0, "18 - x"],
+                    [0, "x"],
+                    ["x", "x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["x", 0],
+                    ["18 - x", 0],
+                    ["18 - x", "x"],
+                    [18, "x"],
+                    [18, "18 - x"],
+                    ["18 - x", "18 - x"],
+                    ["18 - x", 18],
+                    ["x", 18],
+                    ["x", "18 - x"],
+                    [0, "18 - x"],
+                    [0, "x"],
+                    ["x", "x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["x", "x"],
+                    ["18 - x", "x"],
+                    ["18 - x", "18 - x"],
+                    ["x", "18 - x"]
+                  ],
+                  "isClosed": true,
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    ["9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2", "-9.5 + 0.6 * x"],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.6 * x"
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.3 * 0.6 * (18 - 2*x) + 0.6 * x"
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.35 * 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.3 * 0.6 * (18 - 2*x) + 0.6 * x"
+                    ]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.35 * 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.3 * 0.6 * (18 - 2*x) + 0.6 * x"
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.35 * 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.3 * 0.6 * (18 - 2*x)"
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.3 * 0.6 * (18 - 2*x)"
+                    ]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    ["9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2", -9.5],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x)",
+                      -9.5
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.6 * x"
+                    ],
+                    ["9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2", "-9.5 + 0.6 * x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2", -9.5],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x)",
+                      -9.5
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.6 * x"
+                    ],
+                    ["9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2", "-9.5 + 0.6 * x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x)",
+                      -9.5
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.3 * 0.6 * (18 - 2*x)"
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.3 * 0.6 * (18 - 2*x) + 0.6 * x"
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.6 * x"
+                    ]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x)",
+                      -9.5
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.3 * 0.6 * (18 - 2*x)"
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.3 * 0.6 * (18 - 2*x) + 0.6 * x"
+                    ],
+                    [
+                      "9 - (0.6 * (18 - 2*x) + 0.35 * 0.6 * (18 - 2*x)) / 2 + 0.6 * (18 - 2*x)",
+                      "-9.5 + 0.6 * x"
+                    ]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, "x/2"],
+                  "side": "left",
+                  "value": "x",
+                  "unit": "cm"
+                },
+                {
+                  "at": [9, 9],
+                  "side": "middle",
+                  "value": "18 - 2*x",
+                  "unit": "cm"
+                }
+              ]
+            },
+            "best": "A cut of 3 cm is best. For every square it is one sixth of the side."
+          },
+          {
+            "name": "8 by 15 cm",
+            "curve": {
+              "formula": "x * (8 - 2*x) * (15 - 2*x)",
+              "math": "V(x) = x(8 - 2x)(15 - 2x) \\qquad 0 \\le x \\le 4",
+              "from": 0,
+              "to": 4,
+              "bottom": 0,
+              "top": 100
+            },
+            "start": 0.4,
+            "choice": {
+              "name": "Cut",
+              "unit": "cm"
+            },
+            "result": {
+              "name": "Volume",
+              "unit": "cm³"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -5,
+              "to": 18.4,
+              "bottom": -7.4,
+              "top": 9.4,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    [15, 0],
+                    [15, 8],
+                    [0, 8]
+                  ],
+                  "isClosed": true,
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    ["x", 0],
+                    ["15 - x", 0],
+                    ["15 - x", "x"],
+                    [15, "x"],
+                    [15, "8 - x"],
+                    ["15 - x", "8 - x"],
+                    ["15 - x", 8],
+                    ["x", 8],
+                    ["x", "8 - x"],
+                    [0, "8 - x"],
+                    [0, "x"],
+                    ["x", "x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["x", 0],
+                    ["15 - x", 0],
+                    ["15 - x", "x"],
+                    [15, "x"],
+                    [15, "8 - x"],
+                    ["15 - x", "8 - x"],
+                    ["15 - x", 8],
+                    ["x", 8],
+                    ["x", "8 - x"],
+                    [0, "8 - x"],
+                    [0, "x"],
+                    ["x", "x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["x", "x"],
+                    ["15 - x", "x"],
+                    ["15 - x", "8 - x"],
+                    ["x", "8 - x"]
+                  ],
+                  "isClosed": true,
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    ["7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2", "-7 + 0.8 * x"],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x)",
+                      "-7 + 0.8 * x"
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)",
+                      "-7 + 0.3 * 0.8 * (8 - 2*x) + 0.8 * x"
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.35 * 0.8 * (8 - 2*x)",
+                      "-7 + 0.3 * 0.8 * (8 - 2*x) + 0.8 * x"
+                    ]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.35 * 0.8 * (8 - 2*x)",
+                      "-7 + 0.3 * 0.8 * (8 - 2*x) + 0.8 * x"
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.35 * 0.8 * (8 - 2*x)",
+                      "-7 + 0.3 * 0.8 * (8 - 2*x)"
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)",
+                      "-7 + 0.3 * 0.8 * (8 - 2*x)"
+                    ]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    ["7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2", -7],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x)",
+                      -7
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x)",
+                      "-7 + 0.8 * x"
+                    ],
+                    ["7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2", "-7 + 0.8 * x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2", -7],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x)",
+                      -7
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x)",
+                      "-7 + 0.8 * x"
+                    ],
+                    ["7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2", "-7 + 0.8 * x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x)",
+                      -7
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)",
+                      "-7 + 0.3 * 0.8 * (8 - 2*x)"
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)",
+                      "-7 + 0.3 * 0.8 * (8 - 2*x) + 0.8 * x"
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x)",
+                      "-7 + 0.8 * x"
+                    ]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x)",
+                      -7
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)",
+                      "-7 + 0.3 * 0.8 * (8 - 2*x)"
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)",
+                      "-7 + 0.3 * 0.8 * (8 - 2*x) + 0.8 * x"
+                    ],
+                    [
+                      "7.5 - (0.8 * (15 - 2*x) + 0.35 * 0.8 * (8 - 2*x)) / 2 + 0.8 * (15 - 2*x)",
+                      "-7 + 0.8 * x"
+                    ]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, "x/2"],
+                  "side": "left",
+                  "value": "x",
+                  "unit": "cm"
+                },
+                {
+                  "at": [7.5, 4],
+                  "side": "middle",
+                  "value": "15 - 2*x",
+                  "unit": "cm"
+                }
+              ]
+            },
+            "best": "5/3 cm is best. The slope is also zero at 6, but 6 cm does not fit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "less-material",
+      "title": "Less material",
+      "terms": ["Minimum surface area", "Can problem"],
+      "text": "A can must hold $16\\pi$ cm³. How little metal is enough? The volume is fixed, so the radius decides the height. That leaves one choice again.",
+      "facts": [
+        {
+          "math": "\\pi r^2 h = 16\\pi",
+          "means": "so $h = 16/r^2$"
+        },
+        {
+          "name": "No ends",
+          "means": "the radius can be any number above zero"
+        },
+        {
+          "math": "- \\;\\to\\; +",
+          "means": "the slope changes sign only once, so this valley is the lowest place of all"
+        }
+      ],
+      "try": "Choose a can, then change the radius",
+      "drawing": {
+        "kind": "choice",
+        "curves": [
+          {
+            "name": "With a lid",
+            "curve": {
+              "formula": "2*3.14159265*x^2 + 32*3.14159265/x",
+              "math": "S(r) = 2\\pi r^2 + \\dfrac{32\\pi}{r}",
+              "from": 1,
+              "to": 4,
+              "bottom": 55,
+              "top": 135
+            },
+            "start": 1.2,
+            "choice": {
+              "name": "Radius",
+              "unit": "cm"
+            },
+            "result": {
+              "name": "Metal",
+              "unit": "cm²"
+            },
+            "wants": "least",
+            "isEndless": true,
+            "figure": {
+              "from": -6.6,
+              "to": 6.6,
+              "bottom": -1.4,
+              "top": 18.4,
+              "pieces": [
+                {
+                  "solid": "cylinder",
+                  "base": [0, 0],
+                  "radius": "x",
+                  "height": "16/x^2"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, "16/x^2 + 0.28*x"],
+                  "side": "above",
+                  "text": "r =",
+                  "value": "x",
+                  "unit": "cm"
+                },
+                {
+                  "at": ["x", "8/x^2"],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "16/x^2",
+                  "unit": "cm"
+                }
+              ]
+            },
+            "best": "The best can is as tall as it is wide: radius 2 cm and height 4 cm."
+          },
+          {
+            "name": "Without a lid",
+            "curve": {
+              "formula": "3.14159265*x^2 + 32*3.14159265/x",
+              "math": "S(r) = \\pi r^2 + \\dfrac{32\\pi}{r}",
+              "from": 1,
+              "to": 4,
+              "bottom": 45,
+              "top": 110
+            },
+            "start": 1.2,
+            "choice": {
+              "name": "Radius",
+              "unit": "cm"
+            },
+            "result": {
+              "name": "Metal",
+              "unit": "cm²"
+            },
+            "wants": "least",
+            "isEndless": true,
+            "figure": {
+              "from": -6.6,
+              "to": 6.6,
+              "bottom": -1.4,
+              "top": 18.4,
+              "pieces": [
+                {
+                  "solid": "cylinder",
+                  "base": [0, 0],
+                  "radius": "x",
+                  "height": "16/x^2",
+                  "isOpen": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, "16/x^2 + 0.28*x"],
+                  "side": "above",
+                  "text": "r =",
+                  "value": "x",
+                  "unit": "cm"
+                },
+                {
+                  "at": ["x", "8/x^2"],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "16/x^2",
+                  "unit": "cm"
+                }
+              ]
+            },
+            "best": "Without a lid the best can is wider: as high as its radius."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inside-a-shape",
+      "title": "Inside a shape",
+      "terms": ["Inscribed shapes"],
+      "text": "How large can a shape be inside another one? The outer shape ties the two sizes together. Find that tie first, and only one size is left to choose.",
+      "facts": [
+        {
+          "name": "Circle, ball",
+          "means": "a line from the middle to the corner is a radius, so use $a^2 + b^2 = r^2$"
+        },
+        {
+          "name": "Cone",
+          "means": "the small triangle at the tip has the same shape as the whole, so use equal ratios"
+        }
+      ],
+      "try": "Choose the outer shape, then change the inner one",
+      "drawing": {
+        "kind": "choice",
+        "curves": [
+          {
+            "name": "Half circle",
+            "curve": {
+              "formula": "2*x * sqrt(9 - x^2)",
+              "math": "A(x) = 2x\\sqrt{9 - x^2} \\qquad 0 \\le x \\le 3",
+              "from": 0,
+              "to": 3,
+              "bottom": 0,
+              "top": 10
+            },
+            "start": 0.5,
+            "choice": {
+              "name": "Half width",
+              "unit": "cm"
+            },
+            "result": {
+              "name": "Area",
+              "unit": "cm²"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -3.8,
+              "to": 3.8,
+              "bottom": -0.8,
+              "top": 3.5,
+              "pieces": [
+                {
+                  "points": [
+                    ["-x", 0],
+                    ["x", 0],
+                    ["x", "sqrt(9 - x^2)"],
+                    ["-x", "sqrt(9 - x^2)"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["-x", 0],
+                    ["x", 0],
+                    ["x", "sqrt(9 - x^2)"],
+                    ["-x", "sqrt(9 - x^2)"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 3,
+                  "from": 0,
+                  "to": 180,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-3, 0],
+                    [3, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["x", "sqrt(9 - x^2)"]
+                  ],
+                  "look": "dashed"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["x/2", 0],
+                  "side": "below",
+                  "text": "x =",
+                  "value": "x"
+                },
+                {
+                  "at": ["x", "sqrt(9 - x^2)"],
+                  "side": "right",
+                  "text": "r = 3"
+                }
+              ]
+            },
+            "best": "The half width equals the height, so it is half of a square."
+          },
+          {
+            "name": "Cone",
+            "curve": {
+              "formula": "3.14159265 * x^2 * (6 - 2*x)",
+              "math": "V(x) = \\pi x^2(6 - 2x) \\qquad 0 \\le x \\le 3",
+              "from": 0,
+              "to": 3,
+              "bottom": 0,
+              "top": 28
+            },
+            "start": 0.5,
+            "choice": {
+              "name": "Radius",
+              "unit": "cm"
+            },
+            "result": {
+              "name": "Volume",
+              "unit": "cm³"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -4.2,
+              "to": 4.2,
+              "bottom": -1,
+              "top": 6.4,
+              "pieces": [
+                {
+                  "solid": "cylinder",
+                  "base": [0, 0],
+                  "radius": "x",
+                  "height": "6 - 2*x"
+                },
+                {
+                  "solid": "cone",
+                  "base": [0, 0],
+                  "radius": 3,
+                  "height": 6,
+                  "look": "faint"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.84],
+                  "side": "below",
+                  "text": "r =",
+                  "value": "x"
+                },
+                {
+                  "at": ["3 - (6 - 2*x)/4", "3 - x"],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "6 - 2*x"
+                }
+              ]
+            },
+            "best": "Two thirds of the radius and one third of the height are best."
+          },
+          {
+            "name": "Ball",
+            "curve": {
+              "formula": "3.14159265 * x * (9 - x^2/4)",
+              "math": "V(h) = \\pi h\\left(9 - \\dfrac{h^2}{4}\\right) \\qquad 0 \\le h \\le 6",
+              "from": 0,
+              "to": 6,
+              "bottom": 0,
+              "top": 72
+            },
+            "start": 1,
+            "choice": {
+              "name": "Height",
+              "unit": "cm"
+            },
+            "result": {
+              "name": "Volume",
+              "unit": "cm³"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -4.4,
+              "to": 4.4,
+              "bottom": -3.3,
+              "top": 3.3,
+              "pieces": [
+                {
+                  "solid": "cylinder",
+                  "base": [0, "-x/2"],
+                  "radius": "sqrt(9 - x^2/4)",
+                  "height": "x"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 3,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["sqrt(9 - x^2/4)", "x/2"]
+                  ],
+                  "look": "dashed"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["3", 0],
+                  "side": "right",
+                  "text": "h =",
+                  "value": "x"
+                }
+              ]
+            },
+            "best": "The best height is 2 × 3 / √3, and the width is √2 times that."
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-best-price",
+      "title": "The best price",
+      "terms": ["Maximum profit", "Revenue"],
+      "text": "A hall sells 100 tickets at 200 baht. A higher price brings more for each ticket, but fewer people come. Income is price times tickets: the area of a rectangle again.",
+      "facts": [
+        {
+          "name": "Tickets",
+          "means": "fall on a straight line as the price $p$ rises"
+        },
+        {
+          "name": "Income",
+          "means": "$p$ times that line, a curve with one peak"
+        },
+        {
+          "name": "Steps",
+          "means": "if $p$ can only move in steps, compare the two steps beside the peak"
+        }
+      ],
+      "try": "Choose how fast people leave, then change the price",
+      "drawing": {
+        "kind": "choice",
+        "curves": [
+          {
+            "name": "10 baht loses 2",
+            "curve": {
+              "formula": "x * (140 - x/5)",
+              "math": "R(p) = p\\left(140 - \\dfrac{p}{5}\\right) \\qquad 200 \\le p \\le 700",
+              "from": 200,
+              "to": 700,
+              "bottom": 0,
+              "top": 28000
+            },
+            "start": 240,
+            "choice": {
+              "name": "Price",
+              "unit": "baht"
+            },
+            "result": {
+              "name": "Income",
+              "unit": "baht"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -12,
+              "to": 142,
+              "bottom": -18,
+              "top": 106,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    ["x/7", 0],
+                    ["x/7", "140 - x/5"],
+                    [0, "140 - x/5"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["x/7", 0],
+                    ["x/7", "140 - x/5"],
+                    [0, "140 - x/5"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["x/14", 0],
+                  "side": "below",
+                  "value": "x",
+                  "unit": "baht",
+                  "decimals": 0
+                },
+                {
+                  "at": ["x/7", "70 - x/10"],
+                  "side": "right",
+                  "value": "140 - x/5",
+                  "unit": "tickets",
+                  "decimals": 0
+                }
+              ]
+            },
+            "best": "At 350 baht 70 people come. 30 empty seats still pay off."
+          },
+          {
+            "name": "10 baht loses 3",
+            "curve": {
+              "formula": "x * (160 - 3*x/10)",
+              "math": "R(p) = p\\left(160 - \\dfrac{3p}{10}\\right) \\qquad 200 \\le p \\le 530",
+              "from": 200,
+              "to": 530,
+              "bottom": 0,
+              "top": 24000
+            },
+            "start": 220,
+            "choice": {
+              "name": "Price",
+              "unit": "baht"
+            },
+            "result": {
+              "name": "Income",
+              "unit": "baht"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -12,
+              "to": 142,
+              "bottom": -18,
+              "top": 106,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    ["x/7", 0],
+                    ["x/7", "160 - 3*x/10"],
+                    [0, "160 - 3*x/10"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["x/7", 0],
+                    ["x/7", "160 - 3*x/10"],
+                    [0, "160 - 3*x/10"]
+                  ],
+                  "isClosed": true
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["x/14", 0],
+                  "side": "below",
+                  "value": "x",
+                  "unit": "baht",
+                  "decimals": 0
+                },
+                {
+                  "at": ["x/7", "80 - 3*x/20"],
+                  "side": "right",
+                  "value": "160 - 3*x/10",
+                  "unit": "tickets",
+                  "decimals": 0
+                }
+              ]
+            },
+            "best": "In steps of 10 baht, choose 270. It brings 21,330, and 260 only 21,320."
+          }
+        ]
+      }
+    },
+    {
+      "id": "when-an-end-wins",
+      "title": "The end wins",
+      "terms": ["Endpoint maximum and minimum", "Shortest time"],
+      "text": "A slope of zero is only a candidate. Sometimes it marks the worst choice, and the best one stands at an end of the range. So always work out the ends too.",
+      "facts": [
+        {
+          "name": "Wire",
+          "means": "20 m, cut into a square and a circle. Make the area as large as you can"
+        },
+        {
+          "name": "Lake",
+          "means": "get right across a round lake of radius 1 km. Row at 2 km/h, or walk the shore at 4 km/h, in the least time"
+        }
+      ],
+      "try": "Choose a problem and look for the best place",
+      "drawing": {
+        "kind": "choice",
+        "curves": [
+          {
+            "name": "Wire",
+            "curve": {
+              "formula": "x^2/16 + (20 - x)^2/(4*3.14159265)",
+              "math": "A(x) = \\dfrac{x^2}{16} + \\dfrac{(20 - x)^2}{4\\pi} \\qquad 0 \\le x \\le 20",
+              "from": 0,
+              "to": 20,
+              "bottom": 0,
+              "top": 36
+            },
+            "start": 6,
+            "choice": {
+              "name": "For the square",
+              "unit": "m"
+            },
+            "result": {
+              "name": "Area",
+              "unit": "m²"
+            },
+            "wants": "most",
+            "figure": {
+              "from": -5.2,
+              "to": 13.4,
+              "bottom": -0.4,
+              "top": 20.4,
+              "pieces": [
+                {
+                  "points": [
+                    ["8 - 0.175*x", "15 - 0.175*x"],
+                    ["8 + 0.175*x", "15 - 0.175*x"],
+                    ["8 + 0.175*x", "15 + 0.175*x"],
+                    ["8 - 0.175*x", "15 + 0.175*x"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["8 - 0.175*x", "15 - 0.175*x"],
+                    ["8 + 0.175*x", "15 - 0.175*x"],
+                    ["8 + 0.175*x", "15 + 0.175*x"],
+                    ["8 - 0.175*x", "15 + 0.175*x"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": [8, 5],
+                  "radius": "0.2228*(20 - x)",
+                  "look": "filled"
+                },
+                {
+                  "center": [8, 5],
+                  "radius": "0.2228*(20 - x)"
+                },
+                {
+                  "points": [
+                    [0, 20],
+                    [0, "20 - x"]
+                  ]
+                },
+                {
+                  "points": [
+                    [0, "20 - x"],
+                    [0, 0]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [-0.5, "20 - x"],
+                    [0.5, "20 - x"]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, "20 - x/2"],
+                  "side": "left",
+                  "value": "x",
+                  "unit": "m"
+                },
+                {
+                  "at": [0, "10 - x/2"],
+                  "side": "left",
+                  "value": "20 - x",
+                  "unit": "m"
+                }
+              ]
+            },
+            "best": "Bend all of it into one circle. No other shape holds as much."
+          },
+          {
+            "name": "Lake",
+            "curve": {
+              "formula": "cos(x * 3.14159265359/180) + x * 3.14159265359/360",
+              "math": "T(a) = \\dfrac{2\\cos a}{2} + \\dfrac{2a}{4} \\qquad 0 \\le a \\le \\dfrac{\\pi}{2}",
+              "from": 0,
+              "to": 90,
+              "bottom": 0,
+              "top": 1.4
+            },
+            "start": 8,
+            "choice": {
+              "name": "Angle",
+              "unit": "°"
+            },
+            "result": {
+              "name": "Time",
+              "unit": "h"
+            },
+            "wants": "least",
+            "figure": {
+              "from": -1.45,
+              "to": 1.45,
+              "bottom": -1.12,
+              "top": 1.25,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 1,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1,
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-1, 0],
+                    [1, 0]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [-1, 0],
+                    ["cos(x * 3.14159265359/90)", "sin(x * 3.14159265359/90)"]
+                  ]
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 1,
+                  "from": 0,
+                  "to": "2*x"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-0.86, -0.13],
+                  "side": "middle",
+                  "text": "A"
+                },
+                {
+                  "at": [0.86, -0.13],
+                  "side": "middle",
+                  "text": "B"
+                },
+                {
+                  "at": ["1.12*cos(x * 3.14159265359/90)", "1.12*sin(x * 3.14159265359/90)"],
+                  "side": "middle",
+                  "text": "C"
+                }
+              ]
+            },
+            "best": "Walk all the way. It is longer, but twice as fast as rowing."
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Draw each one first and name a single size. Then choose an answer, and open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "Two positive numbers: the first plus twice the second is $40$. Which two have the largest product?",
+        "options": [
+          {
+            "text": "$10$ and $15$",
+            "says": "They fit, but the product is only 150. Write it with one number and find its peak."
+          },
+          {
+            "text": "$20$ and $10$",
+            "isRight": true,
+            "says": "Right. Their product is 200."
+          },
+          {
+            "text": "$30$ and $5$",
+            "says": "They fit, but the product is only 150. Is there a peak between 10 and 30?"
+          }
+        ],
+        "steps": [
+          "Call the first $x$. Then the second is $\\dfrac{40 - x}{2}$.",
+          "The product is $P(x) = x \\cdot \\dfrac{40 - x}{2} = 20x - \\dfrac{x^2}{2}$ for $0 < x < 40$.",
+          "$P'(x) = 20 - x$ is zero at $x = 20$, above zero before it and below zero after it.",
+          "So the first is $20$, the second is $10$, and the product is $200$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "20*x - x^2/2",
+            "math": "P(x) = 20x - \\dfrac{x^2}{2}",
+            "from": 0,
+            "to": 40,
+            "bottom": -20,
+            "top": 240
+          },
+          "marks": [20]
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "$120$ m of fence makes two equal pens beside a river. The river side needs no fence. Which $x$ gives the most ground?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -3,
+            "to": 15,
+            "bottom": -2.4,
+            "top": 8.6,
+            "pieces": [
+              {
+                "points": [
+                  [0, 0],
+                  [12, 0],
+                  [12, 6],
+                  [0, 6]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [0, 0],
+                  [12, 0],
+                  [12, 6],
+                  [0, 6]
+                ],
+                "isClosed": true
+              },
+              {
+                "points": [
+                  [6, 0],
+                  [6, 6]
+                ]
+              },
+              {
+                "points": [
+                  [-2, 6.5],
+                  [14, 6.5]
+                ],
+                "look": "dashed"
+              },
+              {
+                "points": [
+                  [-2, 7],
+                  [14, 7]
+                ],
+                "look": "dashed"
+              }
+            ],
+            "labels": [
+              {
+                "at": [0, 3],
+                "side": "left",
+                "text": "x"
+              },
+              {
+                "at": [12, 3],
+                "side": "right",
+                "text": "x"
+              },
+              {
+                "at": [6, 0],
+                "side": "below",
+                "text": "120 − 3x"
+              },
+              {
+                "at": [6, 7.1],
+                "side": "above",
+                "text": "river"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$x = 30$",
+            "says": "It uses all the fence, but the ground is only 900 m²."
+          },
+          {
+            "text": "$x = 24$",
+            "says": "It uses all the fence and gives 1,152 m². A smaller x gives a little more."
+          },
+          {
+            "text": "$x = 20$",
+            "isRight": true,
+            "says": "Right. The pens are 20 m by 60 m together, 1,200 m²."
+          }
+        ],
+        "steps": [
+          "Three pieces have the length $x$. The long side gets the rest: $120 - 3x$.",
+          "The ground is $A(x) = x(120 - 3x) = 120x - 3x^2$ for $0 \\le x \\le 40$.",
+          "$A'(x) = 120 - 6x$ is zero at $x = 20$.",
+          "$A(0) = A(40) = 0$ and $A(20) = 1200$. So $x = 20$ is best."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "120*x - 3*x^2",
+            "math": "A(x) = 120x - 3x^2",
+            "from": 0,
+            "to": 40,
+            "bottom": -100,
+            "top": 1400
+          },
+          "marks": [20]
+        }
+      },
+      {
+        "level": "Warm-up",
+        "ask": "An open box with a square base must hold $4$ m³. Which size needs the least material?",
+        "options": [
+          {
+            "text": "Base $2$ m by $2$ m, height $1$ m",
+            "isRight": true,
+            "says": "Right. It needs 12 m²."
+          },
+          {
+            "text": "A cube, about $1.59$ m each way",
+            "says": "That is best for a box with a lid. This one has no lid."
+          },
+          {
+            "text": "Base $1$ m by $1$ m, height $4$ m",
+            "says": "It holds 4 m³, but the four tall sides need 16 m² alone."
+          }
+        ],
+        "steps": [
+          "Call the side of the base $x$. The volume is $x^2 h = 4$, so $h = \\dfrac{4}{x^2}$.",
+          "The base and four sides need $S(x) = x^2 + 4xh = x^2 + \\dfrac{16}{x}$.",
+          "$S'(x) = 2x - \\dfrac{16}{x^2}$ is zero when $x^3 = 8$, so at $x = 2$.",
+          "The slope goes from below zero to above it, so this is the least: $h = 1$ and $S = 12$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "x^2 + 16/x",
+            "math": "S(x) = x^2 + \\dfrac{16}{x}",
+            "from": 0.8,
+            "to": 5,
+            "bottom": 6,
+            "top": 30
+          },
+          "marks": [2]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "A box with a square base and a lid must hold $16$ m³. One square metre costs $5$ for the lid, $3$ for the base and $2$ for the sides. Which size is cheapest?",
+        "options": [
+          {
+            "text": "A cube, about $2.52$ m each way",
+            "says": "A cube needs the least material, but the sides are cheaper here. So a taller box costs less."
+          },
+          {
+            "text": "Base $2$ m by $2$ m, height $4$ m",
+            "isRight": true,
+            "says": "Right. It costs 96."
+          },
+          {
+            "text": "Base $4$ m by $4$ m, height $1$ m",
+            "says": "Too flat. The lid and the base alone cost 128."
+          }
+        ],
+        "steps": [
+          "Call the side of the base $x$. Then $h = \\dfrac{16}{x^2}$.",
+          "The lid and the base cost $5x^2 + 3x^2 = 8x^2$. The sides cost $2 \\cdot 4xh = \\dfrac{128}{x}$.",
+          "$C(x) = 8x^2 + \\dfrac{128}{x}$, so $C'(x) = 16x - \\dfrac{128}{x^2}$.",
+          "It is zero when $x^3 = 8$, so $x = 2$ and $h = 4$. The slope changes from $-$ to $+$, so this is the least.",
+          "The cost is $32 + 64 = 96$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "8*x^2 + 128/x",
+            "math": "C(x) = 8x^2 + \\dfrac{128}{x}",
+            "from": 0.8,
+            "to": 4.4,
+            "bottom": 60,
+            "top": 200
+          },
+          "marks": [2]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "A straight line goes through $(2, 5)$ and makes a triangle with the two axes. Where does it cross the x-axis when the triangle is smallest?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -1.4,
+            "to": 8.6,
+            "bottom": -1.3,
+            "top": 9,
+            "pieces": [
+              {
+                "points": [
+                  [0, 0],
+                  [6.5, 0],
+                  [0, 7.2222]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-0.6, 0],
+                  [8, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [0, -0.6],
+                  [0, 8.6]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [6.5, 0],
+                  [0, 7.2222]
+                ]
+              },
+              {
+                "center": [2, 5],
+                "radius": 0.12
+              }
+            ],
+            "labels": [
+              {
+                "at": [2, 5],
+                "side": "right",
+                "text": "(2, 5)"
+              },
+              {
+                "at": [6.5, 0],
+                "side": "below",
+                "text": "v"
+              },
+              {
+                "at": [0, 7.2222],
+                "side": "left",
+                "text": "k"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "At $x = 7$",
+            "says": "That line has a slope of −1. Its triangle has an area of 24.5, and there is a smaller one."
+          },
+          {
+            "text": "At $x = 4$",
+            "isRight": true,
+            "says": "Right. The point is then in the middle of the line."
+          },
+          {
+            "text": "At $x = 3$",
+            "says": "The line is too steep: it crosses the y-axis at 15, and the area is 22.5."
+          }
+        ],
+        "steps": [
+          "Let it cross the axes at $(v, 0)$ and $(0, k)$, with $v > 2$.",
+          "The slope is the same on both sides of the point: $\\dfrac{k - 5}{2} = \\dfrac{5}{v - 2}$. So $k = \\dfrac{5v}{v - 2}$.",
+          "The area is $A(v) = \\dfrac{1}{2}vk = \\dfrac{5v^2}{2(v - 2)}$.",
+          "$A'(v) = \\dfrac{5v(v - 4)}{2(v - 2)^2}$ is zero at $v = 4$, because $v = 0$ is not in the range.",
+          "The slope changes from $-$ to $+$ there. So the least area is $A(4) = 20$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "5*x^2 / (2*(x - 2))",
+            "math": "A(v) = \\dfrac{5v^2}{2(v - 2)}",
+            "from": 2.3,
+            "to": 9,
+            "bottom": 10,
+            "top": 50
+          },
+          "marks": [4]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "A window is a rectangle with a half circle on top, and its edge is $10$ m long. When it lets in the most light, how high is the rectangle?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -2,
+            "to": 2.2,
+            "bottom": -0.3,
+            "top": 3,
+            "pieces": [
+              {
+                "center": [0, 1.7],
+                "radius": 1,
+                "from": 0,
+                "to": 180,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-1, 0],
+                  [1, 0],
+                  [1, 1.7],
+                  [-1, 1.7]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-1, 1.7],
+                  [-1, 0],
+                  [1, 0],
+                  [1, 1.7]
+                ]
+              },
+              {
+                "center": [0, 1.7],
+                "radius": 1,
+                "from": 0,
+                "to": 180
+              },
+              {
+                "points": [
+                  [-1, 1.7],
+                  [1, 1.7]
+                ],
+                "look": "dashed"
+              }
+            ],
+            "labels": [
+              {
+                "at": [0.5, 1.7],
+                "side": "above",
+                "text": "r"
+              },
+              {
+                "at": [1, 0.85],
+                "side": "right",
+                "text": "h"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "Twice the radius, so it is a square",
+            "says": "Close, but the half circle already gives height. The area is 6.67 m², and 7.00 m² is possible."
+          },
+          {
+            "text": "Zero, only the half circle",
+            "says": "That uses all the edge on the arc and the bottom, and gives only 5.94 m²."
+          },
+          {
+            "text": "The same as the radius",
+            "isRight": true,
+            "says": "Right. Both are 10 / (4 + π), about 1.4 m."
+          }
+        ],
+        "steps": [
+          "Call the radius $r$ and the height of the rectangle $h$. The edge is $2h + 2r + \\pi r = 10$.",
+          "So $h = \\dfrac{10 - (2 + \\pi)r}{2}$.",
+          "The area is $A(r) = 2rh + \\dfrac{\\pi r^2}{2} = 10r - \\left(2 + \\dfrac{\\pi}{2}\\right)r^2$.",
+          "$A'(r) = 10 - (4 + \\pi)r$ is zero at $r = \\dfrac{10}{4 + \\pi}$. The curve bends down everywhere, so this is the most.",
+          "Put it in: $h = \\dfrac{10 - (2 + \\pi)r}{2} = \\dfrac{10}{4 + \\pi}$. So $h = r$."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "10*x - (2 + 3.14159265/2)*x^2",
+            "math": "A(r) = 10r - \\left(2 + \\dfrac{\\pi}{2}\\right)r^2",
+            "from": 0,
+            "to": 1.94,
+            "bottom": -0.6,
+            "top": 8.6
+          },
+          "marks": [1.4002]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "A cone stands around a ball of radius $3$ and touches it on all sides. How high is the cone with the least volume?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -7,
+            "to": 7,
+            "bottom": -1.7,
+            "top": 10.2,
+            "pieces": [
+              {
+                "points": [
+                  [-5.1962, 0],
+                  [0, 9],
+                  [5.1962, 0]
+                ]
+              },
+              {
+                "center": [0, 3],
+                "radius": 3,
+                "look": "filled"
+              },
+              {
+                "center": [0, 3],
+                "radius": 3
+              },
+              {
+                "points": [
+                  [-5.1962, 0],
+                  [5.1962, 0]
+                ]
+              },
+              {
+                "points": [
+                  [0, 0],
+                  [0, 9]
+                ],
+                "look": "dashed"
+              },
+              {
+                "points": [
+                  [0, 3],
+                  ["2.598", 4.5]
+                ],
+                "look": "dashed"
+              }
+            ],
+            "labels": [
+              {
+                "at": [1.2, 3.5],
+                "side": "below",
+                "text": "3"
+              },
+              {
+                "at": [0, 1.9],
+                "side": "left",
+                "text": "h"
+              },
+              {
+                "at": [2.6, 0],
+                "side": "below",
+                "text": "r"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$6$",
+            "says": "That is only the height of the ball. The sides of such a cone would never meet."
+          },
+          {
+            "text": "$9$",
+            "says": "Close. That cone has a volume of 81π, and 72π is possible."
+          },
+          {
+            "text": "$12$",
+            "isRight": true,
+            "says": "Right. It is twice as high as the ball."
+          }
+        ],
+        "steps": [
+          "Call the height $h$ and the radius of the base $r$. The middle of the ball is $h - 3$ below the tip.",
+          "The ball touches the side at a right angle. That small triangle has the same shape as half of the cone: $\\dfrac{3}{\\sqrt{(h - 3)^2 - 9}} = \\dfrac{r}{h}$.",
+          "Because $(h - 3)^2 - 9 = h^2 - 6h$, this gives $r^2 = \\dfrac{9h^2}{h^2 - 6h} = \\dfrac{9h}{h - 6}$.",
+          "The volume is $V(h) = \\dfrac{\\pi}{3}r^2h = \\dfrac{3\\pi h^2}{h - 6}$ for $h > 6$.",
+          "$V'(h) = \\dfrac{3\\pi h(h - 12)}{(h - 6)^2}$ is zero at $h = 12$ and changes from $-$ to $+$. So $V(12) = 72\\pi$ is the least."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "3*3.14159265*x^2/(x - 6)",
+            "math": "V(h) = \\dfrac{3\\pi h^2}{h - 6}",
+            "from": 7,
+            "to": 24,
+            "bottom": 180,
+            "top": 460
+          },
+          "marks": [12]
+        }
+      },
+      {
+        "level": "Exam level",
+        "ask": "A trip costs $800$ baht each for $30$ people. For every extra person, the price for everybody falls by $10$ baht. How many people bring the most money?",
+        "options": [
+          {
+            "text": "$25$ people",
+            "says": "25 is the number of extra people. Add the first 30."
+          },
+          {
+            "text": "$55$ people",
+            "isRight": true,
+            "says": "Right. They pay 550 baht each, 30,250 baht together."
+          },
+          {
+            "text": "$80$ people",
+            "says": "The price falls to 300 baht, and the total is 24,000 baht. That is the same as with 30."
+          }
+        ],
+        "steps": [
+          "Let $x$ be the number of extra people. Then $30 + x$ people pay $800 - 10x$ each.",
+          "The total is $R(x) = (30 + x)(800 - 10x) = 24000 + 500x - 10x^2$ for $0 \\le x \\le 80$.",
+          "$R'(x) = 500 - 20x$ is zero at $x = 25$.",
+          "$R(0) = 24000$, $R(25) = 30250$ and $R(80) = 0$. So $25$ extra people are best, $55$ in all."
+        ],
+        "graph": {
+          "curve": {
+            "formula": "24000 + 500*x - 10*x^2",
+            "math": "R(x) = 24000 + 500x - 10x^2",
+            "from": 0,
+            "to": 80,
+            "bottom": -1500,
+            "top": 36000
+          },
+          "marks": [25]
+        }
+      }
+    ]
+  }
+}
