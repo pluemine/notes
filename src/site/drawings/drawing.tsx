@@ -5,6 +5,7 @@ import { Area } from './area';
 import { Between } from './between';
 import { Choice } from './choice';
 import { Compare } from './compare';
+import { Course } from './course';
 import { Decide } from './decide';
 import { Length } from './length';
 import { Limit } from './limit';
@@ -72,6 +73,14 @@ export function Drawing({ drawing }: { drawing: DrawingContent }) {
     case 'motion':
       return (
         <Motion drawing={drawing} formulas={drawing.curves.map(({ curve }) => written(curve))} />
+      );
+    case 'course':
+      return (
+        <Course
+          drawing={drawing}
+          formulas={drawing.curves.map(written)}
+          names={drawing.curves.map(({ name }) => rich(name))}
+        />
       );
     case 'limit':
       return (

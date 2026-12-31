@@ -1,0 +1,62 @@
+.stage {
+  container-type: inline-size;
+}
+
+/* The figure stands above its graphs. A narrow one stands beside them where there is room. */
+.both {
+  --figure-height: clamp(150px, 20svh, 220px);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  justify-items: center;
+}
+
+.rows {
+  --rows-height: clamp(170px, 27svh, 280px);
+
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.rows > div > span {
+  display: block;
+  margin-bottom: var(--space-1);
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.rows .plot {
+  height: calc(var(--rows-height) / 2);
+}
+
+.rows[data-count='1'] .plot {
+  height: calc(var(--rows-height) * 0.7);
+}
+
+.rows[data-count='3'] .plot {
+  height: calc(var(--rows-height) / 3);
+}
+
+@container (width >= 440px) {
+  .both[data-wide='false'] {
+    --figure-height: clamp(240px, 43svh, 440px);
+
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    column-gap: var(--space-8);
+    align-items: center;
+  }
+
+  .both[data-wide='false'] .rows {
+    --rows-height: clamp(210px, 36svh, 340px);
+  }
+}
+
+/* Four numbers with their units are too wide for one row of a phone. */
+@media (width < 768px) {
+  .numbers > dl:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

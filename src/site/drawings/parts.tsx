@@ -63,7 +63,7 @@ export function Figures({
     /** The longest value that the column has to hold. */
     widest?: string;
     /** The line in the drawing that shows it, when there is more than one. */
-    line?: 'first' | 'second' | 'rest' | undefined;
+    line?: 'first' | 'second' | 'third' | 'rest' | undefined;
   }[];
 }) {
   return (

@@ -11,6 +11,9 @@ import { readSide } from '@/plot/reach';
 import { distanceAt, slopeBetween } from '@/plot/secant';
 import { readBetween, readLength, readTurn, type Point } from '@/plot/solid';
 
+/** What a computed height may miss a round number by. */
+const rounding = 1e-9;
+
 const chapters = readContent('content').subjects.flatMap(({ chapters: all }) => all);
 
 const expectInside = ({ formula, from, to, bottom, top }: Curve, x: number) => {
@@ -238,7 +241,9 @@ describe.each(chapters)('$name', (chapter) => {
             ? drawing.curves.map(({ figure, over: [from, to] }) => ({ figure, from, to }))
             : drawing.kind === 'shape'
               ? drawing.curves
-              : [],
+              : drawing.kind === 'course'
+                ? drawing.curves.map(({ figure, time: { to } }) => ({ figure, from: 0, to }))
+                : [],
       ),
       ...questions.flatMap(({ picture }) =>
         picture ? [{ figure: picture.figure, from: picture.x, to: picture.x }] : [],
@@ -256,6 +261,28 @@ describe.each(chapters)('$name', (chapter) => {
           expect(x).toBeLessThanOrEqual(figure.to);
           expect(y).toBeGreaterThanOrEqual(figure.bottom);
           expect(y).toBeLessThanOrEqual(figure.top);
+        }
+      }
+    }
+  });
+
+  it('moves every course as its graphs say', () => {
+    for (const { drawing } of parts) {
+      if (drawing.kind !== 'course') continue;
+      for (const { rows, time, shows, moments, name } of drawing.curves) {
+        const sizes = rows.map(({ formula }) => readFormula(formula));
+        for (const x of spread(0, time.to, 40)) {
+          rows.forEach(({ bottom, top }, index) => {
+            const [height, slope] = sizes[index]?.(x) ?? [];
+            expect(height, name).toBeGreaterThan(bottom - rounding);
+            expect(height, name).toBeLessThan(top + rounding);
+            const next = sizes[index + 1]?.(x)[0];
+            if (shows && next !== undefined) expect(slope, name).toBeCloseTo(next, 6);
+          });
+        }
+        for (const { at } of moments) {
+          expect(at).toBeGreaterThan(0);
+          expect(at).toBeLessThanOrEqual(time.to);
         }
       }
     }
