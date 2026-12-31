@@ -1,8 +1,8 @@
 'use client';
 
-import { ArrowUpRight, ChevronDown, House, PanelLeftClose } from 'lucide';
+import { ArrowUpRight, ChevronDown, House, PanelLeftClose, Search as Glass } from 'lucide';
 import { usePathname } from 'next/navigation';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import type { FieldColor, Site } from '@/content/schema';
 import { MenuLines } from '@/ui/header/menu-lines';
@@ -12,6 +12,7 @@ import { ThemeButton, ThemeSegments } from '@/ui/theme/theme-controls';
 import { isSamePage } from '../addresses';
 import { toPlace, useCurrentPlace } from '../chapter/place';
 import { colorOf } from '../color';
+import { Search } from '../search/search';
 import styles from './menu.module.css';
 
 export interface MenuGroup {
@@ -28,6 +29,8 @@ export interface MenuGroup {
 interface MenuProps {
   site: Pick<Site, 'logo' | 'name' | 'mainSite'>;
   groups: MenuGroup[];
+  /** The address of what the search looks through. */
+  search: string;
 }
 
 /** The windows that have room for the names beside the page. */
@@ -66,10 +69,11 @@ function Branch({ isOpen, children }: { isOpen: boolean; children: ReactNode }) 
  * the names open in a dialog over it, with the same icons in the same places. Beside a subject, on a
  * wide window, the names are part of the page and stay open until they are folded.
  */
-export function Menu({ site, groups }: MenuProps) {
+export function Menu({ site, groups, search }: MenuProps) {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const finder = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   // What the visitor did last with the names beside the page.
   const [fold, setFold] = useState<'folded' | 'unfolded'>();
@@ -98,6 +102,25 @@ export function Menu({ site, groups }: MenuProps) {
   const close = () => {
     if (isOpen) dialog.current?.close();
   };
+  const openSearch = () => {
+    close();
+    if (finder.current?.open === false) finder.current.showModal();
+  };
+  const press = useEffectEvent((event: KeyboardEvent) => {
+    if (event.key.toLowerCase() !== 'k' || !(event.metaKey || event.ctrlKey)) return;
+    event.preventDefault();
+    if (finder.current?.open) finder.current.close();
+    else openSearch();
+  });
+  useEffect(() => {
+    const listen = (event: KeyboardEvent) => {
+      press(event);
+    };
+    addEventListener('keydown', listen);
+    return () => {
+      removeEventListener('keydown', listen);
+    };
+  }, []);
   const current = (href: string) => (isSamePage(href, pathname) ? 'page' : undefined);
   const logo = (
     <Link href="/" className={styles.logo} data-control="" onClick={close}>
@@ -129,6 +152,17 @@ export function Menu({ site, groups }: MenuProps) {
         >
           <Icon node={House} />
         </Link>
+        <button
+          type="button"
+          title="Search"
+          aria-label="Search"
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Meta+K Control+K"
+          className={styles.control}
+          onClick={openSearch}
+        >
+          <Icon node={Glass} />
+        </button>
         <Link
           href={site.mainSite}
           target="_self"
@@ -202,6 +236,17 @@ export function Menu({ site, groups }: MenuProps) {
             <Icon node={House} />
             Home
           </Link>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Meta+K Control+K"
+            className={styles.row}
+            onClick={openSearch}
+          >
+            <Icon node={Glass} />
+            Search
+            <kbd className={styles.keys}>⌘K</kbd>
+          </button>
           {groups.length > 0 && (
             <nav aria-label="Subjects" className={styles.list}>
               {groups.map(({ id, name, links }) => (
@@ -284,6 +329,8 @@ export function Menu({ site, groups }: MenuProps) {
           <ThemeSegments />
         </div>
       </dialog>
+
+      <Search dialog={finder} source={search} />
     </>
   );
 }

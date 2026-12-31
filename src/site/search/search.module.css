@@ -1,0 +1,136 @@
+/* The same veil as the menu, with one box that keeps its place while the list below it changes. */
+.dialog {
+  background: color-mix(in oklab, var(--color-canvas) 72%, transparent);
+}
+
+.dialog,
+.dialog[open] {
+  transition-duration: var(--duration-fast);
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 2 * var(--page-margin), 640px);
+  max-height: calc(100dvh - 24vh);
+  margin: 12vh auto 0;
+  overflow: hidden;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-large);
+  translate: 0 -8px;
+  transition: translate var(--duration-move) var(--ease);
+}
+
+.dialog[open] .box {
+  translate: none;
+}
+
+@starting-style {
+  .dialog[open] .box {
+    translate: 0 -8px;
+  }
+}
+
+.field {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+  align-items: center;
+  height: 64px;
+  padding-inline: var(--space-5) var(--space-3);
+  color: var(--color-ink-muted);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font: var(--type-body);
+  color: var(--color-ink);
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+.field input::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+.field button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  border-radius: var(--radius-medium);
+}
+
+.box ul {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.box ul:not(:empty) {
+  padding: var(--space-2);
+  border-top: 1px solid var(--color-line);
+}
+
+.box li a {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  font: var(--type-ui);
+  border-radius: var(--radius-medium);
+}
+
+.box li[aria-selected='true'] a {
+  background: color-mix(in oklab, var(--color-ink) 9%, transparent);
+}
+
+.box li small {
+  flex: none;
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+.name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.box li svg {
+  flex: none;
+  color: var(--color-ink-muted);
+  visibility: hidden;
+}
+
+.box li[aria-selected='true'] svg {
+  visibility: visible;
+}
+
+.says:not(:empty) {
+  padding: var(--space-5);
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+  border-top: 1px solid var(--color-line);
+}
+
+@media (width < 768px) {
+  .box {
+    max-height: calc(100dvh - 2 * var(--space-4));
+    margin-top: var(--space-4);
+  }
+}

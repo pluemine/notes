@@ -261,6 +261,18 @@
   scale: none;
 }
 
+.keys {
+  margin-left: auto;
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+@media (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+}
+
 /* With a mouse the rows can stand closer together. */
 @media (width >= 1280px) and (pointer: fine) {
   .leaf {

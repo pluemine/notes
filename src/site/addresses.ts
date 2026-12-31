@@ -7,3 +7,6 @@ export const hrefOfChapter = (subject: string, chapter: string) => `/${subject}/
 /** The same page, whether or not its address ends with a slash. */
 export const isSamePage = (one: string, other: string) =>
   one.replace(/\/$/, '') === other.replace(/\/$/, '');
+
+/** The file that the search looks through, seen from the address of the site. */
+export const addressOfSearch = (site: string) => new URL('search.json', site).pathname;

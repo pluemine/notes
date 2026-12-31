@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { arrangeMaps } from '@/content/arrange';
 import { placesOf } from '@/content/find';
 import { getContent } from '@/content/read';
-import { hrefOfChapter, hrefOfSubject } from '@/site/addresses';
+import { addressOfSearch, hrefOfChapter, hrefOfSubject } from '@/site/addresses';
 import { Menu } from '@/site/menu/menu';
 import { socialPicture } from '@/site/social-picture';
 import { fontVariables } from '@/ui/fonts';
@@ -28,7 +28,7 @@ export function generateMetadata(): Metadata {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const content = getContent();
-  const { logo, name, mainSite } = content.site;
+  const { url, logo, name, mainSite } = content.site;
   const groups = arrangeMaps(content).flatMap((map) =>
     map.groups.map(({ id, name: title, stops }) => ({
       id,
@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <HeadScript />
       </head>
       <body>
-        <Menu site={{ logo, name, mainSite }} groups={groups} />
+        <Menu site={{ logo, name, mainSite }} groups={groups} search={addressOfSearch(url)} />
         {children}
         <Reveals />
         <PointerEffects />
