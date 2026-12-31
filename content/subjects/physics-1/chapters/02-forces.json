@@ -1,0 +1,3841 @@
+{
+  "name": "Forces",
+  "question": "What makes things speed up, slow down or stay as they are?",
+  "parts": [
+    {
+      "id": "arrows-on-one-body",
+      "title": "Arrows on one body",
+      "terms": [
+        "Free-body diagram",
+        "Net force",
+        "Resultant force",
+        "Equilibrium",
+        "Vector addition"
+      ],
+      "text": "A force has a size and a direction, so it is an arrow. Draw one body alone, with every force that acts on it. Put the arrows tip to tail, and what is left is the net force. When nothing is left, the body is in balance.",
+      "facts": [
+        {
+          "math": "\\sum F_x = m a_x",
+          "means": "add up the parts that point across"
+        },
+        {
+          "math": "\\sum F_y = m a_y",
+          "means": "add up the parts that point up"
+        },
+        {
+          "name": "Balance",
+          "means": "both sums are zero, so $\\vec a = 0$"
+        }
+      ],
+      "try": "Turn the arrows and watch what is left",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Two pulls",
+            "math": "F = \\sqrt{3^2 + 4^2 + 2 \\cdot 3 \\cdot 4 \\cos\\theta}",
+            "figure": {
+              "from": -5,
+              "to": 8,
+              "bottom": -1.5,
+              "top": 5,
+              "pieces": [
+                {
+                  "points": [
+                    [3, 0],
+                    ["3 + 4*cos((x*0.01745329))", "4*sin((x*0.01745329))"],
+                    ["4*cos((x*0.01745329))", "4*sin((x*0.01745329))"]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [0, 0],
+                    [3, 0]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, 0],
+                    ["4*cos((x*0.01745329))", "4*sin((x*0.01745329))"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, 0],
+                    ["3 + 4*cos((x*0.01745329))", "4*sin((x*0.01745329))"]
+                  ],
+                  "line": "third"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.28,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 0.28
+                }
+              ],
+              "labels": [
+                {
+                  "at": [1.6, -0.1],
+                  "side": "below",
+                  "text": "3 N"
+                },
+                {
+                  "at": [
+                    "2*cos((x*0.01745329)) - 0.5*sin((x*0.01745329))",
+                    "2*sin((x*0.01745329)) + 0.5*cos((x*0.01745329))"
+                  ],
+                  "side": "middle",
+                  "text": "4 N"
+                }
+              ]
+            },
+            "moves": "Angle",
+            "from": 0,
+            "to": 180,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Net force",
+                "value": "sqrt(25 + 24*cos((x*0.01745329)))",
+                "unit": "N",
+                "decimals": 1
+              }
+            ],
+            "says": "The same two pulls give 7 N, 5 N or only 1 N. It depends on the angle between them."
+          },
+          {
+            "name": "Two ropes",
+            "math": "2T \\sin\\theta = 20",
+            "figure": {
+              "from": -4.8,
+              "to": 4.8,
+              "bottom": -5.6,
+              "top": 0.8,
+              "pieces": [
+                {
+                  "points": [
+                    [-4.6, 0],
+                    [4.6, 0]
+                  ]
+                },
+                {
+                  "points": [
+                    ["0 - 4*cos((x*0.01745329))", 0],
+                    [0, "(0 - 4*sin((x*0.01745329)))"],
+                    ["4*cos((x*0.01745329))", 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "arrow": [
+                    [0, "(0 - 4*sin((x*0.01745329)))"],
+                    [
+                      "0 - 0.5*cos((x*0.01745329))/sin((x*0.01745329))",
+                      "(0 - 4*sin((x*0.01745329))) + 0.5"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, "(0 - 4*sin((x*0.01745329)))"],
+                    [
+                      "0.5*cos((x*0.01745329))/sin((x*0.01745329))",
+                      "(0 - 4*sin((x*0.01745329))) + 0.5"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, "(0 - 4*sin((x*0.01745329)))"],
+                    [0, "(0 - 4*sin((x*0.01745329))) - 1"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "center": [0, "(0 - 4*sin((x*0.01745329)))"],
+                  "radius": 0.24,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, "(0 - 4*sin((x*0.01745329)))"],
+                  "radius": 0.24
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0.1, "(0 - 4*sin((x*0.01745329))) - 0.7"],
+                  "side": "right",
+                  "text": "20 N"
+                }
+              ]
+            },
+            "moves": "Angle",
+            "from": 10,
+            "to": 75,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Each rope",
+                "value": "10/sin((x*0.01745329))",
+                "unit": "N",
+                "decimals": 1
+              },
+              {
+                "name": "Up, together",
+                "value": "20",
+                "unit": "N",
+                "decimals": 0
+              }
+            ],
+            "says": "The lamp weighs 20 N and hangs still. The flatter the ropes, the harder each has to pull."
+          }
+        ]
+      }
+    },
+    {
+      "id": "force-and-acceleration",
+      "title": "Force and acceleration",
+      "terms": ["Newton's first law", "Newton's second law", "Inertia", "F = ma"],
+      "text": "A body needs no force to keep going. It needs a force to change: to speed up, slow down or turn. The net force gives the acceleration, and the mass resists it.",
+      "facts": [
+        {
+          "name": "First law",
+          "means": "no net force, no change of the velocity"
+        },
+        {
+          "math": "\\sum \\vec F = m\\vec a",
+          "means": "the second law. $\\vec a$ points where the net force points"
+        },
+        {
+          "math": "1\\ \\text{N} = 1\\ \\text{kg} \\cdot \\text{m/s}^2",
+          "means": "gives 1 kg an acceleration of 1 m/s²"
+        }
+      ],
+      "try": "Compare how fast the velocity grows",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "No force",
+            "math": "\\sum F = 0 \\;\\Rightarrow\\; a = 0",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -4,
+              "to": 29.5,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-4, 0],
+                    [27, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(3*x)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(3*x) - 1.6", 0.45],
+                    ["(3*x) + 1.6", 0.45],
+                    ["(3*x) + 1.6", 1.05],
+                    ["(3*x) - 1.6", 1.05]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(3*x) - 1.6", 0.45],
+                    ["(3*x) + 1.6", 0.45],
+                    ["(3*x) + 1.6", 1.05],
+                    ["(3*x) - 1.6", 1.05]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["(3*x) - 0.6", 1.05],
+                    ["(3*x) + 0.6", 1.05],
+                    ["(3*x) + 0.6", 2.15],
+                    ["(3*x) - 0.6", 2.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(3*x) - 0.6", 1.05],
+                    ["(3*x) + 0.6", 1.05],
+                    ["(3*x) + 0.6", 2.15],
+                    ["(3*x) - 0.6", 2.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(3*x) - 0.9", 0.42],
+                  "radius": 0.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(3*x) - 0.9", 0.42],
+                  "radius": 0.4
+                },
+                {
+                  "center": ["(3*x) + 0.9", 0.42],
+                  "radius": 0.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(3*x) + 0.9", 0.42],
+                  "radius": 0.4
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "3",
+                "bottom": 0,
+                "top": 9,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "0",
+                "bottom": 0,
+                "top": 2.2,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "Nothing pushes and nothing holds back, so it keeps its 3 m/s."
+              }
+            ]
+          },
+          {
+            "name": "8 N",
+            "math": "a = \\dfrac{8}{10} = 0.8",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -4,
+              "to": 29.5,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-4, 0],
+                    [27, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(0.4*x^2)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(0.4*x^2) - 1.6", 0.45],
+                    ["(0.4*x^2) + 1.6", 0.45],
+                    ["(0.4*x^2) + 1.6", 1.05],
+                    ["(0.4*x^2) - 1.6", 1.05]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.4*x^2) - 1.6", 0.45],
+                    ["(0.4*x^2) + 1.6", 0.45],
+                    ["(0.4*x^2) + 1.6", 1.05],
+                    ["(0.4*x^2) - 1.6", 1.05]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["(0.4*x^2) - 0.6", 1.05],
+                    ["(0.4*x^2) + 0.6", 1.05],
+                    ["(0.4*x^2) + 0.6", 2.15],
+                    ["(0.4*x^2) - 0.6", 2.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.4*x^2) - 0.6", 1.05],
+                    ["(0.4*x^2) + 0.6", 1.05],
+                    ["(0.4*x^2) + 0.6", 2.15],
+                    ["(0.4*x^2) - 0.6", 2.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(0.4*x^2) - 0.9", 0.42],
+                  "radius": 0.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.4*x^2) - 0.9", 0.42],
+                  "radius": 0.4
+                },
+                {
+                  "center": ["(0.4*x^2) + 0.9", 0.42],
+                  "radius": 0.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.4*x^2) + 0.9", 0.42],
+                  "radius": 0.4
+                },
+                {
+                  "arrow": [
+                    ["(0.4*x^2) + 1.6", 0.75],
+                    ["(0.4*x^2) + 3.6", 0.75]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["(0.4*x^2)", 3],
+                    ["(0.4*x^2) + 1.2000000000000002", 3]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                },
+                {
+                  "at": ["(0.4*x^2) + 3.7", 0.75],
+                  "side": "right",
+                  "text": "8 N"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "0.8*x",
+                "bottom": 0,
+                "top": 9,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "0.8",
+                "bottom": 0,
+                "top": 2.2,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "8 N on 10 kg: each second adds 0.8 m/s."
+              }
+            ]
+          },
+          {
+            "name": "16 N",
+            "math": "a = \\dfrac{16}{10} = 1.6",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -4,
+              "to": 29.5,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-4, 0],
+                    [27, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(0.8*x^2)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(0.8*x^2) - 1.6", 0.45],
+                    ["(0.8*x^2) + 1.6", 0.45],
+                    ["(0.8*x^2) + 1.6", 1.05],
+                    ["(0.8*x^2) - 1.6", 1.05]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.8*x^2) - 1.6", 0.45],
+                    ["(0.8*x^2) + 1.6", 0.45],
+                    ["(0.8*x^2) + 1.6", 1.05],
+                    ["(0.8*x^2) - 1.6", 1.05]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["(0.8*x^2) - 0.6", 1.05],
+                    ["(0.8*x^2) + 0.6", 1.05],
+                    ["(0.8*x^2) + 0.6", 2.15],
+                    ["(0.8*x^2) - 0.6", 2.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.8*x^2) - 0.6", 1.05],
+                    ["(0.8*x^2) + 0.6", 1.05],
+                    ["(0.8*x^2) + 0.6", 2.15],
+                    ["(0.8*x^2) - 0.6", 2.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(0.8*x^2) - 0.9", 0.42],
+                  "radius": 0.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.8*x^2) - 0.9", 0.42],
+                  "radius": 0.4
+                },
+                {
+                  "center": ["(0.8*x^2) + 0.9", 0.42],
+                  "radius": 0.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.8*x^2) + 0.9", 0.42],
+                  "radius": 0.4
+                },
+                {
+                  "arrow": [
+                    ["(0.8*x^2) + 1.6", 0.75],
+                    ["(0.8*x^2) + 5.6", 0.75]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["(0.8*x^2)", 3],
+                    ["(0.8*x^2) + 2.4000000000000004", 3]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                },
+                {
+                  "at": ["(0.8*x^2) + 5.7", 0.75],
+                  "side": "right",
+                  "text": "16 N"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "1.6*x",
+                "bottom": 0,
+                "top": 9,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "1.6",
+                "bottom": 0,
+                "top": 2.2,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "Twice the force on the same 10 kg: twice the acceleration."
+              }
+            ]
+          },
+          {
+            "name": "Twice the mass",
+            "math": "a = \\dfrac{8}{20} = 0.4",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -4,
+              "to": 29.5,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-4, 0],
+                    [27, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    [0, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [10, 0],
+                    [10, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [20, 0],
+                    [20, -0.35]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": ["(0.2*x^2)", 0],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    ["(0.2*x^2) - 1.6", 0.45],
+                    ["(0.2*x^2) + 1.6", 0.45],
+                    ["(0.2*x^2) + 1.6", 1.05],
+                    ["(0.2*x^2) - 1.6", 1.05]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.2*x^2) - 1.6", 0.45],
+                    ["(0.2*x^2) + 1.6", 0.45],
+                    ["(0.2*x^2) + 1.6", 1.05],
+                    ["(0.2*x^2) - 1.6", 1.05]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["(0.2*x^2) - 1.35", 1.05],
+                    ["(0.2*x^2) - 0.1", 1.05],
+                    ["(0.2*x^2) - 0.1", 2.15],
+                    ["(0.2*x^2) - 1.35", 2.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.2*x^2) - 1.35", 1.05],
+                    ["(0.2*x^2) - 0.1", 1.05],
+                    ["(0.2*x^2) - 0.1", 2.15],
+                    ["(0.2*x^2) - 1.35", 2.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["(0.2*x^2) + 0.1", 1.05],
+                    ["(0.2*x^2) + 1.35", 1.05],
+                    ["(0.2*x^2) + 1.35", 2.15],
+                    ["(0.2*x^2) + 0.1", 2.15]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.2*x^2) + 0.1", 1.05],
+                    ["(0.2*x^2) + 1.35", 1.05],
+                    ["(0.2*x^2) + 1.35", 2.15],
+                    ["(0.2*x^2) + 0.1", 2.15]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "center": ["(0.2*x^2) - 0.9", 0.42],
+                  "radius": 0.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.2*x^2) - 0.9", 0.42],
+                  "radius": 0.4
+                },
+                {
+                  "center": ["(0.2*x^2) + 0.9", 0.42],
+                  "radius": 0.4,
+                  "look": "filled"
+                },
+                {
+                  "center": ["(0.2*x^2) + 0.9", 0.42],
+                  "radius": 0.4
+                },
+                {
+                  "arrow": [
+                    ["(0.2*x^2) + 1.6", 0.75],
+                    ["(0.2*x^2) + 3.6", 0.75]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["(0.2*x^2)", 3],
+                    ["(0.2*x^2) + 0.6000000000000001", 3]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, -0.35],
+                  "side": "below",
+                  "text": "0 m"
+                },
+                {
+                  "at": [10, -0.35],
+                  "side": "below",
+                  "text": "10 m"
+                },
+                {
+                  "at": [20, -0.35],
+                  "side": "below",
+                  "text": "20 m"
+                },
+                {
+                  "at": ["(0.2*x^2) + 3.7", 0.75],
+                  "side": "right",
+                  "text": "8 N"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "0.4*x",
+                "bottom": 0,
+                "top": 9,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "0.4",
+                "bottom": 0,
+                "top": 2.2,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "text": "The same 8 N on 20 kg: half the acceleration."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "forces-come-in-pairs",
+      "title": "Forces come in pairs",
+      "terms": ["Newton's third law", "Action and reaction"],
+      "text": "Someone in the left boat pulls a rope that is tied to the right one. Both boats move. Whoever pulls is pulled just as hard, the other way. The two forces act on two bodies, so they never cancel.",
+      "facts": [
+        {
+          "math": "\\vec F_{AB} = -\\vec F_{BA}",
+          "means": "the third law: the same size, the other way"
+        },
+        {
+          "name": "Same force",
+          "means": "does not mean the same acceleration. The lighter one speeds up more"
+        },
+        {
+          "name": "How to find the partner",
+          "means": "swap the two bodies: the Earth pulls the apple, the apple pulls the Earth"
+        }
+      ],
+      "try": "Choose the boats and compare the speeds",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Different boats",
+            "math": "a_1 = \\dfrac{60}{40} = 1.5 \\qquad a_2 = \\dfrac{60}{120} = 0.5",
+            "time": {
+              "to": 3.4,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -3,
+              "to": 20,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-3, 0],
+                    [20, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["(0.75*x^2) + 1.26", 0.945],
+                    ["(16 - 0.25*x^2) - 1.8199999999999998", 1.365]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["(0.75*x^2) - 1.26", 0.945],
+                    ["(0.75*x^2) + 1.26", 0.945],
+                    ["(0.75*x^2) + 0.9", -0.35],
+                    ["(0.75*x^2) - 0.9", -0.35]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.75*x^2) - 1.26", 0.945],
+                    ["(0.75*x^2) + 1.26", 0.945],
+                    ["(0.75*x^2) + 0.9", -0.35],
+                    ["(0.75*x^2) - 0.9", -0.35]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["(16 - 0.25*x^2) - 1.8199999999999998", 1.365],
+                    ["(16 - 0.25*x^2) + 1.8199999999999998", 1.365],
+                    ["(16 - 0.25*x^2) + 1.3", -0.35],
+                    ["(16 - 0.25*x^2) - 1.3", -0.35]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(16 - 0.25*x^2) - 1.8199999999999998", 1.365],
+                    ["(16 - 0.25*x^2) + 1.8199999999999998", 1.365],
+                    ["(16 - 0.25*x^2) + 1.3", -0.35],
+                    ["(16 - 0.25*x^2) - 1.3", -0.35]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["(0.75*x^2)", 2.6],
+                    ["(0.75*x^2) + 2", 2.6]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["(16 - 0.25*x^2)", 2.6],
+                    ["(16 - 0.25*x^2) - 2", 2.6]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["(0.75*x^2)", -0.4],
+                  "side": "below",
+                  "text": "40 kg"
+                },
+                {
+                  "at": ["(16 - 0.25*x^2)", -0.4],
+                  "side": "below",
+                  "text": "120 kg"
+                },
+                {
+                  "at": ["(0.75*x^2) - 0.15", 2.6],
+                  "side": "left",
+                  "text": "60 N"
+                },
+                {
+                  "at": ["(16 - 0.25*x^2) + 0.15", 2.6],
+                  "side": "right",
+                  "text": "60 N"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Small boat",
+                "unit": "m/s",
+                "formula": "1.5*x",
+                "bottom": 0,
+                "top": 6,
+                "line": "first"
+              },
+              {
+                "name": "Large boat",
+                "unit": "m/s",
+                "formula": "0.5*x",
+                "bottom": 0,
+                "top": 6,
+                "line": "first"
+              }
+            ],
+            "says": [
+              {
+                "text": "The pull is the same on both. The small boat gets three times as fast."
+              }
+            ]
+          },
+          {
+            "name": "Equal boats",
+            "math": "a_1 = a_2 = \\dfrac{60}{60} = 1",
+            "time": {
+              "to": 3.4,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -3,
+              "to": 20,
+              "bottom": -1.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-3, 0],
+                    [20, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["(0.5*x^2) + 1.47", 1.1025],
+                    ["(16 - 0.5*x^2) - 1.47", 1.1025]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["(0.5*x^2) - 1.47", 1.1025],
+                    ["(0.5*x^2) + 1.47", 1.1025],
+                    ["(0.5*x^2) + 1.05", -0.35],
+                    ["(0.5*x^2) - 1.05", -0.35]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(0.5*x^2) - 1.47", 1.1025],
+                    ["(0.5*x^2) + 1.47", 1.1025],
+                    ["(0.5*x^2) + 1.05", -0.35],
+                    ["(0.5*x^2) - 1.05", -0.35]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    ["(16 - 0.5*x^2) - 1.47", 1.1025],
+                    ["(16 - 0.5*x^2) + 1.47", 1.1025],
+                    ["(16 - 0.5*x^2) + 1.05", -0.35],
+                    ["(16 - 0.5*x^2) - 1.05", -0.35]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(16 - 0.5*x^2) - 1.47", 1.1025],
+                    ["(16 - 0.5*x^2) + 1.47", 1.1025],
+                    ["(16 - 0.5*x^2) + 1.05", -0.35],
+                    ["(16 - 0.5*x^2) - 1.05", -0.35]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["(0.5*x^2)", 2.6],
+                    ["(0.5*x^2) + 2", 2.6]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    ["(16 - 0.5*x^2)", 2.6],
+                    ["(16 - 0.5*x^2) - 2", 2.6]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["(0.5*x^2)", -0.4],
+                  "side": "below",
+                  "text": "60 kg"
+                },
+                {
+                  "at": ["(16 - 0.5*x^2)", -0.4],
+                  "side": "below",
+                  "text": "60 kg"
+                },
+                {
+                  "at": ["(0.5*x^2) - 0.15", 2.6],
+                  "side": "left",
+                  "text": "60 N"
+                },
+                {
+                  "at": ["(16 - 0.5*x^2) + 0.15", 2.6],
+                  "side": "right",
+                  "text": "60 N"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Left boat",
+                "unit": "m/s",
+                "formula": "x",
+                "bottom": 0,
+                "top": 6,
+                "line": "first"
+              },
+              {
+                "name": "Right boat",
+                "unit": "m/s",
+                "formula": "x",
+                "bottom": 0,
+                "top": 6,
+                "line": "first"
+              }
+            ],
+            "says": [
+              {
+                "text": "Only someone in the left boat pulls, and still both speed up alike."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-push-of-a-floor",
+      "title": "The push of a floor",
+      "terms": ["Normal force", "Weight", "Apparent weight", "Elevator problem", "Weightlessness"],
+      "text": "The Earth pulls on you with your weight. You do not feel that. You feel the floor, which pushes back as hard as it has to. In a lift that speeds up on its way up, that is more than your weight. When it speeds up on its way down, it is less.",
+      "facts": [
+        {
+          "math": "W = mg",
+          "means": "the weight: the pull of the Earth"
+        },
+        {
+          "math": "N = m(g + a)",
+          "means": "the push of the floor in a lift, with $a$ counted upwards"
+        },
+        {
+          "name": "Normal force",
+          "means": "another name for $N$: it stands at a right angle to the surface"
+        }
+      ],
+      "try": "Change the acceleration of the lift",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Lift",
+            "math": "N = 60\\,(9.8 + a)",
+            "figure": {
+              "from": -4.6,
+              "to": 4.6,
+              "bottom": -0.6,
+              "top": 6.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-2.3, 0],
+                    [2.3, 0],
+                    [2.3, 5.2],
+                    [-2.3, 5.2]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-2.3, 0],
+                    [2.3, 0],
+                    [2.3, 5.2],
+                    [-2.3, 5.2]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0, 5.2],
+                    [0, 6.6]
+                  ]
+                },
+                {
+                  "points": [
+                    [-0.7, 0.12],
+                    [0.7, 0.12]
+                  ]
+                },
+                {
+                  "center": [0, 2.75],
+                  "radius": 0.38,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 2.75],
+                  "radius": 0.38
+                },
+                {
+                  "points": [
+                    [0, 2.37],
+                    [0, 1.2]
+                  ]
+                },
+                {
+                  "points": [
+                    [-0.35, 0.15],
+                    [0, 1.2],
+                    [0.35, 0.15]
+                  ]
+                },
+                {
+                  "points": [
+                    [-0.5, 1.5],
+                    [0, 2.1],
+                    [0.5, 1.5]
+                  ]
+                },
+                {
+                  "arrow": [
+                    [-0.95, 3.1],
+                    [-0.95, 0.16]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0.95, 0.12],
+                    [0.95, "0.12 + 0.005*(588 + 60*x)"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [3.4, 2.8],
+                    [3.4, "2.8 + 0.28*x"]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-0.95, 4],
+                  "side": "middle",
+                  "text": "588 N"
+                },
+                {
+                  "at": [3.4, 3.1],
+                  "side": "right",
+                  "text": "a"
+                }
+              ]
+            },
+            "moves": "Acceleration",
+            "from": -9.8,
+            "to": 5,
+            "sizes": [
+              {
+                "name": "Acceleration",
+                "value": "x",
+                "unit": "m/s²",
+                "decimals": 1
+              },
+              {
+                "name": "Push",
+                "value": "588 + 60*x",
+                "unit": "N",
+                "decimals": 0
+              },
+              {
+                "name": "Feels like",
+                "value": "(588 + 60*x)/9.8",
+                "unit": "kg",
+                "decimals": 0
+              }
+            ],
+            "says": "The weight of the 60 kg stays 588 N. Only the push changes, and in free fall it is gone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "title": "Friction",
+      "terms": ["Static friction", "Kinetic friction", "Coefficient of friction"],
+      "text": "Pull gently at a box and it stays, because friction pulls back just as hard. But friction has a limit. Past it the box slides, and then friction is weaker than its limit was.",
+      "facts": [
+        {
+          "math": "f_s \\le \\mu_s N",
+          "means": "at rest: as much as is needed, up to this limit"
+        },
+        {
+          "math": "f_k = \\mu_k N",
+          "means": "sliding: one size, whatever the speed. $\\mu_k$ is less than $\\mu_s$"
+        },
+        {
+          "name": "Not in it",
+          "means": "the area of the box. Only the push $N$ and the two surfaces count"
+        }
+      ],
+      "try": "Let the pull grow by 10 N in every second",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "10 kg",
+            "math": "\\mu_s N = 0.5 \\cdot 98 \\qquad \\mu_k N = 0.3 \\cdot 98",
+            "time": {
+              "to": 8,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -6.5,
+              "to": 22,
+              "bottom": -1,
+              "top": 4.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-6.5, 0],
+                    [22, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": [
+                    "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6)",
+                    0
+                  ],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) - 1.2",
+                      0
+                    ],
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) + 1.2",
+                      0
+                    ],
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) + 1.2",
+                      2.4
+                    ],
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) - 1.2",
+                      2.4
+                    ]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) - 1.2",
+                      0
+                    ],
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) + 1.2",
+                      0
+                    ],
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) + 1.2",
+                      2.4
+                    ],
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) - 1.2",
+                      2.4
+                    ]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) + 1.2",
+                      1.2
+                    ],
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) + 1.2 + 0.6*x",
+                      1.2
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) - 1.2",
+                      0.3
+                    ],
+                    [
+                      "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6) - 1.2 - 0.06*(5*x*(1 - ((x - 4.9001)/abs(x - 4.9001))) + 14.7*(1 + ((x - 4.9001)/abs(x - 4.9001))))",
+                      0.3
+                    ]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [
+                    "(0.98*((x - 4.9 + abs(x - 4.9))/2)^2 + ((x - 4.9 + abs(x - 4.9))/2)^3/6)",
+                    2.4
+                  ],
+                  "side": "above",
+                  "text": "10 kg"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Pull",
+                "unit": "N",
+                "formula": "10*x",
+                "bottom": 0,
+                "top": 90
+              },
+              {
+                "name": "Friction",
+                "unit": "N",
+                "formula": "5*x*(1 - ((x - 4.9001)/abs(x - 4.9001))) + 14.7*(1 + ((x - 4.9001)/abs(x - 4.9001)))",
+                "bottom": 0,
+                "top": 90,
+                "line": "third"
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "1.96*((x - 4.9 + abs(x - 4.9))/2) + ((x - 4.9 + abs(x - 4.9))/2)^2/2",
+                "bottom": 0,
+                "top": 12,
+                "line": "first"
+              }
+            ],
+            "says": [
+              {
+                "until": 4.9,
+                "text": "Friction grows with the pull, always just enough to hold the box."
+              },
+              {
+                "text": "It slides. Friction stays at 29.4 N, however hard the pull."
+              }
+            ],
+            "moments": [
+              {
+                "at": 4.9,
+                "says": "49 N is the most the floor can give. From here on it slides."
+              }
+            ]
+          },
+          {
+            "name": "5 kg",
+            "math": "\\mu_s N = 0.5 \\cdot 49 \\qquad \\mu_k N = 0.3 \\cdot 49",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -6.5,
+              "to": 22,
+              "bottom": -1,
+              "top": 4.6,
+              "pieces": [
+                {
+                  "points": [
+                    [-6.5, 0],
+                    [22, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "trail": [
+                    "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3)",
+                    0
+                  ],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) - 0.85",
+                      0
+                    ],
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) + 0.85",
+                      0
+                    ],
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) + 0.85",
+                      1.7
+                    ],
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) - 0.85",
+                      1.7
+                    ]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) - 0.85",
+                      0
+                    ],
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) + 0.85",
+                      0
+                    ],
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) + 0.85",
+                      1.7
+                    ],
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) - 0.85",
+                      1.7
+                    ]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) + 0.85",
+                      0.85
+                    ],
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) + 0.85 + 0.6*x",
+                      0.85
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) - 0.85",
+                      0.3
+                    ],
+                    [
+                      "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3) - 0.85 - 0.06*(5*x*(1 - ((x - 2.45001)/abs(x - 2.45001))) + 7.35*(1 + ((x - 2.45001)/abs(x - 2.45001))))",
+                      0.3
+                    ]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [
+                    "(0.98*((x - 2.45 + abs(x - 2.45))/2)^2 + ((x - 2.45 + abs(x - 2.45))/2)^3/3)",
+                    1.7
+                  ],
+                  "side": "above",
+                  "text": "5 kg"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Pull",
+                "unit": "N",
+                "formula": "10*x",
+                "bottom": 0,
+                "top": 90
+              },
+              {
+                "name": "Friction",
+                "unit": "N",
+                "formula": "5*x*(1 - ((x - 2.45001)/abs(x - 2.45001))) + 7.35*(1 + ((x - 2.45001)/abs(x - 2.45001)))",
+                "bottom": 0,
+                "top": 90,
+                "line": "third"
+              },
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "1.96*((x - 2.45 + abs(x - 2.45))/2) + ((x - 2.45 + abs(x - 2.45))/2)^2",
+                "bottom": 0,
+                "top": 12,
+                "line": "first"
+              }
+            ],
+            "says": [
+              {
+                "until": 2.45,
+                "text": "Friction grows with the pull, always just enough to hold the box."
+              },
+              {
+                "text": "It slides. Friction stays at 14.7 N, however hard the pull."
+              }
+            ],
+            "moments": [
+              {
+                "at": 2.45,
+                "says": "24.5 N is the most the floor can give. From here on it slides."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "slopes",
+      "title": "Slopes",
+      "terms": ["Inclined plane", "Weight components", "Angle of repose", "Accelerating wedge"],
+      "text": "On a slope the weight still points straight down. Tilt your axes with the slope and split it in two: one part presses into the slope, the other pulls down along it.",
+      "facts": [
+        {
+          "math": "mg\\cos\\theta",
+          "means": "the part into the slope. It sets the push $N$"
+        },
+        {
+          "math": "mg\\sin\\theta",
+          "means": "the part along the slope. It makes the box slide"
+        },
+        {
+          "math": "\\tan\\theta = \\mu_s",
+          "means": "the angle where a box at rest begins to slide. The mass cancels"
+        }
+      ],
+      "try": "Tilt the slope under a box of 10 kg",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Smooth",
+            "math": "N = mg\\cos\\theta \\qquad a = g\\sin\\theta",
+            "figure": {
+              "from": -1,
+              "to": 9,
+              "bottom": -2.2,
+              "top": 7.4,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    ["8*cos((x*0.01745329))", 0],
+                    ["8*cos((x*0.01745329))", "8*sin((x*0.01745329))"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["8*cos((x*0.01745329))", 0],
+                    ["8*cos((x*0.01745329))", "8*sin((x*0.01745329))"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "3.7*cos((x*0.01745329)) - 0*sin((x*0.01745329))",
+                      "3.7*sin((x*0.01745329)) + 0*cos((x*0.01745329))"
+                    ],
+                    [
+                      "5.3*cos((x*0.01745329)) - 0*sin((x*0.01745329))",
+                      "5.3*sin((x*0.01745329)) + 0*cos((x*0.01745329))"
+                    ],
+                    [
+                      "5.3*cos((x*0.01745329)) - 1.2*sin((x*0.01745329))",
+                      "5.3*sin((x*0.01745329)) + 1.2*cos((x*0.01745329))"
+                    ],
+                    [
+                      "3.7*cos((x*0.01745329)) - 1.2*sin((x*0.01745329))",
+                      "3.7*sin((x*0.01745329)) + 1.2*cos((x*0.01745329))"
+                    ]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.4"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4*sin((x*0.01745329))*cos((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.4*sin((x*0.01745329))*sin((x*0.01745329))"
+                    ]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.4"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4*cos((x*0.01745329))*sin((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) + 2.4*cos((x*0.01745329))*cos((x*0.01745329))"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4*sin((x*0.01745329))*cos((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.4*sin((x*0.01745329))*sin((x*0.01745329))"
+                    ]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [
+                    "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) + 0.1",
+                    "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.1"
+                  ],
+                  "side": "right",
+                  "text": "mg"
+                },
+                {
+                  "at": [
+                    "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4*cos((x*0.01745329))*sin((x*0.01745329)) - 0.1",
+                    "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) + 2.4*cos((x*0.01745329))*cos((x*0.01745329))"
+                  ],
+                  "side": "left",
+                  "text": "N"
+                }
+              ]
+            },
+            "moves": "Angle",
+            "from": 0,
+            "to": 60,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Push",
+                "value": "98*cos((x*0.01745329))",
+                "unit": "N",
+                "decimals": 0
+              },
+              {
+                "name": "a",
+                "value": "9.8*sin((x*0.01745329))",
+                "unit": "m/s²",
+                "decimals": 1
+              }
+            ],
+            "says": "What is left of the two forces is the red arrow, along the slope."
+          },
+          {
+            "name": "Rough",
+            "math": "f_s = mg\\sin\\theta \\le 0.5\\,mg\\cos\\theta",
+            "figure": {
+              "from": -1,
+              "to": 9,
+              "bottom": -2.2,
+              "top": 5.4,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    ["8*cos((x*0.01745329))", 0],
+                    ["8*cos((x*0.01745329))", "8*sin((x*0.01745329))"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["8*cos((x*0.01745329))", 0],
+                    ["8*cos((x*0.01745329))", "8*sin((x*0.01745329))"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "3.7*cos((x*0.01745329)) - 0*sin((x*0.01745329))",
+                      "3.7*sin((x*0.01745329)) + 0*cos((x*0.01745329))"
+                    ],
+                    [
+                      "5.3*cos((x*0.01745329)) - 0*sin((x*0.01745329))",
+                      "5.3*sin((x*0.01745329)) + 0*cos((x*0.01745329))"
+                    ],
+                    [
+                      "5.3*cos((x*0.01745329)) - 1.2*sin((x*0.01745329))",
+                      "5.3*sin((x*0.01745329)) + 1.2*cos((x*0.01745329))"
+                    ],
+                    [
+                      "3.7*cos((x*0.01745329)) - 1.2*sin((x*0.01745329))",
+                      "3.7*sin((x*0.01745329)) + 1.2*cos((x*0.01745329))"
+                    ]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.4"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4*sin((x*0.01745329))*cos((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.4*sin((x*0.01745329))*sin((x*0.01745329))"
+                    ]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.4"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4*cos((x*0.01745329))*sin((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) + 2.4*cos((x*0.01745329))*cos((x*0.01745329))"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) + 2.4*sin((x*0.01745329))*cos((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) + 2.4*sin((x*0.01745329))*sin((x*0.01745329))"
+                    ]
+                  ],
+                  "line": "first"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [
+                    "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) + 0.1",
+                    "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.1"
+                  ],
+                  "side": "right",
+                  "text": "mg"
+                },
+                {
+                  "at": [
+                    "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4*cos((x*0.01745329))*sin((x*0.01745329)) - 0.1",
+                    "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) + 2.4*cos((x*0.01745329))*cos((x*0.01745329))"
+                  ],
+                  "side": "left",
+                  "text": "N"
+                }
+              ]
+            },
+            "moves": "Angle",
+            "from": 0,
+            "to": 26.5,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Friction",
+                "value": "98*sin((x*0.01745329))",
+                "unit": "N",
+                "decimals": 1
+              },
+              {
+                "name": "Its limit",
+                "value": "49*cos((x*0.01745329))",
+                "unit": "N",
+                "decimals": 1
+              }
+            ],
+            "says": "Friction in blue holds the box. Just above 26° it reaches its limit, and the box slides."
+          },
+          {
+            "name": "Pushed wedge",
+            "math": "a = g\\tan\\theta",
+            "figure": {
+              "from": -1,
+              "to": 9,
+              "bottom": -2.2,
+              "top": 7.4,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 0],
+                    ["8*cos((x*0.01745329))", 0],
+                    ["8*cos((x*0.01745329))", "8*sin((x*0.01745329))"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0, 0],
+                    ["8*cos((x*0.01745329))", 0],
+                    ["8*cos((x*0.01745329))", "8*sin((x*0.01745329))"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "3.7*cos((x*0.01745329)) - 0*sin((x*0.01745329))",
+                      "3.7*sin((x*0.01745329)) + 0*cos((x*0.01745329))"
+                    ],
+                    [
+                      "5.3*cos((x*0.01745329)) - 0*sin((x*0.01745329))",
+                      "5.3*sin((x*0.01745329)) + 0*cos((x*0.01745329))"
+                    ],
+                    [
+                      "5.3*cos((x*0.01745329)) - 1.2*sin((x*0.01745329))",
+                      "5.3*sin((x*0.01745329)) + 1.2*cos((x*0.01745329))"
+                    ],
+                    [
+                      "3.7*cos((x*0.01745329)) - 1.2*sin((x*0.01745329))",
+                      "3.7*sin((x*0.01745329)) + 1.2*cos((x*0.01745329))"
+                    ]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4/cos((x*0.01745329))*sin((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) + 2.4/cos((x*0.01745329))*cos((x*0.01745329))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4*sin((x*0.01745329))/cos((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.4"
+                    ]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.4"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4/cos((x*0.01745329))*sin((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) + 2.4/cos((x*0.01745329))*cos((x*0.01745329))"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329)))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ],
+                    [
+                      "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4*sin((x*0.01745329))/cos((x*0.01745329))",
+                      "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329)))"
+                    ]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [
+                    "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) + 0.1",
+                    "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) - 2.1"
+                  ],
+                  "side": "right",
+                  "text": "mg"
+                },
+                {
+                  "at": [
+                    "(4.5*cos((x*0.01745329)) - 0.6*sin((x*0.01745329))) - 2.4/cos((x*0.01745329))*sin((x*0.01745329)) - 0.1",
+                    "(4.5*sin((x*0.01745329)) + 0.6*cos((x*0.01745329))) + 2.4/cos((x*0.01745329))*cos((x*0.01745329))"
+                  ],
+                  "side": "left",
+                  "text": "N"
+                }
+              ]
+            },
+            "moves": "Angle",
+            "from": 0,
+            "to": 45,
+            "sizes": [
+              {
+                "name": "Angle",
+                "value": "x",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Push",
+                "value": "98/cos((x*0.01745329))",
+                "unit": "N",
+                "decimals": 0
+              },
+              {
+                "name": "a",
+                "value": "9.8*sin((x*0.01745329))/cos((x*0.01745329))",
+                "unit": "m/s²",
+                "decimals": 1
+              }
+            ],
+            "says": "The slope is smooth and speeds up to the left, just enough that the box neither climbs nor slips."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ropes-and-pulleys",
+      "title": "Ropes and pulleys",
+      "terms": ["Tension", "Atwood machine", "Pulley", "Connected bodies"],
+      "text": "A light rope pulls with the same force at both ends, and a light pulley only turns that force. Draw each body alone and write $F = ma$ for each. Two bodies on one rope share one speed.",
+      "facts": [
+        {
+          "name": "Tension",
+          "means": "the pull $T$ of a rope, always away from the body"
+        },
+        {
+          "math": "m_1 g - T = m_1 a",
+          "means": "for the one that goes down"
+        },
+        {
+          "math": "T - m_2 g = m_2 a",
+          "means": "for the one that goes up. Add both, and $T$ is gone"
+        }
+      ],
+      "try": "Choose a machine",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Two weights",
+            "math": "a = \\dfrac{3 - 2}{3 + 2}\\,g = 1.96 \\qquad T = 23.5",
+            "time": {
+              "to": 2.3,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 5,
+              "bottom": -1.4,
+              "top": 10.8,
+              "pieces": [
+                {
+                  "points": [
+                    [0, 9],
+                    [0, 10.8]
+                  ]
+                },
+                {
+                  "center": [0, 9],
+                  "radius": 1,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 9],
+                  "radius": 1
+                },
+                {
+                  "points": [
+                    [-1, 9],
+                    [-1, "(7 - 0.98*x^2) + 0.5"]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [1, 9],
+                    [1, "(1.2 + 0.98*x^2) + 0.5"]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-1.6, "(7 - 0.98*x^2) - 0.5"],
+                    [-0.4, "(7 - 0.98*x^2) - 0.5"],
+                    [-0.4, "(7 - 0.98*x^2) + 0.5"],
+                    [-1.6, "(7 - 0.98*x^2) + 0.5"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-1.6, "(7 - 0.98*x^2) - 0.5"],
+                    [-0.4, "(7 - 0.98*x^2) - 0.5"],
+                    [-0.4, "(7 - 0.98*x^2) + 0.5"],
+                    [-1.6, "(7 - 0.98*x^2) + 0.5"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0.4, "(1.2 + 0.98*x^2) - 0.5"],
+                    [1.6, "(1.2 + 0.98*x^2) - 0.5"],
+                    [1.6, "(1.2 + 0.98*x^2) + 0.5"],
+                    [0.4, "(1.2 + 0.98*x^2) + 0.5"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0.4, "(1.2 + 0.98*x^2) - 0.5"],
+                    [1.6, "(1.2 + 0.98*x^2) - 0.5"],
+                    [1.6, "(1.2 + 0.98*x^2) + 0.5"],
+                    [0.4, "(1.2 + 0.98*x^2) + 0.5"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [-1, "(7 - 0.98*x^2) + 0.5"],
+                    [-1, "(7 - 0.98*x^2) + 1.91"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [1, "(1.2 + 0.98*x^2) + 0.5"],
+                    [1, "(1.2 + 0.98*x^2) + 1.91"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [-1, "(7 - 0.98*x^2) - 0.5"],
+                    [-1, "(7 - 0.98*x^2) - 2.26"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [1, "(1.2 + 0.98*x^2) - 0.5"],
+                    [1, "(1.2 + 0.98*x^2) - 1.68"]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-1.75, "(7 - 0.98*x^2)"],
+                  "side": "left",
+                  "text": "3 kg"
+                },
+                {
+                  "at": [1.75, "(1.2 + 0.98*x^2)"],
+                  "side": "right",
+                  "text": "2 kg"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "1.96*x",
+                "bottom": 0,
+                "top": 7,
+                "line": "first"
+              },
+              {
+                "name": "Pull of the rope",
+                "unit": "N",
+                "formula": "23.52",
+                "bottom": 0,
+                "top": 42
+              }
+            ],
+            "says": [
+              {
+                "text": "The rope pulls less than the 29.4 N of the heavy one, and more than the 19.6 N of the light one."
+              }
+            ]
+          },
+          {
+            "name": "Over a table",
+            "math": "a = \\dfrac{2}{3 + 2}\\,g = 3.92 \\qquad T = 11.8",
+            "time": {
+              "to": 1.6,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -9,
+              "to": 4.2,
+              "bottom": -3.4,
+              "top": 8.2,
+              "pieces": [
+                {
+                  "points": [
+                    [-9, 5.4],
+                    [0, 5.4],
+                    [0, 6],
+                    [-9, 6]
+                  ],
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-9, 6],
+                    [0, 6],
+                    [0, 5.4],
+                    [-9, 5.4]
+                  ]
+                },
+                {
+                  "center": [0.7, 6.2],
+                  "radius": 0.6,
+                  "look": "filled"
+                },
+                {
+                  "center": [0.7, 6.2],
+                  "radius": 0.6
+                },
+                {
+                  "points": [
+                    ["(1.96*x^2 - 7.4) + 0.8", 6.8],
+                    [0.7, 6.8]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [1.3, 6.2],
+                    [1.3, "(4.6 - 1.96*x^2) + 0.5"]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    ["(1.96*x^2 - 7.4) - 0.8", 6],
+                    ["(1.96*x^2 - 7.4) + 0.8", 6],
+                    ["(1.96*x^2 - 7.4) + 0.8", 7.4],
+                    ["(1.96*x^2 - 7.4) - 0.8", 7.4]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    ["(1.96*x^2 - 7.4) - 0.8", 6],
+                    ["(1.96*x^2 - 7.4) + 0.8", 6],
+                    ["(1.96*x^2 - 7.4) + 0.8", 7.4],
+                    ["(1.96*x^2 - 7.4) - 0.8", 7.4]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [0.7, "(4.6 - 1.96*x^2) - 0.5"],
+                    [1.9, "(4.6 - 1.96*x^2) - 0.5"],
+                    [1.9, "(4.6 - 1.96*x^2) + 0.5"],
+                    [0.7, "(4.6 - 1.96*x^2) + 0.5"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [0.7, "(4.6 - 1.96*x^2) - 0.5"],
+                    [1.9, "(4.6 - 1.96*x^2) - 0.5"],
+                    [1.9, "(4.6 - 1.96*x^2) + 0.5"],
+                    [0.7, "(4.6 - 1.96*x^2) + 0.5"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    ["(1.96*x^2 - 7.4) + 0.8", 6.8],
+                    ["(1.96*x^2 - 7.4) + 1.98", 6.8]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [1.3, "(4.6 - 1.96*x^2) + 0.5"],
+                    [1.3, "(4.6 - 1.96*x^2) + 1.68"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [1.3, "(4.6 - 1.96*x^2) - 0.5"],
+                    [1.3, "(4.6 - 1.96*x^2) - 2.46"]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": ["(1.96*x^2 - 7.4)", 7.4],
+                  "side": "above",
+                  "text": "3 kg"
+                },
+                {
+                  "at": [2, "(4.6 - 1.96*x^2)"],
+                  "side": "right",
+                  "text": "2 kg"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Velocity",
+                "unit": "m/s",
+                "formula": "3.92*x",
+                "bottom": 0,
+                "top": 7,
+                "line": "first"
+              },
+              {
+                "name": "Pull of the rope",
+                "unit": "N",
+                "formula": "11.76",
+                "bottom": 0,
+                "top": 42
+              }
+            ],
+            "says": [
+              {
+                "text": "The table is smooth. The 2 kg pull all 5 kg, so the rope pulls less than their 19.6 N."
+              }
+            ]
+          },
+          {
+            "name": "Moving pulley",
+            "math": "2T = 39.2 \\;\\Rightarrow\\; T = 19.6",
+            "time": {
+              "to": 5,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -5,
+              "to": 5,
+              "bottom": -1,
+              "top": 12.2,
+              "pieces": [
+                {
+                  "points": [
+                    [-2, 11],
+                    [-0.2, 11]
+                  ]
+                },
+                {
+                  "points": [
+                    [-1, 11],
+                    [-1, "(4.6 + 0.5*x)"]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [1, "(4.6 + 0.5*x)"],
+                    [1, "(5.4 + x)"]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "center": [0, "(4.6 + 0.5*x)"],
+                  "radius": 1,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, "(4.6 + 0.5*x)"],
+                  "radius": 1
+                },
+                {
+                  "points": [
+                    [0, "(4.6 + 0.5*x) - 1"],
+                    [0, "(4.6 + 0.5*x) - 1.7"]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-0.6, "(4.6 + 0.5*x) - 2.2 - 0.5"],
+                    [0.6, "(4.6 + 0.5*x) - 2.2 - 0.5"],
+                    [0.6, "(4.6 + 0.5*x) - 2.2 + 0.5"],
+                    [-0.6, "(4.6 + 0.5*x) - 2.2 + 0.5"]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [-0.6, "(4.6 + 0.5*x) - 2.2 - 0.5"],
+                    [0.6, "(4.6 + 0.5*x) - 2.2 - 0.5"],
+                    [0.6, "(4.6 + 0.5*x) - 2.2 + 0.5"],
+                    [-0.6, "(4.6 + 0.5*x) - 2.2 + 0.5"]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [-1, "(4.6 + 0.5*x)"],
+                    [-1, "(4.6 + 0.5*x) + 1.18"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [1, "(5.4 + x)"],
+                    [1, "(5.4 + x) + 1.18"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, "(4.6 + 0.5*x) - 2.7"],
+                    [0, "(4.6 + 0.5*x) - 5.05"]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0.75, "(4.6 + 0.5*x) - 2.2"],
+                  "side": "right",
+                  "text": "4 kg"
+                },
+                {
+                  "at": [1.15, "(5.4 + x) + 0.6"],
+                  "side": "right",
+                  "text": "19.6 N"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Way of the hand",
+                "unit": "m",
+                "formula": "x",
+                "bottom": 0,
+                "top": 5.5
+              },
+              {
+                "name": "Way of the load",
+                "unit": "m",
+                "formula": "0.5*x",
+                "bottom": 0,
+                "top": 5.5
+              }
+            ],
+            "says": [
+              {
+                "text": "At a steady speed, two pieces of rope carry the load, so half the force is enough. The hand goes twice as far."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "round-a-bend",
+      "title": "Round a bend",
+      "terms": ["Centripetal force", "Banked curve", "Conical pendulum", "Circular motion"],
+      "text": "To go round a bend, a car needs a net force to the centre. That is not a new kind of force. Something real has to give it: the grip of the tyres, or a road that leans.",
+      "facts": [
+        {
+          "math": "\\sum F = \\dfrac{mv^2}{r}",
+          "means": "what the bend needs, towards the centre"
+        },
+        {
+          "math": "v_{\\max} = \\sqrt{\\mu_s g r}",
+          "means": "the most on a flat road. The mass cancels"
+        },
+        {
+          "math": "\\tan\\theta = \\dfrac{v^2}{rg}",
+          "means": "the angle where a road needs no grip, for one speed only"
+        }
+      ],
+      "try": "Drive a car of 1200 kg through a bend with a radius of 50 m",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Flat road",
+            "math": "\\dfrac{mv^2}{r} \\le \\mu_s mg \\qquad \\mu_s = 0.8",
+            "figure": {
+              "from": -0.6,
+              "to": 7.2,
+              "bottom": -0.6,
+              "top": 7.2,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 4.1,
+                  "from": 0,
+                  "to": 90
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 5.9,
+                  "from": 0,
+                  "to": 90
+                },
+                {
+                  "center": [0, 0],
+                  "radius": 5,
+                  "from": 0,
+                  "to": 90,
+                  "look": "faint"
+                },
+                {
+                  "center": [3.5355, 3.5355],
+                  "radius": 2.5,
+                  "look": "dashed"
+                },
+                {
+                  "points": [
+                    [3.7971, 2.7365],
+                    [2.7365, 3.7971],
+                    [3.2739, 4.3345],
+                    [4.3345, 3.2739]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [3.7971, 2.7365],
+                    [2.7365, 3.7971],
+                    [3.2739, 4.3345],
+                    [4.3345, 3.2739]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "arrow": [
+                    [3.5355, 3.5355],
+                    ["3.5355 - 0.0045096*x^2", "3.5355 - 0.0045096*x^2"]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0, 0],
+                  "side": "middle",
+                  "text": "centre"
+                }
+              ]
+            },
+            "moves": "Speed",
+            "from": 3,
+            "to": 24,
+            "sizes": [
+              {
+                "name": "Speed",
+                "value": "x",
+                "unit": "m/s",
+                "decimals": 1
+              },
+              {
+                "name": "Needed",
+                "value": "0.024*x^2",
+                "unit": "kN",
+                "decimals": 1
+              },
+              {
+                "name": "Most grip",
+                "value": "9.408",
+                "unit": "kN",
+                "decimals": 1
+              }
+            ],
+            "says": "Inside the dashed ring the tyres can hold the car. Above 19.8 m/s they cannot, and the car slides out of the bend."
+          },
+          {
+            "name": "Leaning road",
+            "math": "\\tan\\theta = \\dfrac{v^2}{50 \\cdot 9.8}",
+            "figure": {
+              "from": -4,
+              "to": 4,
+              "bottom": -2.8,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "points": [
+                    [
+                      "0 - 3*(1/sqrt(1 + (x^2/490)^2))",
+                      "0 - 3*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))"
+                    ],
+                    ["3*(1/sqrt(1 + (x^2/490)^2))", "3*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))"],
+                    ["3*(1/sqrt(1 + (x^2/490)^2))", -2.6],
+                    ["0 - 3*(1/sqrt(1 + (x^2/490)^2))", -2.6]
+                  ],
+                  "isClosed": true,
+                  "look": "filled"
+                },
+                {
+                  "points": [
+                    [
+                      "0 - 3*(1/sqrt(1 + (x^2/490)^2))",
+                      "0 - 3*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))"
+                    ],
+                    ["3*(1/sqrt(1 + (x^2/490)^2))", "3*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))"]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      "0 - 0.8*(1/sqrt(1 + (x^2/490)^2))",
+                      "0 - 0.8*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))"
+                    ],
+                    [
+                      "0.8*(1/sqrt(1 + (x^2/490)^2)) - 0*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))",
+                      "0.8*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))) + 0*(1/sqrt(1 + (x^2/490)^2))"
+                    ],
+                    [
+                      "0.8*(1/sqrt(1 + (x^2/490)^2)) - 1.1*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))",
+                      "0.8*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))) + 1.1*(1/sqrt(1 + (x^2/490)^2))"
+                    ],
+                    [
+                      "0.45*(1/sqrt(1 + (x^2/490)^2)) - 1.1*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))",
+                      "0.45*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))) + 1.1*(1/sqrt(1 + (x^2/490)^2))"
+                    ],
+                    [
+                      "0 - 0.45*(1/sqrt(1 + (x^2/490)^2)) - 1.1*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))",
+                      "0 - 0.45*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))) + 1.1*(1/sqrt(1 + (x^2/490)^2))"
+                    ],
+                    [
+                      "0 - 0.8*(1/sqrt(1 + (x^2/490)^2)) - 1.1*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))",
+                      "0 - 0.8*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))) + 1.1*(1/sqrt(1 + (x^2/490)^2))"
+                    ]
+                  ],
+                  "isClosed": true
+                },
+                {
+                  "points": [
+                    [
+                      "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))) - 2.2*(x^2/490)",
+                      "(0.6*(1/sqrt(1 + (x^2/490)^2))) + 2.2"
+                    ],
+                    [
+                      "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))) - 2.2*(x^2/490)",
+                      "(0.6*(1/sqrt(1 + (x^2/490)^2)))"
+                    ],
+                    [
+                      "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))))",
+                      "(0.6*(1/sqrt(1 + (x^2/490)^2))) - 2.2"
+                    ]
+                  ],
+                  "look": "dashed"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))))",
+                      "(0.6*(1/sqrt(1 + (x^2/490)^2)))"
+                    ],
+                    [
+                      "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))))",
+                      "(0.6*(1/sqrt(1 + (x^2/490)^2))) - 2.2"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))))",
+                      "(0.6*(1/sqrt(1 + (x^2/490)^2)))"
+                    ],
+                    [
+                      "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))) - 2.2*(x^2/490)",
+                      "(0.6*(1/sqrt(1 + (x^2/490)^2))) + 2.2"
+                    ]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [
+                      "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2))))",
+                      "(0.6*(1/sqrt(1 + (x^2/490)^2)))"
+                    ],
+                    [
+                      "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))) - 2.2*(x^2/490)",
+                      "(0.6*(1/sqrt(1 + (x^2/490)^2)))"
+                    ]
+                  ],
+                  "line": "third"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [
+                    "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))) + 0.1",
+                    "(0.6*(1/sqrt(1 + (x^2/490)^2))) - 1.9"
+                  ],
+                  "side": "right",
+                  "text": "mg"
+                },
+                {
+                  "at": [
+                    "(0 - 0.6*((x^2/490)*(1/sqrt(1 + (x^2/490)^2)))) - 2.2*(x^2/490) + 0.15",
+                    "(0.6*(1/sqrt(1 + (x^2/490)^2))) + 2.2"
+                  ],
+                  "side": "right",
+                  "text": "N"
+                }
+              ]
+            },
+            "moves": "Speed",
+            "from": 0,
+            "to": 22,
+            "sizes": [
+              {
+                "name": "Speed",
+                "value": "x",
+                "unit": "m/s",
+                "decimals": 1
+              },
+              {
+                "name": "Angle",
+                "value": "57.29578*atan((x^2/490))",
+                "unit": "°",
+                "decimals": 0
+              },
+              {
+                "name": "Push",
+                "value": "11.76*sqrt(1 + (x^2/490)^2)",
+                "unit": "kN",
+                "decimals": 1
+              }
+            ],
+            "says": "The road leans so that its push and the weight leave just the red arrow, straight to the centre. At just this speed it works even on ice."
+          }
+        ]
+      }
+    },
+    {
+      "id": "over-the-top",
+      "title": "Over the top",
+      "terms": ["Vertical circle", "Roller coaster loop", "Minimum speed", "Normal force"],
+      "text": "A car of 60 kg runs on a track with a radius of 10 m. The bend needs a net force to the centre, and the faster, the more. The weight always points down, so it helps at the top and works against you at the bottom.",
+      "facts": [
+        {
+          "math": "N + mg = \\dfrac{mv^2}{r}",
+          "means": "at the top of a loop: both point to the centre"
+        },
+        {
+          "math": "N - mg = \\dfrac{mv^2}{r}",
+          "means": "at the bottom: only the push points to the centre"
+        },
+        {
+          "math": "v = \\sqrt{gr}",
+          "means": "where $N$ is zero at the top. In a loop it is the slowest speed that stays on the track, on a hill the fastest"
+        }
+      ],
+      "try": "Change the speed and watch the push of the track",
+      "drawing": {
+        "kind": "shape",
+        "curves": [
+          {
+            "name": "Top of a loop",
+            "math": "N = \\dfrac{mv^2}{r} - mg",
+            "figure": {
+              "from": -4,
+              "to": 4,
+              "bottom": -3.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 3
+                },
+                {
+                  "center": [0, 2.6],
+                  "radius": 0.36,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 2.6],
+                  "radius": 0.36
+                },
+                {
+                  "arrow": [
+                    [-0.2, 2.6],
+                    [-0.2, "2.6 - 0.0015*(6*x^2 - 588)"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0.2, 2.6],
+                    [0.2, 1.7200000000000002]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0.35, 1.9],
+                  "side": "right",
+                  "text": "mg"
+                },
+                {
+                  "at": [-0.35, 1.9],
+                  "side": "left",
+                  "text": "N"
+                }
+              ]
+            },
+            "moves": "Speed",
+            "from": 9.9,
+            "to": 20,
+            "sizes": [
+              {
+                "name": "Speed",
+                "value": "x",
+                "unit": "m/s",
+                "decimals": 1
+              },
+              {
+                "name": "Needed",
+                "value": "6*x^2",
+                "unit": "N",
+                "decimals": 0
+              },
+              {
+                "name": "Push",
+                "value": "6*x^2 - 588",
+                "unit": "N",
+                "decimals": 0
+              }
+            ],
+            "says": "Below 9.9 m/s the weight is more than the bend needs, and the car leaves the track."
+          },
+          {
+            "name": "Bottom",
+            "math": "N = mg + \\dfrac{mv^2}{r}",
+            "figure": {
+              "from": -4,
+              "to": 4,
+              "bottom": -3.9,
+              "top": 3.6,
+              "pieces": [
+                {
+                  "center": [0, 0],
+                  "radius": 3
+                },
+                {
+                  "center": [0, -2.6],
+                  "radius": 0.36,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, -2.6],
+                  "radius": 0.36
+                },
+                {
+                  "arrow": [
+                    [0, -2.6],
+                    [0, "-2.6 + 0.0015*(6*x^2 + 588)"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, -2.6],
+                    [0, -3.48]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0.15, -3.4],
+                  "side": "right",
+                  "text": "mg"
+                },
+                {
+                  "at": [0.15, -1.9],
+                  "side": "right",
+                  "text": "N"
+                }
+              ]
+            },
+            "moves": "Speed",
+            "from": 0,
+            "to": 20,
+            "sizes": [
+              {
+                "name": "Speed",
+                "value": "x",
+                "unit": "m/s",
+                "decimals": 1
+              },
+              {
+                "name": "Needed",
+                "value": "6*x^2",
+                "unit": "N",
+                "decimals": 0
+              },
+              {
+                "name": "Push",
+                "value": "6*x^2 + 588",
+                "unit": "N",
+                "decimals": 0
+              }
+            ],
+            "says": "The track carries the weight and also pushes the car towards the centre. At 20 m/s you feel five times as heavy."
+          },
+          {
+            "name": "Over a hill",
+            "math": "N = mg - \\dfrac{mv^2}{r}",
+            "figure": {
+              "from": -4,
+              "to": 4,
+              "bottom": -3,
+              "top": 3.2,
+              "pieces": [
+                {
+                  "center": [0, -3],
+                  "radius": 3,
+                  "from": 12,
+                  "to": 168
+                },
+                {
+                  "center": [0, 0.36],
+                  "radius": 0.36,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, 0.36],
+                  "radius": 0.36
+                },
+                {
+                  "arrow": [
+                    [0, 0.36],
+                    [0, "0.36 + 0.0035*(588 - 6*x^2)"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, 0.36],
+                    [0, -1.698]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [0.15, -1.5],
+                  "side": "right",
+                  "text": "mg"
+                },
+                {
+                  "at": [0.5, 0.9],
+                  "side": "right",
+                  "text": "N"
+                }
+              ]
+            },
+            "moves": "Speed",
+            "from": 0,
+            "to": 9.89,
+            "sizes": [
+              {
+                "name": "Speed",
+                "value": "x",
+                "unit": "m/s",
+                "decimals": 1
+              },
+              {
+                "name": "Needed",
+                "value": "6*x^2",
+                "unit": "N",
+                "decimals": 0
+              },
+              {
+                "name": "Push",
+                "value": "588 - 6*x^2",
+                "unit": "N",
+                "decimals": 0
+              }
+            ],
+            "says": "The faster you go, the lighter you feel. At 9.9 m/s the push is gone, and the car takes off."
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-speed-of-a-fall",
+      "title": "The speed of a fall",
+      "terms": [
+        "Terminal velocity",
+        "Drag force",
+        "Air resistance",
+        "Differential equation of motion"
+      ],
+      "text": "Air holds back more, the faster you fall. So the net force shrinks while you speed up. Once the drag is as large as the weight, nothing is left, and the speed stays the same.",
+      "facts": [
+        {
+          "math": "ma = mg - bv",
+          "means": "slow and small, as in oil: drag goes with the speed"
+        },
+        {
+          "math": "ma = mg - cv^2",
+          "means": "fast and large, as in air: drag goes with its square"
+        },
+        {
+          "math": "v_{\\text{end}} = \\dfrac{mg}{b} \\;\\text{ or }\\; \\sqrt{\\dfrac{mg}{c}}",
+          "means": "put $a = 0$ to find the greatest speed"
+        }
+      ],
+      "try": "Watch the upper arrow, the drag, catch up with the weight",
+      "drawing": {
+        "kind": "course",
+        "curves": [
+          {
+            "name": "Skydiver",
+            "math": "v = 50 \\tanh\\dfrac{9.8t}{50} \\qquad v_{\\text{end}} = 50",
+            "time": {
+              "to": 14,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -160,
+              "to": 160,
+              "bottom": -620,
+              "top": 60,
+              "pieces": [
+                {
+                  "trail": [0, "(0 - (255.102*ln((exp(0.196*x) + exp(0 - 0.196*x))/2)))"],
+                  "since": 0,
+                  "every": 1
+                },
+                {
+                  "points": [
+                    [-160, 0],
+                    [-138, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-160, -250],
+                    [-138, -250]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-160, -500],
+                    [-138, -500]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "center": [0, "(0 - (255.102*ln((exp(0.196*x) + exp(0 - 0.196*x))/2)))"],
+                  "radius": 13,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, "(0 - (255.102*ln((exp(0.196*x) + exp(0 - 0.196*x))/2)))"],
+                  "radius": 13
+                },
+                {
+                  "arrow": [
+                    [0, "(0 - (255.102*ln((exp(0.196*x) + exp(0 - 0.196*x))/2)))"],
+                    [0, "(0 - (255.102*ln((exp(0.196*x) + exp(0 - 0.196*x))/2))) - 75"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, "(0 - (255.102*ln((exp(0.196*x) + exp(0 - 0.196*x))/2)))"],
+                    [
+                      0,
+                      "(0 - (255.102*ln((exp(0.196*x) + exp(0 - 0.196*x))/2))) + 75*((exp(0.196*x) - exp(0 - 0.196*x))/(exp(0.196*x) + exp(0 - 0.196*x)))^2"
+                    ]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-138, 0],
+                  "side": "right",
+                  "text": "0 m"
+                },
+                {
+                  "at": [-138, -250],
+                  "side": "right",
+                  "text": "250 m"
+                },
+                {
+                  "at": [-138, -500],
+                  "side": "right",
+                  "text": "500 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Speed",
+                "unit": "m/s",
+                "formula": "50*((exp(0.196*x) - exp(0 - 0.196*x))/(exp(0.196*x) + exp(0 - 0.196*x)))",
+                "bottom": 0,
+                "top": 58,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "9.8 - 9.8*((exp(0.196*x) - exp(0 - 0.196*x))/(exp(0.196*x) + exp(0 - 0.196*x)))^2",
+                "bottom": 0,
+                "top": 11,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "until": 1.5,
+                "text": "At first it is almost a free fall."
+              },
+              {
+                "text": "The dots get evenly spaced: the speed comes close to 50 m/s and stays there."
+              }
+            ]
+          },
+          {
+            "name": "Ball in oil",
+            "math": "v = 2\\,(1 - e^{-4.9t}) \\qquad v_{\\text{end}} = 2",
+            "time": {
+              "to": 1.2,
+              "unit": "s"
+            },
+            "figure": {
+              "from": -0.6,
+              "to": 0.6,
+              "bottom": -2.36,
+              "top": 0.22,
+              "pieces": [
+                {
+                  "trail": [0, "(0 - (2*x - 0.408163*(1 - exp(0 - 4.9*x))))"],
+                  "since": 0,
+                  "every": 0.1
+                },
+                {
+                  "points": [
+                    [-0.6, 0],
+                    [-0.52, 0]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-0.6, -1],
+                    [-0.52, -1]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "points": [
+                    [-0.6, -2],
+                    [-0.52, -2]
+                  ],
+                  "look": "faint"
+                },
+                {
+                  "center": [0, "(0 - (2*x - 0.408163*(1 - exp(0 - 4.9*x))))"],
+                  "radius": 0.05,
+                  "look": "filled"
+                },
+                {
+                  "center": [0, "(0 - (2*x - 0.408163*(1 - exp(0 - 4.9*x))))"],
+                  "radius": 0.05
+                },
+                {
+                  "arrow": [
+                    [0, "(0 - (2*x - 0.408163*(1 - exp(0 - 4.9*x))))"],
+                    [0, "(0 - (2*x - 0.408163*(1 - exp(0 - 4.9*x)))) - 0.27"]
+                  ],
+                  "line": "second"
+                },
+                {
+                  "arrow": [
+                    [0, "(0 - (2*x - 0.408163*(1 - exp(0 - 4.9*x))))"],
+                    [0, "(0 - (2*x - 0.408163*(1 - exp(0 - 4.9*x)))) + 0.27*(1 - exp(0 - 4.9*x))"]
+                  ],
+                  "line": "second"
+                }
+              ],
+              "labels": [
+                {
+                  "at": [-0.52, 0],
+                  "side": "right",
+                  "text": "0 m"
+                },
+                {
+                  "at": [-0.52, -1],
+                  "side": "right",
+                  "text": "1 m"
+                },
+                {
+                  "at": [-0.52, -2],
+                  "side": "right",
+                  "text": "2 m"
+                }
+              ]
+            },
+            "rows": [
+              {
+                "name": "Speed",
+                "unit": "m/s",
+                "formula": "2 - 2*exp(0 - 4.9*x)",
+                "bottom": 0,
+                "top": 2.4,
+                "line": "first"
+              },
+              {
+                "name": "Acceleration",
+                "unit": "m/s²",
+                "formula": "9.8*exp(0 - 4.9*x)",
+                "bottom": 0,
+                "top": 11,
+                "line": "third"
+              }
+            ],
+            "shows": "slope",
+            "says": [
+              {
+                "until": 0.3,
+                "text": "It starts like a free fall, but the drag grows quickly with the speed."
+              },
+              {
+                "text": "After less than a second it is as fast as it will ever be, near 2 m/s."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "text": "Draw one body alone with all its forces, choose your axes, and write one equation for each. Open the steps one at a time if you get stuck.",
+    "questions": [
+      {
+        "level": "Warm-up",
+        "ask": "Two ropes pull at a sledge of $2$ kg, one with $6$ N to the east and one with $8$ N to the north. What is its acceleration, if nothing else holds it?",
+        "options": [
+          {
+            "text": "$7$ m/s²",
+            "says": "6 and 8 add up to 14 only if both pull the same way."
+          },
+          {
+            "text": "$5$ m/s²",
+            "isRight": true,
+            "says": "Right. The two arrows leave 10 N."
+          },
+          {
+            "text": "$1$ m/s²",
+            "says": "That is the difference, as if they pulled against each other."
+          }
+        ],
+        "steps": [
+          "The two pulls stand at a right angle.",
+          "Net force: $\\sqrt{6^2 + 8^2} = 10$ N.",
+          "$a = \\dfrac{10}{2} = 5$ m/s²."
+        ]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "A book lies on a table. The Earth pulls it down. Which force is the partner of this pull in the third law?",
+        "options": [
+          {
+            "text": "The table pushes the book up",
+            "says": "It is as large here, but it acts on the same body. Partners act on two bodies."
+          },
+          {
+            "text": "The book pushes the table down",
+            "says": "That is the partner of the push of the table."
+          },
+          {
+            "text": "The book pulls the Earth up",
+            "isRight": true,
+            "says": "Right. Swap the two bodies, and you have the partner."
+          }
+        ],
+        "steps": [
+          "The force is: the Earth pulls the book.",
+          "Swap the two: the book pulls the Earth.",
+          "It is just as large and points up. The Earth hardly notices, because it is so heavy."
+        ]
+      },
+      {
+        "level": "Warm-up",
+        "ask": "A lift goes down and slows at $2$ m/s². What does a scale show under a person of $70$ kg? Take $g = 10$ m/s².",
+        "options": [
+          {
+            "text": "$560$ N",
+            "says": "That is for a lift that speeds up downwards. This one slows, so its acceleration points up."
+          },
+          {
+            "text": "$700$ N",
+            "says": "That is the weight. It only fits when the speed does not change."
+          },
+          {
+            "text": "$840$ N",
+            "isRight": true,
+            "says": "Right. Slowing on the way down is an acceleration upwards."
+          }
+        ],
+        "steps": [
+          "The velocity points down and gets smaller, so the acceleration points up.",
+          "$N - 700 = 70 \\cdot 2$.",
+          "$N = 840$ N."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A box of $10$ kg is pulled over the floor with $50$ N, at an angle with $\\cos\\theta = 0.8$ and $\\sin\\theta = 0.6$. It slides, and $\\mu_k = 0.25$. What is its acceleration? Take $g = 10$ m/s².",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -4,
+            "to": 8,
+            "bottom": -1,
+            "top": 5,
+            "pieces": [
+              {
+                "points": [
+                  [-4, 0],
+                  [8, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [-1.4, 0],
+                  [1.4, 0],
+                  [1.4, 2],
+                  [-1.4, 2]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-1.4, 0],
+                  [1.4, 0],
+                  [1.4, 2],
+                  [-1.4, 2]
+                ],
+                "isClosed": true
+              },
+              {
+                "arrow": [
+                  [1.4, 1],
+                  [5.4, 4]
+                ],
+                "line": "second"
+              },
+              {
+                "points": [
+                  [1.4, 1],
+                  [5.4, 1]
+                ],
+                "look": "dashed"
+              }
+            ],
+            "labels": [
+              {
+                "at": [0, 1],
+                "side": "middle",
+                "text": "10 kg"
+              },
+              {
+                "at": [5.5, 4],
+                "side": "right",
+                "text": "50 N"
+              },
+              {
+                "at": [3.4, 1.45],
+                "side": "middle",
+                "text": "θ"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$1.5$ m/s²",
+            "says": "That takes 25 N of friction. But the pull also lifts, so the floor pushes with only 70 N, not 100 N."
+          },
+          {
+            "text": "$2.25$ m/s²",
+            "isRight": true,
+            "says": "Right. The floor pushes with 70 N, so friction is 17.5 N."
+          },
+          {
+            "text": "$2.5$ m/s²",
+            "says": "That takes the 50 N as if they pulled straight across."
+          }
+        ],
+        "steps": [
+          "Split the pull: $40$ N across and $30$ N up.",
+          "Up and down: $N + 30 = 100$, so $N = 70$ N.",
+          "Friction: $0.25 \\cdot 70 = 17.5$ N.",
+          "$a = \\dfrac{40 - 17.5}{10} = 2.25$ m/s²."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A box of $4$ kg rests on a slope of $30°$, and $\\mu_s = 0.8$. How large is the friction on it? Take $g = 10$ m/s².",
+        "options": [
+          {
+            "text": "$20$ N",
+            "isRight": true,
+            "says": "Right. It only has to hold the part of the weight along the slope."
+          },
+          {
+            "text": "$27.7$ N",
+            "says": "That is the limit, 0.8 times the push. At rest, friction gives only what is needed."
+          },
+          {
+            "text": "$34.6$ N",
+            "says": "That is the push of the slope, not the friction."
+          }
+        ],
+        "steps": [
+          "It rests, so the forces along the slope cancel.",
+          "$f = mg\\sin 30° = 40 \\cdot 0.5 = 20$ N.",
+          "Check the limit: $0.8 \\cdot 40\\cos 30° = 27.7$ N. $20$ N is less, so it holds."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "Two boxes of $3$ kg and $2$ kg touch on a smooth floor. You push the $3$ kg box with $20$ N against the other. With what force does it push the $2$ kg box?",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -5,
+            "to": 6,
+            "bottom": -0.8,
+            "top": 3,
+            "pieces": [
+              {
+                "points": [
+                  [-5, 0],
+                  [6, 0]
+                ],
+                "look": "faint"
+              },
+              {
+                "points": [
+                  [-1.6, 0],
+                  [0.8, 0],
+                  [0.8, 2.2],
+                  [-1.6, 2.2]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [-1.6, 0],
+                  [0.8, 0],
+                  [0.8, 2.2],
+                  [-1.6, 2.2]
+                ],
+                "isClosed": true
+              },
+              {
+                "points": [
+                  [0.8, 0],
+                  [2.6, 0],
+                  [2.6, 1.7],
+                  [0.8, 1.7]
+                ],
+                "isClosed": true,
+                "look": "filled"
+              },
+              {
+                "points": [
+                  [0.8, 0],
+                  [2.6, 0],
+                  [2.6, 1.7],
+                  [0.8, 1.7]
+                ],
+                "isClosed": true
+              },
+              {
+                "arrow": [
+                  [-4, 1],
+                  [-1.65, 1]
+                ],
+                "line": "second"
+              }
+            ],
+            "labels": [
+              {
+                "at": [-0.4, 1.1],
+                "side": "middle",
+                "text": "3 kg"
+              },
+              {
+                "at": [1.7, 0.85],
+                "side": "middle",
+                "text": "2 kg"
+              },
+              {
+                "at": [-2.9, 1.1],
+                "side": "above",
+                "text": "20 N"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$20$ N",
+            "says": "Then nothing would be left to speed up the first box."
+          },
+          {
+            "text": "$12$ N",
+            "says": "That is the net force on the 3 kg box."
+          },
+          {
+            "text": "$8$ N",
+            "isRight": true,
+            "says": "Right. Only this force speeds up the 2 kg box."
+          }
+        ],
+        "steps": [
+          "Both move together: $a = \\dfrac{20}{3 + 2} = 4$ m/s².",
+          "Now draw the $2$ kg box alone. Only one force pushes it along.",
+          "$F = 2 \\cdot 4 = 8$ N."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A block of $3$ kg lies on a table with $\\mu_k = 0.2$. A light rope over a light pulley ties it to $2$ kg that hang down and fall. How hard does the rope pull? Take $g = 10$ m/s².",
+        "options": [
+          {
+            "text": "$20$ N",
+            "says": "That is the weight of the 2 kg. If the rope pulled as hard, they would not speed up."
+          },
+          {
+            "text": "$14.4$ N",
+            "isRight": true,
+            "says": "Right. The two bodies share $a = 2.8$ m/s²."
+          },
+          {
+            "text": "$12$ N",
+            "says": "That is without friction."
+          }
+        ],
+        "steps": [
+          "Friction on the block: $0.2 \\cdot 30 = 6$ N.",
+          "Both together: $a = \\dfrac{20 - 6}{3 + 2} = 2.8$ m/s².",
+          "The hanging one alone: $20 - T = 2 \\cdot 2.8$.",
+          "$T = 14.4$ N."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A ball on a string moves in a level circle with a radius of $1.2$ m. The string leans from the vertical by an angle with $\\tan\\theta = \\tfrac34$. How fast is the ball? Take $g = 10$ m/s².",
+        "picture": {
+          "x": 0,
+          "figure": {
+            "from": -2.2,
+            "to": 2.2,
+            "bottom": -0.7,
+            "top": 2.2,
+            "pieces": [
+              {
+                "points": [
+                  [-0.6, 2],
+                  [0.6, 2]
+                ]
+              },
+              {
+                "points": [
+                  [0, 2],
+                  [0, 0.4]
+                ],
+                "look": "dashed"
+              },
+              {
+                "points": [
+                  [0, 2],
+                  [1.2, 0.4]
+                ]
+              },
+              {
+                "points": [
+                  [1.2, 0.4],
+                  [1.1769, 0.4585],
+                  [1.1087, 0.5148],
+                  [0.9978, 0.5667],
+                  [0.8485, 0.6121],
+                  [0.6667, 0.6494],
+                  [0.4592, 0.6772],
+                  [0.2341, 0.6942],
+                  [0.0, 0.7],
+                  [-0.2341, 0.6942],
+                  [-0.4592, 0.6772],
+                  [-0.6667, 0.6494],
+                  [-0.8485, 0.6121],
+                  [-0.9978, 0.5667],
+                  [-1.1087, 0.5148],
+                  [-1.1769, 0.4585],
+                  [-1.2, 0.4],
+                  [-1.1769, 0.3415],
+                  [-1.1087, 0.2852],
+                  [-0.9978, 0.2333],
+                  [-0.8485, 0.1879],
+                  [-0.6667, 0.1506],
+                  [-0.4592, 0.1228],
+                  [-0.2341, 0.1058],
+                  [-0.0, 0.1],
+                  [0.2341, 0.1058],
+                  [0.4592, 0.1228],
+                  [0.6667, 0.1506],
+                  [0.8485, 0.1879],
+                  [0.9978, 0.2333],
+                  [1.1087, 0.2852],
+                  [1.1769, 0.3415]
+                ],
+                "isClosed": true,
+                "look": "dashed"
+              },
+              {
+                "center": [1.2, 0.4],
+                "radius": 0.11,
+                "look": "filled"
+              },
+              {
+                "center": [1.2, 0.4],
+                "radius": 0.11
+              }
+            ],
+            "labels": [
+              {
+                "at": [0.17, 1.45],
+                "side": "middle",
+                "text": "θ"
+              },
+              {
+                "at": [0.55, 0.4],
+                "side": "middle",
+                "text": "1.2 m"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "$3$ m/s",
+            "isRight": true,
+            "says": "Right. The part of the pull across keeps it on the circle."
+          },
+          {
+            "text": "$9$ m/s",
+            "says": "That is $v^2$. A root is missing."
+          },
+          {
+            "text": "$3.5$ m/s",
+            "says": "That leaves out the angle, as if it were 45°."
+          }
+        ],
+        "steps": [
+          "Up and down: $T\\cos\\theta = mg$.",
+          "Across, to the centre: $T\\sin\\theta = \\dfrac{mv^2}{r}$.",
+          "Divide the two: $\\tan\\theta = \\dfrac{v^2}{rg}$.",
+          "$v^2 = 1.2 \\cdot 10 \\cdot \\tfrac34 = 9$, so $v = 3$ m/s."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "You swing a bucket of water in a vertical circle with a radius of $1.6$ m. How fast must it be at the top at least, so that no water falls out? Take $g = 10$ m/s².",
+        "options": [
+          {
+            "text": "$0$ m/s",
+            "says": "Then the water would simply fall. It has to be moving to need the pull of its weight."
+          },
+          {
+            "text": "$4$ m/s",
+            "isRight": true,
+            "says": "Right. Then the weight is just what the circle needs."
+          },
+          {
+            "text": "$16$ m/s",
+            "says": "That is $v^2$. A root is missing."
+          }
+        ],
+        "steps": [
+          "At the top the weight and the push of the bucket both point to the centre.",
+          "At the least speed the bucket does not push any more: $mg = \\dfrac{mv^2}{r}$.",
+          "$v = \\sqrt{gr} = \\sqrt{16} = 4$ m/s."
+        ]
+      },
+      {
+        "level": "Exam level",
+        "ask": "A ball of $2$ kg is let go in a liquid that holds it back with $4v$, in newtons. How fast is it after $0.5$ s? Take $g = 10$ m/s², and leave out buoyancy.",
+        "options": [
+          {
+            "text": "$5$ m/s",
+            "says": "That is the speed it comes close to in the end. It is also the speed without the liquid."
+          },
+          {
+            "text": "$3.2$ m/s",
+            "isRight": true,
+            "says": "Right. It has reached 63% of its greatest speed."
+          },
+          {
+            "text": "$1.8$ m/s",
+            "says": "That is how much is still missing to its greatest speed."
+          }
+        ],
+        "steps": [
+          "$2\\,\\dfrac{dv}{dt} = 20 - 4v$, so the greatest speed is $5$ m/s.",
+          "Separate: $\\dfrac{dv}{5 - v} = 2\\,dt$.",
+          "From rest this gives $v = 5\\,(1 - e^{-2t})$.",
+          "At $t = 0.5$: $5\\,(1 - e^{-1}) = 3.2$ m/s."
+        ]
+      }
+    ]
+  }
+}
