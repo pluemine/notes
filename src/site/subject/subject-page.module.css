@@ -1,0 +1,123 @@
+.subject {
+  display: grid;
+  gap: var(--space-12);
+  align-content: center;
+  padding-block: var(--space-16);
+}
+
+.about h1 {
+  font: var(--type-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.about p {
+  max-width: 38em;
+  margin-top: var(--space-5);
+  color: var(--color-ink-secondary);
+  text-wrap: pretty;
+}
+
+/* The line of the field runs from one chapter to the next, with a stop at each. */
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: var(--space-12);
+}
+
+.chapters > li {
+  position: relative;
+  padding: 36px var(--space-8) 0 0;
+}
+
+.chapters > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  content: '';
+  background: var(--field);
+  border-radius: var(--radius-full);
+}
+
+.chapters > li:not(:last-child)::after {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  left: 13px;
+  height: 1px;
+  content: '';
+  background: var(--field);
+  opacity: 0.45;
+}
+
+.chapters a {
+  display: block;
+}
+
+.chapters h2 {
+  font: var(--type-title);
+  font-weight: 300;
+}
+
+.chapters p {
+  margin-top: var(--space-1);
+  color: var(--color-ink-secondary);
+}
+
+.chapters ul {
+  columns: 2 120px;
+  column-gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.chapters ul li {
+  break-inside: avoid;
+}
+
+.chapters ul a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  font: var(--type-caption);
+  color: var(--color-ink-muted);
+}
+
+@media (width < 1100px) {
+  .chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapters ul a {
+    min-height: var(--control-size);
+  }
+}
+
+@media (width < 768px) {
+  .subject {
+    align-content: start;
+  }
+
+  .chapters {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .chapters > li {
+    padding: 0 0 var(--space-12) 36px;
+  }
+
+  .chapters > li::before {
+    top: 8px;
+  }
+
+  .chapters > li:not(:last-child)::after {
+    top: 21px;
+    right: auto;
+    bottom: -8px;
+    left: 6px;
+    width: 1px;
+    height: auto;
+  }
+}

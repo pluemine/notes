@@ -11,6 +11,8 @@
   --strip-width: 72px;
   --bar-height: 0px;
   --header-height: 0px;
+  /* The bar at the bottom of a chapter. On a phone it is a part of the bar of the menu. */
+  --dock-height: 72px;
 }
 
 @media (width < 768px) {
@@ -33,4 +35,14 @@ body {
 /* The light of a page that does not scroll reaches the edge of the window. */
 html {
   scrollbar-gutter: auto;
+}
+
+/* One part of a chapter fades into the next. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-fast);
 }
