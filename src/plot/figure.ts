@@ -1,4 +1,5 @@
 import type { Figure, Piece } from '@/content/figure';
+import { spread } from './area';
 import { readFormula } from './formula';
 
 type Point = readonly [x: number, y: number];
@@ -7,7 +8,9 @@ type Point = readonly [x: number, y: number];
 export interface Stroke {
   points: Point[];
   isClosed: boolean;
-  look: 'line' | 'faint' | 'dashed' | 'filled';
+  look: 'line' | 'faint' | 'dashed' | 'filled' | 'dot' | 'first' | 'second' | 'third';
+  /** It ends in the tip of an arrow. */
+  hasTip?: true;
 }
 
 interface FigureLabel {
@@ -28,8 +31,13 @@ export interface DrawnFigure {
 const flatness = 0.28;
 /** The step between two places on a circle, in degrees. */
 const step = 5;
+/** The pieces that the line of a trail is made of. */
+const trailSteps = 60;
+/** Keeps a dot that is due now from missing its turn. */
+const nothing = 1e-9;
 
 type Size = (x: number) => number;
+type Place = (x: number) => Point;
 
 function readSize(size: string | number): Size {
   if (typeof size === 'number') return () => size;
@@ -101,6 +109,23 @@ function readPiece(piece: Piece): (x: number) => Stroke[] {
     const places = piece.points.map(readPlace);
     const { isClosed = false, look = 'line' } = piece;
     return (x) => [{ points: places.map((place) => place(x)), isClosed, look }];
+  }
+  if ('arrow' in piece) {
+    const [start, end] = piece.arrow.map(readPlace) as [Place, Place];
+    return (x) => [{ points: [start(x), end(x)], isClosed: false, look: piece.line, hasTip: true }];
+  }
+  if ('trail' in piece) {
+    const { since, every } = piece;
+    const place = readPlace(piece.trail);
+    return (x) => {
+      const count = Math.floor((x - since) / every + nothing) + 1;
+      const dots = Array.from({ length: count }, (_, index): Stroke => {
+        const dot = place(since + index * every);
+        return { points: [dot, dot], isClosed: false, look: 'dot' };
+      });
+      const way = spread(since, x, trailSteps).map(place);
+      return [{ points: way, isClosed: false, look: 'faint' }, ...dots];
+    };
   }
   const radius = readSize(piece.radius);
   if ('solid' in piece) {

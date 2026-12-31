@@ -8,6 +8,9 @@ import { formula, text } from './text';
 const size = z.union([z.number(), formula]);
 const place = z.tuple([size, size]);
 
+/** Blue, the colour of the text, and red. A size keeps its colour in the figure and in its graph. */
+export const line = z.enum(['first', 'second', 'third']);
+
 const look = z.enum(['line', 'faint', 'dashed', 'filled']).optional();
 
 const piece = z.union([
@@ -17,6 +20,10 @@ const piece = z.union([
     isClosed: z.literal(true).optional(),
     look,
   }),
+  /** An arrow, such as a speed or a force, with its length in the steps of the frame. */
+  z.strictObject({ arrow: z.tuple([place, place]), line }),
+  /** The way that a place has gone since an x, with a dot at every step of the same size. */
+  z.strictObject({ trail: place, since: z.number(), every: z.number().positive() }),
   /** A circle, or the part of it between two angles in degrees. */
   z.strictObject({
     center: place,
